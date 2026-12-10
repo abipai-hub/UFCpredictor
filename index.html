@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>UFC Predictor</title>
+  <meta name="description" content="UFC matchup analytics: factor-by-factor forecasts, scouting notes, radars and Octagon Buzz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://ufc.com">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/lenis.css">
+  <link rel="stylesheet" href="css/newyear.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a href="#/" class="logo" aria-label="UFC Predictor">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2l12.1 7v14L16 30 3.9 23V9z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 20l4-8 3 5 2-3 3 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+        <span class="logo-word">UFC<b>PREDICTOR</b></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+      <div class="sync" id="sync" aria-live="polite"></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Атмосфера октагона: красный и синий углы по бокам (на широких экранах). HUD заполняет js/app.js → renderRails() -->
+  <aside class="corner corner-red" aria-hidden="true">
+    <div class="hud" id="hud-red"></div>
+    <!-- Перчатка с красным тейпом -->
+    <svg class="egg egg-glove" viewBox="0 0 120 150"><path d="M30 70 Q22 30 50 22 Q66 10 84 22 Q104 30 100 62 L98 92 Q96 104 84 106 L40 106 Q30 104 30 92 Z"/><path d="M30 70 Q14 70 14 84 Q14 98 30 96"/><path d="M50 22 L50 60 M66 16 L66 60 M82 22 L82 60"/><rect class="tape" x="34" y="106" width="58" height="30" rx="4"/><path class="tape" d="M34 114 L92 114 M34 122 L92 122 M34 130 L92 130"/></svg>
+    <!-- Пояс чемпиона -->
+    <svg class="egg egg-belt" viewBox="0 0 220 90"><path d="M4 32 L72 26 M4 58 L72 64 M216 32 L148 26 M216 58 L148 64"/><path d="M4 32 L4 58 M216 32 L216 58"/><path d="M72 20 Q110 0 148 20 L148 70 Q110 90 72 70 Z"/><circle cx="110" cy="45" r="18"/><path d="M100 45 L106 38 L110 46 L114 38 L120 45"/><circle cx="86" cy="45" r="5"/><circle cx="134" cy="45" r="5"/></svg>
+    <span class="corner-tag">RED CORNER</span>
+  </aside>
+  <aside class="corner corner-blue" aria-hidden="true">
+    <div class="hud" id="hud-blue"></div>
+    <!-- Перчатка с синим тейпом -->
+    <svg class="egg egg-glove" viewBox="0 0 120 150"><g transform="translate(120 0) scale(-1 1)"><path d="M30 70 Q22 30 50 22 Q66 10 84 22 Q104 30 100 62 L98 92 Q96 104 84 106 L40 106 Q30 104 30 92 Z"/><path d="M30 70 Q14 70 14 84 Q14 98 30 96"/><path d="M50 22 L50 60 M66 16 L66 60 M82 22 L82 60"/><rect class="tape" x="34" y="106" width="58" height="30" rx="4"/><path class="tape" d="M34 114 L92 114 M34 122 L92 122 M34 130 L92 130"/></g></svg>
+    <!-- Секундомер раунда -->
+    <svg class="egg egg-clock" viewBox="0 0 120 140"><circle cx="60" cy="78" r="50"/><path d="M50 10 L70 10 M60 10 L60 28 M100 34 L110 24"/><path class="hand" d="M60 78 L60 42"/><text x="60" y="108" text-anchor="middle">5:00</text></svg>
+    <span class="corner-tag">BLUE CORNER</span>
+  </aside>
+
+  <main id="app" class="wrap"></main>
+
+  <div id="tray" class="tray" hidden></div>
+
+  <footer class="foot wrap">
+    <p id="disclaimer"></p>
+    <p id="foot-note"></p>
+  </footer>
+
+  <!-- Справочники и данные: добавляйте бойцов, матчапы, посты и переводы в эти файлы -->
+  <script src="js/data/config.js"></script>
+  <script src="js/data/fighters.js"></script>
+  <script src="js/data/matchups.js"></script>
+  <script src="js/data/buzz.js"></script>
+  <script src="js/data/events.js"></script>
+  <script src="js/data/i18n-en.js"></script>
+  <script src="js/data/fighters-ranked.js"></script>
+  <script src="js/data/fighters-cards.js"></script>
+  <script src="js/data/meta-rankings.js"></script>
+  <script src="js/data/rankings-official.js"></script>
+  <script src="js/data/judges.js"></script>
+  <script src="js/data/fight-stats.js"></script>
+  <script src="js/data/photos.js"></script>
+  <script src="js/data/photos-live.js"></script>
+  <script src="js/data/names-ru.js"></script>
+  <!-- Логика -->
+  <script src="js/i18n.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/sync.js"></script>
+  <!-- Новый год: GSAP + Lenis + PixelSnow (React Bits) — js/vendor/, настройка в js/newyear.js -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/pixel-snow.js"></script>
+  <script src="js/newyear.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

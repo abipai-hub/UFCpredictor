@@ -1,0 +1,46 @@
+/* =====================================================================
+   UFC Predictor — новогодний слой (снег, гирлянда, шапка, отсчёт)
+   Логика: js/newyear.js. Чтобы убрать праздник — удалите подключения
+   css/newyear.css и js/newyear.js в index.html.
+   ===================================================================== */
+
+/* ---------- снег поверх страницы (PixelSnow из React Bits) ---------- */
+.ny-snow { position: fixed; inset: 0; z-index: 29; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.ny-snow.is-on { opacity: .85; }
+.pixel-snow-container { overflow: hidden; }
+.pixel-snow-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* ---------- гирлянда под шапкой ---------- */
+.top { --ny-wire: rgba(255, 255, 255, .16); }
+.ny-garland { position: absolute; left: 0; right: 0; bottom: -15px; height: 22px; pointer-events: none; overflow: hidden; }
+.ny-garland svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ny-wire { fill: none; stroke: var(--ny-wire); stroke-width: 1.2; }
+.ny-bulb { transform-box: fill-box; transform-origin: 50% 0; }
+.ny-bulb .glass { filter: drop-shadow(0 0 4px currentColor); }
+.ny-bulb.c-red { color: var(--red-2); fill: var(--red-2); }
+.ny-bulb.c-blue { color: var(--blue-2); fill: var(--blue-2); }
+.ny-bulb.c-gold { color: var(--gold); fill: var(--gold); }
+.ny-bulb.c-white { color: #e9f3ff; fill: #e9f3ff; }
+.ny-bulb .cap { fill: #5a606b; }
+
+/* ---------- шапка Санты на логотипе ---------- */
+.logo-mark { position: relative; }
+.ny-hat { position: absolute; left: 9px; top: -13px; width: 30px; height: 24px; pointer-events: none; transform-origin: 20% 90%; }
+.ny-hat .hat-red { fill: var(--red); }
+.ny-hat .hat-fur { fill: #f4f6fa; }
+
+/* ---------- док: переключатель снега + отсчёт до Нового года ---------- */
+.ny-dock { position: fixed; left: 14px; bottom: 14px; z-index: 35; display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid rgba(242, 193, 74, .3); border-radius: 22px; background: rgba(14, 15, 18, .88); backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); transition: bottom .25s ease; }
+.ny-count { display: inline-flex; align-items: center; gap: 7px; padding: 0 10px 0 4px; color: var(--gold); font: 700 13px/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.ny-count b { font: 700 12px/1 var(--f-mono); letter-spacing: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .ny-count span { display: none; } .ny-count { padding-left: 2px; } }
+
+/* ---------- переключатель снега ---------- */
+.ny-toggle { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line-2); border-radius: 50%; background: transparent; color: var(--dim); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.ny-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ny-toggle:hover { color: var(--text); }
+.ny-toggle[aria-pressed="true"] { color: #cfe4ff; border-color: rgba(92, 155, 255, .55); background: rgba(44, 123, 242, .14); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-snow { display: none; }
+}

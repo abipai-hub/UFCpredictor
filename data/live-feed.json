@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "syncedAt": "2026-12-06",
+  "note": {
+    "ru": "Сверено 6 дек 2026 по официальным данным ufc.com: UFC Saudi Arabia (5 дек) — Копылов победил Адесанью единогласным решением (48-47, 49-46, 48-47), все 14 итогов турнира внесены в базу; официальные рейтинги от 24 ноября пока без изменений.",
+    "en": "Checked Dec 6, 2026 against official ufc.com data: UFC Saudi Arabia (Dec 5) — Kopylov beat Adesanya by unanimous decision (48-47, 49-46, 48-47), and all 14 results from the event are in the database; the official rankings from Nov 24 are unchanged so far."
+  },
+  "results": [
+    {
+      "event": "ufc-fn-riyadh-2026",
+      "a": "israel-adesanya",
+      "b": "roman-kopylov",
+      "result": { "winner": "roman-kopylov", "round": 5, "time": "5:00" }
+    },
+    {
+      "event": "ufc-fn-doha-2026",
+      "a": "jiri-prochazka",
+      "b": "navajo-stirling",
+      "result": { "winner": "navajo-stirling", "round": 2, "time": "4:58" }
+    }
+  ],
+  "rankings": {
+    "navajo-stirling": 2,
+    "kevin-vallejos": 5
+  }
+}

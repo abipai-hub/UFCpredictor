@@ -1,0 +1,88 @@
+/* =====================================================================
+   UFC Predictor — официальные судейские записки по раундам
+   ---------------------------------------------------------------------
+   Источник: mmadecisions.com (страницы решений, данные атлетических
+   комиссий). Ключ — id события; бой ищется по паре бойцов.
+   first — боец, чьи очки идут ПЕРВЫМИ в строках раундов.
+   judges: [ [полное имя судьи, 'R1 R2 R3 …'], … ]
+   При загрузке app.js переносит это в result: judgeNames, judgeRounds
+   (в ориентации угол A–угол B), cards и cardsFor.
+   ===================================================================== */
+window.UFC = window.UFC || {};
+
+UFC.JUDGE_CARDS = [
+  /* ── UFC Saudi Arabia · 5 дек 2026 (итоги сверены с официальными FightScores ufc.com) ── */
+  { ev: 'ufc-fn-riyadh-2026', pair: ['roman-kopylov', 'israel-adesanya'], first: 'roman-kopylov',
+    src: 'https://mmadecisions.com/decision/16513/Roman-Kopylov-vs-Israel-Adesanya',
+    judges: [["Sal D'Amato", '9-10 10-9 9-10 10-9 10-9'], ['Vito Paolillo', '9-10 10-9 10-9 10-9 10-9'], ['Cezary Wojciechowski', '9-10 10-9 9-10 10-9 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['luke-riley', 'gabriel-santos'], first: 'luke-riley',
+    src: 'https://mmadecisions.com/decision/16511/Luke-Riley-vs-Gabriel-Santos',
+    judges: [["Sal D'Amato", '10-9 9-10 10-9'], ['Anders Ohlsson', '10-9 9-10 10-9'], ['Vito Paolillo', '10-9 9-10 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['levan-chokheli', 'islam-dulatov'], first: 'levan-chokheli',
+    src: 'https://mmadecisions.com/decision/16510/Levan-Chokheli-vs-Islam-Dulatov',
+    judges: [['David Lethaby', '10-9 10-9 10-9'], ['Scott Manhardt', '9-10 9-10 10-9'], ['Cezary Wojciechowski', '9-10 10-9 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['magomed-tuchalov', 'ion-cutelaba'], first: 'magomed-tuchalov',
+    src: 'https://mmadecisions.com/decision/16508/Magomed-Tuchalov-vs-Ion-Cutelaba',
+    judges: [["Sal D'Amato", '9-10 10-9 9-10'], ['Vito Paolillo', '10-9 10-9 9-10'], ['Cezary Wojciechowski', '10-9 10-9 9-10']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['abdul-hussein', 'hecher-sosa'], first: 'abdul-hussein',
+    src: 'https://mmadecisions.com/decision/16506/Abdul-Hussein-vs-Hecher-Sosa',
+    judges: [["Sal D'Amato", '9-10 10-9 10-9'], ['Anders Ohlsson', '9-10 10-9 10-9'], ['Cezary Wojciechowski', '9-10 10-9 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['matthieu-duclos', 'modestino-rodrigues'], first: 'matthieu-duclos',
+    src: 'https://mmadecisions.com/decision/16504/Matthieu-Letho-Duclos-vs-Modestino-Rodrigues',
+    judges: [['Scott Manhardt', '9-10 10-9 10-9'], ['Vito Paolillo', '9-10 10-9 10-9'], ['Cezary Wojciechowski', '9-10 10-9 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['pavel-andrusca', 'mahammadali-osmanli'], first: 'pavel-andrusca',
+    src: 'https://mmadecisions.com/decision/16502/Pavel-Andrusca-vs-Mehemmedali-Osmanli',
+    judges: [["Sal D'Amato", '9-10 10-9 10-9'], ['Vito Paolillo', '9-10 10-9 9-10'], ['Cezary Wojciechowski', '9-10 10-9 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['junyong-park', 'marco-tulio'], first: 'junyong-park',
+    src: 'https://mmadecisions.com/decision/16501/Jun-Yong-Park-vs-Marco-Tulio',
+    judges: [['David Lethaby', '10-9 9-10 10-9'], ['Scott Manhardt', '9-10 9-10 10-9'], ['Vito Paolillo', '10-9 9-10 10-9']] },
+  { ev: 'ufc-fn-riyadh-2026', pair: ['anvarbek-daniyalbekov', 'robert-bryczek'], first: 'anvarbek-daniyalbekov',
+    src: 'https://mmadecisions.com/decision/16500/Anvarbek-Daniyalbekov-vs-Robert-Bryczek',
+    judges: [["Sal D'Amato", '10-9 10-9 10-9'], ['Anders Ohlsson', '10-9 10-8 10-9'], ['Cezary Wojciechowski', '10-9 10-9 10-9']] },
+  { ev: 'ufc-328', pair: ['sean-strickland', 'khamzat-chimaev'], first: 'sean-strickland',
+    src: 'https://mmadecisions.com/decision/16103/Sean-Strickland-vs-Khamzat-Chimaev',
+    judges: [['Eric Colón', '9-10 10-9 10-9 9-10 10-9'], ["Sal D'Amato", '9-10 10-9 10-9 9-10 10-9'], ['Sue Sanidad', '9-10 10-9 10-9 9-10 9-10']] },
+  { ev: 'ufc-334', pair: ['kevin-holland', 'uros-medic'], first: 'kevin-holland',
+    src: 'https://mmadecisions.com/decision/16471/Kevin-Holland-vs-Uros-Medic',
+    deduction: { ru: 'Медичу снят 1 балл в R2 (удар ниже пояса)', en: 'Medić docked 1 point in R2 (low blow)' },
+    judges: [['Michael Bell', '10-9 9-9 9-10'], ['David Bruce', '9-10 9-9 9-10'], ['Chris Lee', '10-9 9-9 9-10']] },
+  { ev: 'ufc-334', pair: ['ciryl-gane', 'josh-hokit'], first: 'ciryl-gane',
+    src: 'https://mmadecisions.com/decision/16474/Ciryl-Gane-vs-Josh-Hokit',
+    judges: [['Adrian Castro', '10-9 9-10 9-10 10-9 10-9'], ["Sal D'Amato", '9-10 10-9 9-10 10-9 10-9'], ['Chris Lee', '9-10 10-9 9-10 10-9 10-9']] },
+  { ev: 'ufc-330', pair: ['islam-makhachev', 'ian-machado-garry'], first: 'islam-makhachev',
+    src: 'https://mmadecisions.com/decision/16286/Islam-Makhachev-vs-Ian-Garry',
+    judges: [['Michael Bell', '10-9 10-9 9-10 10-9 10-9'], ['Eric Colón', '10-9 10-9 9-10 9-10 10-9'], ["Sal D'Amato", '10-9 10-9 9-10 10-9 10-9']] },
+  { ev: 'ufc-324', pair: ['justin-gaethje', 'paddy-pimblett'], first: 'justin-gaethje',
+    src: 'https://mmadecisions.com/decision/15866/Justin-Gaethje-vs-Paddy-Pimblett',
+    judges: [['Michael Bell', '10-9 10-9 9-10 10-9 9-10'], ['Derek Cleary', '10-9 10-9 9-10 10-9 10-9'], ["Sal D'Amato", '10-9 10-9 9-10 10-9 10-9']] },
+  { ev: 'ufc-325', pair: ['alexander-volkanovski', 'diego-lopes'], first: 'alexander-volkanovski',
+    src: 'https://mmadecisions.com/decision/15879/Alexander-Volkanovski-vs-Diego-Lopes',
+    judges: [['Ben Cartlidge', '10-9 9-10 10-9 10-9 10-9'], ["Sal D'Amato", '10-9 10-9 9-10 10-9 10-9'], ['Clemens Werner', '10-9 10-9 10-9 10-9 10-9']] },
+  { ev: 'ufc-fn-mexico-2026', pair: ['loneer-kavanagh', 'brandon-moreno'], first: 'loneer-kavanagh',
+    src: 'https://mmadecisions.com/decision/15931/Loneer-Kavanagh-vs-Brandon-Moreno',
+    judges: [['Michael Bell', '10-9 10-9 9-10 10-9 9-10'], ['Ben Cartlidge', '10-9 10-9 9-10 9-10 10-9'], ["Sal D'Amato", '10-9 10-9 9-10 10-9 10-9']] },
+  { ev: 'ufc-fn-muhammad-bonfim', pair: ['gabriel-bonfim', 'belal-muhammad'], first: 'gabriel-bonfim',
+    src: 'https://mmadecisions.com/decision/16146/Gabriel-Bonfim-vs-Belal-Muhammad',
+    judges: [['Michael Bell', '10-9 10-9 10-9 10-9 10-9'], ['Derek Cleary', '10-9 10-9 10-9 10-9 10-9'], ["Sal D'Amato", '10-9 10-9 10-9 10-9 10-9']] },
+  { ev: 'ufc-333', pair: ['petr-yan', 'merab-dvalishvili'], first: 'petr-yan',
+    src: 'https://mmadecisions.com/decision/16431/Petr-Yan-vs-Merab-Dvalishvili',
+    judges: [['David Lethaby', '9-10 9-10 10-9 10-9 10-9'], ['Vito Paolillo', '9-10 9-10 10-9 10-9 10-9'], ['Darryl Ransom', '9-10 9-10 10-9 10-9 10-9']] },
+  { ev: 'ufc-331', pair: ['joshua-van', 'alexandre-pantoja'], first: 'joshua-van',
+    src: 'https://mmadecisions.com/decision/16358/Josh-Van-vs-Alexandre-Pantoja',
+    judges: [['Derek Cleary', '9-10 10-9 10-9 9-10 10-9'], ["Sal D'Amato", '10-9 10-9 10-9 9-10 10-9'], ['Ron McCarthy', '10-9 10-9 10-9 10-9 10-9']] },
+  { ev: 'ufc-323', pair: ['petr-yan', 'merab-dvalishvili'], first: 'petr-yan',
+    src: 'https://mmadecisions.com/decision/15839/Petr-Yan-vs-Merab-Dvalishvili',
+    judges: [['Michael Bell', '9-10 10-9 10-9 10-9 10-9'], ['Derek Cleary', '9-10 9-10 10-9 10-9 10-9'], ['Eric Colón', '9-10 10-9 10-9 10-9 10-9']] },
+  { ev: 'ufc-322', pair: ['islam-makhachev', 'jack-della-maddalena'], first: 'islam-makhachev',
+    src: 'https://mmadecisions.com/decision/15794/Islam-Makhachev-vs-Jack-Della-Maddalena',
+    judges: [['Derek Cleary', '10-9 10-9 10-9 10-9 10-9'], ["Sal D'Amato", '10-9 10-9 10-9 10-9 10-9'], ['Ron McCarthy', '10-9 10-9 10-9 10-9 10-9']] },
+  { ev: 'ufc-321', pair: ['umar-nurmagomedov', 'mario-bautista'], first: 'umar-nurmagomedov',
+    src: 'https://mmadecisions.com/decision/15753/Umar-Nurmagomedov-vs-Mario-Bautista',
+    judges: [['Ben Cartlidge', '10-9 10-9 10-9'], ['Chris Lee', '10-9 10-9 10-9'], ['Jacob Montalvo', '10-9 10-9 10-9']] },
+  { ev: 'ufc-320', pair: ['merab-dvalishvili', 'cory-sandhagen'], first: 'merab-dvalishvili',
+    src: 'https://mmadecisions.com/decision/15715/Merab-Dvalishvili-vs-Cory-Sandhagen',
+    judges: [['Michael Bell', '10-9 10-8 10-9 9-10 10-9'], ['Ben Cartlidge', '9-10 10-8 10-9 10-9 10-9'], ['Eric Colón', '9-10 10-9 10-9 10-9 10-9']] },
+  { ev: 'ufc-319', pair: ['khamzat-chimaev', 'dricus-du-plessis'], first: 'khamzat-chimaev',
+    src: 'https://mmadecisions.com/decision/15623/Khamzat-Chimaev-vs-Dricus-Du-Plessis',
+    judges: [['Derek Cleary', '10-9 10-9 10-8 10-9 10-9'], ["Sal D'Amato", '10-9 10-9 10-8 10-9 10-9'], ['Ron McCarthy', '10-9 10-9 10-8 10-9 10-9']] }
+];
