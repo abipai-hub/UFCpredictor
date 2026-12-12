@@ -26,7 +26,13 @@ window.UFC = window.UFC || {};
   const L = (o) => UFC.L(o);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const has = (f, flag) => (f.flags || []).includes(flag);
-  const age = (f) => new Date().getFullYear() - f.born;
+  // Возраст: от точной даты рождения (js/data/dob.js), иначе по году
+  const age = (f) => {
+    const now = new Date();
+    if (!f.dob) return now.getFullYear() - f.born;
+    const [y, m, d] = f.dob.split('-').map(Number);
+    return now.getFullYear() - y - ((now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) ? 1 : 0);
+  };
   // Фамилия на языке интерфейса; cs — падеж для RU ('g' род., 'd' дат., 'a' вин.), см. config.js
   const short = (f, cs) => UFC.surnameOf(f, cs);
   const years = (n) => `${n} ${UFC.tr(UFC.ruPlural(n, ['год', 'года', 'лет']), n === 1 ? 'year' : 'years')}`;

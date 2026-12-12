@@ -22,17 +22,17 @@ window.UFC = window.UFC || {};
     ['asu-almabayev', 'Asu Almabayev', 'Асу Алмабаев', 'Zulfikar', 'FLW', 7, 'KAZ', 32, '24-4-0', 64, 65, 'Orthodox', 2.06, 50, 1.83, 54, 5.03, null, 40, 1.26, 3, 11, 10],
     ['amir-albazi', 'Amir Albazi', 'Амир Альбази', 'The Prince', 'FLW', 9, 'IRQ', 33, '18-3-0', 65, 68, 'Orthodox', 2.41, 35, 3.51, 60, 1.94, null, 38, 0.52, 5, 10, 3],
     ['ramazan-temirov', 'Ramazan Temirov', 'Рамазан Темиров', 'Temurlan', 'FLW', 10, 'UZB', 29, '20-4-0', 64, 63, 'Orthodox', 4.62, 42, 3.90, 60, 0.56, null, 100, 0.0, 12, 1, 7],
-    ['tim-elliott', 'Tim Elliott', 'Тим Эллиотт', '', 'FLW', 11, 'USA', 39, '23-14-1', 67, 66, 'Orthodox', 3.55, 42, 3.05, 56, 3.69, 23, 59, 1.0, 3, 8, 12],
+    ['tim-elliott', 'Tim Elliott', 'Тим Эллиотт', '', 'FLW', 11, 'USA', 39, '23-14-1', 67, 66, 'Southpaw', 3.55, 42, 3.05, 56, 3.69, 23, 59, 1.0, 3, 8, 12],
     ['steve-erceg', 'Steve Erceg', 'Стив Эрцег', 'Astroboy', 'FLW', 12, 'AUS', 31, '14-5-0', 68, 68, 'Orthodox', 4.56, 47, 4.14, 56, 1.09, null, 67, 0.36, 2, 6, 6],
     ['sumudaerji', 'Sumudaerji', 'Сумудаэрцзи', 'The Tibetan Eagle', 'FLW', 12, 'CHN', 30, '20-7-0', 68, 72, 'Southpaw', 4.21, 51, 2.10, 64, 0.68, null, 70, 0.45, 13, 1, 6],
-    ['charles-johnson', 'Charles Johnson', 'Чарльз Джонсон', 'InnerG', 'FLW', 14, 'USA', 35, '20-9-0', 69, 70, 'Orthodox', 4.60, 50, 3.93, 56, 0.44, null, 67, 0.44, 8, 4, 8],
-    ['tagir-ulanbekov', 'Tagir Ulanbekov', 'Тагир Уланбеков', '', 'FLW', 15, 'RUS', 35, '17-3-0', 67, 70, 'Orthodox', 3.01, 48, 3.44, 51, 2.73, 24, 63, 1.52, 1, 7, 9],
+    ['charles-johnson', 'Charles Johnson', 'Чарльз Джонсон', 'InnerG', 'FLW', 14, 'USA', 35, '20-9-0', 69, 70, 'Switch', 4.60, 50, 3.93, 56, 0.44, null, 67, 0.44, 8, 4, 8],
+    ['tagir-ulanbekov', 'Tagir Ulanbekov', 'Тагир Уланбеков', '', 'FLW', 15, 'RUS', 35, '17-3-0', 67, 70, 'Southpaw', 3.01, 48, 3.44, 51, 2.73, 24, 63, 1.52, 1, 7, 9],
 
     /* ── BANTAMWEIGHT ── */
-    ['payton-talbott', 'Payton Talbott', 'Пэйтон Тэлботт', '', 'BW', 7, 'USA', 28, '12-1-0', 70, 70.5, 'Orthodox', 6.75, 57, 3.38, 46, 0.76, null, 78, 0.19, 8, 1, 3],
+    ['payton-talbott', 'Payton Talbott', 'Пэйтон Тэлботт', '', 'BW', 7, 'USA', 28, '12-1-0', 70, 70.5, 'Switch', 6.75, 57, 3.38, 46, 0.76, null, 78, 0.19, 8, 1, 3],
     ['david-martinez', 'David Martinez', 'Давид Мартинес', '', 'BW', 8, 'MEX', 28, '15-1-0', 65, 67.5, 'Orthodox', 4.50, 45, 2.65, 71, 0.70, null, 100, 0.0, 10, 0, 5],
     ['aiemann-zahabi', 'Aiemann Zahabi', 'Айеманн Захаби', 'Icemann', 'BW', 9, 'CAN', 38, '14-3-0', 68, 68.5, 'Orthodox', 4.47, 48, 4.11, 68, 0.12, null, 84, 0.0, 6, 2, 6],
-    ['raul-rosas-jr', 'Raul Rosas Jr.', 'Рауль Росас-младший', 'El Niño Problema', 'BW', 10, 'USA', 22, '13-1-0', 69, 67, 'Orthodox', 2.12, 44, 2.17, 48, 5.02, null, 54, 0.70, 3, 6, 4],
+    ['raul-rosas-jr', 'Raul Rosas Jr.', 'Рауль Росас-младший', 'El Niño Problema', 'BW', 10, 'USA', 22, '13-1-0', 69, 67, 'Switch', 2.12, 44, 2.17, 48, 5.02, null, 54, 0.70, 3, 6, 4],
     ['marlon-vera', 'Marlon Vera', 'Марлон Вера', 'Chito', 'BW', 11, 'ECU', 33, '24-12-1', 68, 70.5, 'Switch', 4.24, 48, 5.39, 50, 0.57, null, 72, 0.74, 9, 10, 5],
     ['marcus-mcghee', 'Marcus McGhee', 'Маркус Макги', 'The Maniac', 'BW', 12, 'USA', 36, '12-2-0', 68, 69, 'Orthodox', 5.54, 44, 3.57, 57, 0.22, null, 82, 0.22, 9, 1, 2],
     ['deiveson-figueiredo', 'Deiveson Figueiredo', 'Дейвисон Фигейреду', 'Deus da Guerra', 'BW', 12, 'BRA', 38, '25-8-1', 65, 68, 'Orthodox', 2.56, 54, 3.50, 49, 1.60, null, 57, 1.17, 9, 9, 7],
@@ -40,11 +40,11 @@ window.UFC = window.UFC || {};
     ['bryce-mitchell', 'Bryce Mitchell', 'Брайс Митчелл', 'Thug Nasty', 'BW', 15, 'USA', 32, '19-4-0', 70, 70, 'Southpaw', 2.19, 59, 1.51, 59, 3.12, null, 38, 1.27, 1, 10, 8],
 
     /* ── FEATHERWEIGHT ── */
-    ['kevin-vallejos', 'Kevin Vallejos', 'Кевин Вальехос', 'El Chino', 'FW', 5, 'ARG', 24, '19-1-0', 67, 68, 'Orthodox', 5.22, 47, 3.85, 59, 0.50, null, 88, 0.0, 13, 2, 4],
+    ['kevin-vallejos', 'Kevin Vallejos', 'Кевин Вальехос', 'El Chino', 'FW', 5, 'ARG', 24, '19-1-0', 67, 68, 'Switch', 5.22, 47, 3.85, 59, 0.50, null, 88, 0.0, 13, 2, 4],
     ['arnold-allen', 'Arnold Allen', 'Арнольд Аллен', 'Almighty', 'FW', 7, 'GBR', 32, '21-4-0', 68, 70, 'Southpaw', 3.52, 44, 3.15, 60, 1.24, 27, 73, 0.28, 7, 4, 10],
-    ['yair-rodriguez', 'Yair Rodriguez', 'Яир Родригес', 'El Pantera', 'FW', 8, 'MEX', 34, '21-5-0', 71, 71, 'Switch', 4.65, 47, 3.78, 53, 0.71, 24, 59, 0.64, 8, 5, 8],
-    ['youssef-zalal', 'Youssef Zalal', 'Юссеф Залаль', 'The Moroccan Devil', 'FW', 9, 'MAR', 30, '18-6-1', 70, 72, 'Orthodox', 2.78, 51, 1.79, 65, 1.84, null, 56, 1.29, 4, 10, 4],
-    ['steve-garcia', 'Steve Garcia', 'Стив Гарсия', 'Mean Machine', 'FW', 10, 'USA', 34, '19-6-0', 72, 75, 'Orthodox', 5.46, 49, 2.22, 60, 0.77, 40, 89, 0.39, 15, 0, 4],
+    ['yair-rodriguez', 'Yair Rodriguez', 'Яир Родригес', 'El Pantera', 'FW', 8, 'MEX', 34, '21-5-0', 71, 71, 'Orthodox', 4.65, 47, 3.78, 53, 0.71, 24, 59, 0.64, 8, 5, 8],
+    ['youssef-zalal', 'Youssef Zalal', 'Юссеф Залаль', 'The Moroccan Devil', 'FW', 9, 'MAR', 30, '18-6-1', 70, 72, 'Switch', 2.78, 51, 1.79, 65, 1.84, null, 56, 1.29, 4, 10, 4],
+    ['steve-garcia', 'Steve Garcia', 'Стив Гарсия', 'Mean Machine', 'FW', 10, 'USA', 34, '19-6-0', 72, 75, 'Southpaw', 5.46, 49, 2.22, 60, 0.77, 40, 89, 0.39, 15, 0, 4],
     ['aaron-pico', 'Aaron Pico', 'Аарон Пико', '', 'FW', 11, 'USA', 30, '15-5-0', 68, 70.5, 'Orthodox', 6.08, 54, 3.01, 45, 6.89, null, null, 0.0, 10, 2, 3],
     ['patricio-pitbull', 'Patricio Pitbull', 'Патрисио Питбуль', 'Pitbull', 'FW', 12, 'BRA', 39, '38-9-0', 66, 67, 'Orthodox', 3.06, 46, 4.66, 56, 1.21, null, 74, 0.46, 13, 12, 13],
     ['pat-sabatini', 'Pat Sabatini', 'Пэт Сабатини', '', 'FW', 13, 'USA', 36, '22-5-0', 68, 70, 'Orthodox', 1.69, 55, 1.16, 54, 4.27, null, 50, 1.28, 2, 12, 8],
@@ -54,20 +54,20 @@ window.UFC = window.UFC || {};
     /* ── LIGHTWEIGHT ── */
     ['benoit-saint-denis', 'Benoît Saint Denis', 'Бенуа Сен-Дени', 'God of War', 'LW', 6, 'FRA', 30, '17-4-0', 71, 73, 'Southpaw', 5.58, 58, 4.09, 42, 4.15, null, 72, 1.73, 6, 11, 0],
     ['quillan-salkilld', 'Quillan Salkilld', 'Куиллан Салкилд', '', 'LW', 7, 'AUS', 26, '13-1-0', 72, 75, 'Orthodox', 4.73, 57, 2.79, 46, 6.86, null, 81, 1.03, 5, 5, 3],
-    ['salahdine-parnasse', 'Salahdine Parnasse', 'Салахдин Парнасс', 'Lion of Atlas', 'LW', 9, 'FRA', 28, '24-2-0', 70, 71.5, 'Orthodox', 4.65, 71, 5.42, 55, 0.0, null, null, 0.0, 9, 7, 8],
+    ['salahdine-parnasse', 'Salahdine Parnasse', 'Салахдин Парнасс', 'Lion of Atlas', 'LW', 9, 'FRA', 28, '24-2-0', 70, 71.5, 'Southpaw', 4.65, 71, 5.42, 55, 0.0, null, null, 0.0, 9, 7, 8],
     ['rafael-fiziev', 'Rafael Fiziev', 'Рафаэль Физиев', 'Ataman', 'LW', 11, 'KGZ', 33, '14-5-0', 68, 71.5, 'Switch', 4.71, 53, 4.81, 50, 1.0, null, 90, 0.0, 9, 1, 4],
-    ['tom-nolan', 'Tom Nolan', 'Том Нолан', 'Big Train', 'LW', 12, 'AUS', 26, '12-1-0', 74, 73, 'Orthodox', 5.04, 50, 3.23, 48, 1.12, null, 53, 1.12, 6, 1, 5],
+    ['tom-nolan', 'Tom Nolan', 'Том Нолан', 'Big Train', 'LW', 12, 'AUS', 26, '12-1-0', 74, 73, 'Southpaw', 5.04, 50, 3.23, 48, 1.12, null, 53, 1.12, 6, 1, 5],
     ['dan-hooker', 'Dan Hooker', 'Дэн Хукер', 'The Hangman', 'LW', 14, 'NZL', 36, '25-15-0', 72, 75, 'Switch', 5.11, 49, 4.92, 50, 0.63, null, 78, 0.52, 11, 7, 7],
-    ['grant-dawson', 'Grant Dawson', 'Грант Доусон', 'KGD', 'LW', 15, 'USA', 32, '25-3-1', 70, 72, 'Orthodox', 3.39, 51, 2.31, 44, 3.69, null, 64, 1.34, 5, 14, 6],
+    ['grant-dawson', 'Grant Dawson', 'Грант Доусон', 'KGD', 'LW', 15, 'USA', 32, '25-3-1', 70, 72, 'Switch', 3.39, 51, 2.31, 44, 3.69, null, 64, 1.34, 5, 14, 6],
 
     /* ── WELTERWEIGHT ── */
     ['gabriel-bonfim', 'Gabriel Bonfim', 'Габриэл Бонфим', 'Marretinha', 'WW', 5, 'BRA', 29, '20-1-0', 73, 72.5, 'Orthodox', 4.76, 47, 3.61, 65, 2.57, null, 79, 1.03, 4, 13, 3],
     ['sean-brady', 'Sean Brady', 'Шон Брэди', '', 'WW', 6, 'USA', 34, '19-2-0', 70, 72, 'Orthodox', 4.08, 53, 2.77, 60, 3.58, null, 87, 0.82, 3, 6, 10],
-    ['mike-malott', 'Mike Malott', 'Майк Мэлотт', 'Proper', 'WW', 9, 'USA', 35, '15-2-1', 73, 73, 'Southpaw', 4.09, 50, 2.99, 58, 1.51, null, 57, 0.60, 7, 6, 2],
-    ['kamaru-usman', 'Kamaru Usman', 'Камару Усман', 'Nigerian Nightmare', 'WW', 10, 'NGA', 39, '21-5-0', 72, 76, 'Orthodox', 4.13, 51, 2.86, 55, 2.60, null, 90, 0.08, 9, 1, 11],
+    ['mike-malott', 'Mike Malott', 'Майк Мэлотт', 'Proper', 'WW', 9, 'USA', 35, '15-2-1', 73, 73, 'Orthodox', 4.09, 50, 2.99, 58, 1.51, null, 57, 0.60, 7, 6, 2],
+    ['kamaru-usman', 'Kamaru Usman', 'Камару Усман', 'Nigerian Nightmare', 'WW', 10, 'NGA', 39, '21-5-0', 72, 76, 'Switch', 4.13, 51, 2.86, 55, 2.60, null, 90, 0.08, 9, 1, 11],
     ['uros-medic', 'Uroš Medić', 'Урош Медич', 'The Doctor', 'WW', 11, 'SRB', 33, '14-3-1', 73, 71, 'Southpaw', 4.90, 61, 3.44, 55, 0.25, null, 63, 0.0, 12, 2, 0],
     ['yaroslav-amosov', 'Yaroslav Amosov', 'Ярослав Амосов', '', 'WW', 12, 'UKR', 33, '30-2-0', 72, 75, 'Orthodox', 2.65, 53, 1.38, 61, 11.11, null, null, 3.17, 9, 13, 8],
-    ['joaquin-buckley', 'Joaquin Buckley', 'Хоакин Бакли', 'New Mansa', 'WW', 13, 'USA', 32, '21-9-0', 70, 76, 'Orthodox', 3.55, 36, 3.16, 58, 1.37, null, 70, 0.07, 15, 0, 6],
+    ['joaquin-buckley', 'Joaquin Buckley', 'Хоакин Бакли', 'New Mansa', 'WW', 13, 'USA', 32, '21-9-0', 70, 76, 'Southpaw', 3.55, 36, 3.16, 58, 1.37, null, 70, 0.07, 15, 0, 6],
     ['kevin-holland', 'Kevin Holland', 'Кевин Холланд', 'Trailblazer', 'WW', 14, 'USA', 34, '29-15-1', 75, 81, 'Orthodox', 4.21, 50, 3.17, 50, 0.84, null, 58, 0.66, 14, 9, 6],
     ['daniel-rodriguez', 'Daniel Rodriguez', 'Дэниел Родригес', 'D-Rod', 'WW', 15, 'USA', 39, '20-6-0', 73, 74, 'Southpaw', 7.19, 49, 5.44, 57, 0.51, null, 64, 0.08, 9, 4, 7],
 
@@ -76,14 +76,14 @@ window.UFC = window.UFC || {};
     ['joe-pyfer', 'Joe Pyfer', 'Джо Пайфер', 'Bodybagz', 'MW', 6, 'USA', 30, '16-3-0', 74, 75, 'Orthodox', 3.52, 44, 3.22, 53, 1.45, null, 63, 0.91, 10, 4, 2],
     ['gregory-rodrigues', 'Gregory Rodrigues', 'Грегори Родригес', 'Robocop', 'MW', 7, 'BRA', 34, '20-6-0', 75, 75, 'Orthodox', 5.78, 53, 4.57, 50, 1.57, null, 85, 0.31, 12, 3, 5],
     ['anthony-hernandez', 'Anthony Hernandez', 'Энтони Эрнандес', 'Fluffy', 'MW', 8, 'USA', 33, '15-4-0', 72, 75, 'Orthodox', 4.42, 60, 3.69, 48, 5.25, null, 68, 1.38, 3, 9, 3],
-    ['israel-adesanya', 'Israel Adesanya', 'Исраэль Адесанья', 'The Last Stylebender', 'MW', 9, 'NGA', 37, '24-7-0', 76, 80, 'Switch', 4.03, 48, 3.22, 56, 0.05, null, 76, 0.14, 16, 0, 8],
-    ['christian-leroy-duncan', 'Christian Leroy Duncan', 'Кристиан Лерой Дункан', 'CLD', 'MW', 10, 'GBR', 31, '15-3-0', 74, 79, 'Orthodox', 4.49, 58, 2.34, 54, 0.35, null, 59, 0.0, 10, 1, 4],
-    ['ikram-aliskerov', 'Ikram Aliskerov', 'Икрам Алискеров', '', 'MW', 11, 'RUS', 33, '19-2-0', 72, 76, 'Orthodox', 4.80, 59, 3.32, 51, 3.87, null, 100, 1.29, 7, 5, 7],
+    ['israel-adesanya', 'Israel Adesanya', 'Исраэль Адесанья', 'The Last Stylebender', 'MW', 13, 'NGA', 37, '24-7-0', 76, 80, 'Switch', 4.03, 48, 3.22, 56, 0.05, null, 76, 0.14, 16, 0, 8],
+    ['christian-leroy-duncan', 'Christian Leroy Duncan', 'Кристиан Лерой Дункан', 'CLD', 'MW', 9, 'GBR', 31, '15-3-0', 74, 79, 'Switch', 4.49, 58, 2.34, 54, 0.35, null, 59, 0.0, 10, 1, 4],
+    ['ikram-aliskerov', 'Ikram Aliskerov', 'Икрам Алискеров', '', 'MW', 11, 'RUS', 33, '19-2-0', 72, 76, 'Southpaw', 4.80, 59, 3.32, 51, 3.87, null, 100, 1.29, 7, 5, 7],
     ['abus-magomedov', 'Abus Magomedov', 'Абус Магомедов', '', 'MW', 12, 'RUS', 36, '30-7-1', 74, 78, 'Orthodox', 3.13, 49, 3.28, 57, 2.44, null, 83, 0.75, 14, 9, 7],
-    ['bo-nickal', 'Bo Nickal', 'Бо Никал', '', 'MW', 13, 'USA', 30, '9-1-0', 73, 76, 'Orthodox', 3.36, 62, 1.93, 60, 3.12, null, 100, 2.27, 4, 4, 1],
-    ['shara-magomedov', 'Shara Magomedov', 'Шара Магомедов', 'Bullet', 'MW', 14, 'RUS', 32, '17-1-0', 74, 73, 'Orthodox', 5.55, 63, 3.62, 45, 0.0, null, 73, 0.0, 12, 0, 5],
-    ['roman-kopylov', 'Roman Kopylov', 'Роман Копылов', '', 'MW', 'NR', 'RUS', 34, '17-5-0', 72, 75, 'Orthodox', 4.57, 51, 5.02, 54, 1.10, null, 89, 0.0, 13, 0, 4],
-    ['jared-cannonier', 'Jared Cannonier', 'Джаред Каннонье', 'Tha Killa Gorilla', 'MW', 15, 'USA', 42, '18-11-0', 71, 77.5, 'Orthodox', 4.11, 49, 4.27, 56, 0.73, null, 62, 0.0, 11, 2, 5],
+    ['bo-nickal', 'Bo Nickal', 'Бо Никал', '', 'MW', 14, 'USA', 30, '9-1-0', 73, 76, 'Southpaw', 3.36, 62, 1.93, 60, 3.12, null, 100, 2.27, 4, 4, 1],
+    ['shara-magomedov', 'Shara Magomedov', 'Шара Магомедов', 'Bullet', 'MW', 15, 'RUS', 32, '17-1-0', 74, 73, 'Orthodox', 5.55, 63, 3.62, 45, 0.0, null, 73, 0.0, 12, 0, 5],
+    ['roman-kopylov', 'Roman Kopylov', 'Роман Копылов', '', 'MW', 10, 'RUS', 34, '17-5-0', 72, 75, 'Southpaw', 4.57, 51, 5.02, 54, 1.10, null, 89, 0.0, 13, 0, 4],
+    ['jared-cannonier', 'Jared Cannonier', 'Джаред Каннонье', 'Tha Killa Gorilla', 'MW', 'NR', 'USA', 42, '18-11-0', 71, 77.5, 'Switch', 4.11, 49, 4.27, 56, 0.73, null, 62, 0.0, 11, 2, 5],
 
     /* ── LIGHT HEAVYWEIGHT ── */
     ['navajo-stirling', 'Navajo Stirling', 'Навахо Стирлинг', '', 'LHW', 2, 'NZL', 29, '12-0-0', 76, 79, 'Orthodox', 6.27, 55, 2.53, 57, 0.73, null, 71, 0.0, 8, 0, 4],
@@ -177,7 +177,7 @@ window.UFC = window.UFC || {};
       `Takedowns: ${fmt(td)} per 15 minutes${tdAccRaw != null ? ` (${tdAccRaw}% accuracy)` : ''}; takedown defence ${tdDefRaw != null ? tdDefRaw + '%' : 'n/a'}. Submissions: ${fmt(sub)} attempts per 15 minutes.`,
       noMethods
         ? 'ufc.com does not break down the method of wins yet — danger is judged from the striking numbers.'
-        : `Wins: ${ko} KO/TKO, ${subW} submission${subW === 1 ? '' : 's'}, ${dec} decision${dec === 1 ? '' : 's'} —${koRate >= 0.5 ? 'the main threat is the knockout' : subRate >= 0.45 ? 'the main threat is the choke or joint lock' : 'usually wins on the cards'}.`
+        : `Wins: ${ko} KO/TKO, ${subW} submission${subW === 1 ? '' : 's'}, ${dec} decision${dec === 1 ? '' : 's'} — ${koRate >= 0.5 ? 'the main threat is the knockout' : subRate >= 0.45 ? 'the main threat is the choke or joint lock' : 'usually wins on the cards'}.`
     ];
     if (small) {
       const mins = ufcMin != null ? Math.max(1, Math.round(ufcMin)) : null;

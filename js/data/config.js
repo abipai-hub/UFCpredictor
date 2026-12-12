@@ -7,12 +7,12 @@
 window.UFC = window.UFC || {};
 
 UFC.META = {
-  dataAsOf: { ru: 'Рейтинги ufc.com: 24 ноября 2026', en: 'ufc.com rankings: Nov 24, 2026' },
+  dataAsOf: { ru: 'Рейтинги ufc.com: 8 декабря 2026', en: 'ufc.com rankings: Dec 8, 2026' },
   /* Последняя сверка базы с интернетом (веб-поиск): результаты, рейтинги, карды */
-  syncedAt: '2026-12-06',
+  syncedAt: '2026-12-12',
   syncNote: {
-    ru: 'Сверено 6 дек 2026: UFC Saudi Arabia (5 дек) внесён полностью — 14 официальных итогов ufc.com, поударная статистика и записки судей; рекорды участников обновлены (карьерные статы ufc.com ещё не пересчитал). Официальные топ-15 всех 11 дивизионов — от 24 ноября, после турнира ещё не обновлялись. Карды до 13 февраля 2027 сверены с ufc.com.',
-    en: 'Checked Dec 6, 2026: UFC Saudi Arabia (Dec 5) is in full — 14 official ufc.com results, fight stats and judges\' scorecards; fighters\' records are updated (ufc.com has not recalculated career stats yet). The official top 15 of all 11 divisions is from Nov 24 and has not been updated since the event. Cards through Feb 13, 2027 are checked against ufc.com.'
+    ru: 'Сверено 12 дек 2026. Официальные рейтинги обновлены по ufc.com от 8 декабря: Копылов вошёл в топ-15 среднего веса под №10, Адесанья опустился на №13. Кард UFC 335 сверен с ufc.com после взвешивания: 13 боёв, Тафа не сделал вес, его бой с Пэсли пройдёт в кетчвейте 222 фунта. В карде Кливленда (13 февраля) теперь семь объявленных боёв, добавлен UFC 337 (20 февраля, Орландо), бои там ещё не названы.',
+    en: 'Checked Dec 12, 2026. Official rankings follow the ufc.com update of Dec 8: Kopylov entered the middleweight top 15 at No. 10, Adesanya dropped to No. 13. The UFC 335 card matches ufc.com after the weigh-ins: 13 bouts, Tafa missed weight and his fight with Pasley moves to a 222-lb catchweight. The Cleveland card (Feb 13) now has seven announced bouts, and UFC 337 (Feb 20, Orlando) is added with no bouts named yet.'
   },
   disclaimer: {
     ru: 'Рекорды, ранги и статы — редакционный снимок по открытым данным (UFC Stats / ufc.com). Перед публикацией сверяйте чемпионские статусы с ufc.com/rankings.',

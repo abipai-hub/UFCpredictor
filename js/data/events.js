@@ -40,18 +40,23 @@ UFC.EVENTS = [
       { slot: 'co', a: 'alex-pereira', b: 'sergei-pavlovich', rounds: 5,
         quotes: [
           { who: 'alex-pereira', phase: 'pre', pick: { ru: 'KO', en: 'KO' },
-            ru: 'Проиграл — сделал выводы. Тяжёлый вес — всё ещё мой план. Шама. 🏹', text: 'I lost, I learned. Heavyweight is still my plan. Chama. 🏹' },
+            ru: 'Проиграл — сделал выводы. Тяжёлый вес — всё ещё мой план. Шама.', text: 'I lost, I learned. Heavyweight is still my plan. Chama.' },
           { who: 'sergei-pavlovich', phase: 'pre', pick: { ru: 'KO, 1-й раунд', en: 'KO, round 1' },
             ru: 'Он полутяж. Один мой удар — и он почувствует тяжёлый вес.', text: 'He is light heavyweight. I hit him once — he feels heavyweight.' }
         ] },
       { slot: 'card', a: 'brandon-moreno', b: 'charles-johnson', rounds: 3 },
+      { slot: 'card', a: 'king-green', b: 'jared-gordon', rounds: 3 },   // кетчвейт, ufc.com
       { slot: 'card', a: 'damian-pinas', b: 'christopher-ewert', rounds: 3 },
-      { slot: 'card', a: 'kyler-phillips', b: 'ethyn-ewing', rounds: 3 },
+      /* прелимы (порядок ufc.com, 12 дек 2026) */
+      { slot: 'prelim', a: 'kyler-phillips', b: 'ethyn-ewing', rounds: 3 },
       { slot: 'prelim', a: 'chase-hooper', b: 'chris-padilla', rounds: 3 },
       { slot: 'prelim', a: 'chris-gutierrez', b: 'cody-haddon', rounds: 3 },
-      /* ранние прелимы */
+      /* Тафа не сделал вес: бой стал кетчвейтом 222 фунта, штраф 40% гонорара (Sherdog, Yahoo Sports, 11 дек) */
       { slot: 'prelim', a: 'quentin-pasley', b: 'junior-tafa', rounds: 3 },
+      /* ранние прелимы */
       { slot: 'prelim', a: 'jacqueline-cavalcanti', b: 'michelle-montague', rounds: 3 },
+      { slot: 'prelim', a: 'malcolm-wellmaker', b: 'john-yannis', rounds: 3 },
+      { slot: 'prelim', a: 'angela-hill', b: 'shanelle-dyer', rounds: 3 },
       { slot: 'prelim', a: 'roque-conceicao', b: 'nilson-rojas', rounds: 3 }
     ]
   },
@@ -119,10 +124,21 @@ UFC.EVENTS = [
   },
   {
     id: 'ufc-fn-cleveland-2027', name: 'UFC Fight Night · Pyfer vs Nickal', date: '2027-02-13', venue: 'Rocket Arena, Cleveland', status: 'upcoming', confirmed: true,
-    note: { ru: 'UFC пока объявил только главный бой — остальной кард добавим после анонса.', en: 'UFC has announced only the main event so far — the rest of the card will be added once announced.' },
+    note: { ru: 'UFC объявил семь боёв, деление на Main Card и прелимы пока не объявлено. Порядок как в анонсе.', en: 'UFC has announced seven bouts; the main card / prelims split is not out yet. Order follows the announcement.' },
     fights: [
-      { slot: 'main', a: 'joe-pyfer', b: 'bo-nickal', rounds: 5 }
+      { slot: 'main', a: 'joe-pyfer', b: 'bo-nickal', rounds: 5 },
+      { slot: 'co', a: 'cody-garbrandt', b: 'carlos-vera', rounds: 3 },
+      { slot: 'card', a: 'jovan-leka', b: 'thomas-petersen', rounds: 3 },
+      { slot: 'card', a: 'taner-trembley', b: 'manolo-zecchini', rounds: 3 },
+      { slot: 'card', a: 'mitch-raposo', b: 'alex-perez', rounds: 3 },
+      { slot: 'prelim', a: 'sean-king-iii', b: 'ollie-schmid', rounds: 3 },
+      { slot: 'prelim', a: 'cezary-oleksiejczuk', b: 'ryan-loder', rounds: 3 }
     ]
+  },
+  {
+    id: 'ufc-337', name: 'UFC 337', date: '2027-02-20', venue: 'Kia Center, Orlando', status: 'upcoming', confirmed: true,
+    note: { ru: 'UFC объявил дату и арену, бои пока не названы (ufc.com, 12 дек 2026). Кард добавим после анонса.', en: 'UFC has announced the date and venue; no bouts are named yet (ufc.com, Dec 12, 2026). The card will be added once announced.' },
+    fights: []
   },
   /* ═════════════ ПРОШЕДШИЕ · 2026 ═════════════ */
   {
@@ -205,8 +221,8 @@ UFC.EVENTS = [
       { slot: 'prelim', a: 'anvarbek-daniyalbekov', b: 'robert-bryczek', rounds: 3,
         result: { winner: 'anvarbek-daniyalbekov', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 3, time: '5:00', cards: ['30-27', '30-26', '30-27'], stats: null,
           why: {
-            ru: 'Полное доминирование: 83–15 по значимым (33 — по ногам) и 9:51 контроля. Все раунды у всех судей, Ольссон поставил 30-26.',
-            en: 'Total domination: 83–15 in significant strikes (33 to the legs) and 9:51 of control. Every round on every card, with Ohlsson at 30-26.' } } }
+            ru: '83–15 по значимым (33 — по ногам) и 9:51 контроля. Все раунды у всех судей, Ольссон поставил 30-26.',
+            en: '83–15 in significant strikes (33 to the legs) and 9:51 of control. Every round on every card, with Ohlsson at 30-26.' } } }
     ]
   },
   {
@@ -312,8 +328,8 @@ UFC.EVENTS = [
       { slot: 'main', a: 'joshua-van', b: 'alexandre-pantoja', rounds: 5, title: true,
         result: { winner: 'joshua-van', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 5, time: '5:00', cards: ['49-46', '49-47', '50-45'], stats: null,
           why: {
-            ru: 'Реванш снял все вопросы после травмы Пантожи в первом бою: Ван доминировал все пять раундов (один судья — 50-45) и провёл вторую защиту.',
-            en: 'The rematch erased the asterisk from Pantoja\'s injury in their first fight: Van dominated all five rounds (one judge had it 50-45) for his second defence.' } } },
+            ru: 'Реванш после травмы Пантожи в первом бою: Ван выиграл единогласным решением (49-46, 49-47, 50-45) и провёл вторую защиту.',
+            en: 'A rematch after Pantoja\'s injury in their first fight: Van won a unanimous decision (49-46, 49-47, 50-45) for his second defence.' } } },
       { slot: 'co', a: 'arman-tsarukyan', b: 'mauricio-ruffy', rounds: 3,
         result: { winner: 'arman-tsarukyan', method: { ru: 'KO/TKO (локти)', en: 'KO/TKO (elbows)' }, round: 1, time: '4:56', cards: null, stats: null,
           why: {
@@ -337,8 +353,8 @@ UFC.EVENTS = [
       { slot: 'main', a: 'ilia-topuria', b: 'justin-gaethje', rounds: 5, title: true,
         result: { winner: 'justin-gaethje', method: { ru: 'TKO (остановка углом)', en: 'TKO (corner stoppage)' }, round: 4, time: '5:00', cards: null, stats: null,
           why: {
-            ru: 'Главный апсет года: Гейджи выдержал ранний натиск, перевёл бой в изнурительную драку, и угол Топурии остановил бой после четвёртого раунда. Первое поражение Илии и объединение пояса для Гейджи.',
-            en: 'The upset of the year: Gaethje survived the early storm, dragged it into a war of attrition, and Topuria\'s corner stopped it after round 4. Ilia\'s first loss and the undisputed belt for Gaethje.' } } },
+            ru: 'Апсет: Гейджи выдержал ранний натиск, перевёл бой в изнурительную драку, и угол Топурии остановил бой после четвёртого раунда. Первое поражение Илии и объединение пояса для Гейджи.',
+            en: 'An upset: Gaethje survived the early storm, dragged it into a war of attrition, and Topuria\'s corner stopped it after round 4. Ilia\'s first loss and the undisputed belt for Gaethje.' } } },
       { slot: 'co', a: 'ciryl-gane', b: 'alex-pereira', rounds: 5, title: true,
         result: { winner: 'ciryl-gane', method: { ru: 'TKO (удары)', en: 'TKO (punches)' }, round: 2, time: '1:27', cards: null, stats: null,
           why: {
@@ -367,8 +383,8 @@ UFC.EVENTS = [
       { slot: 'main', a: 'jiri-prochazka', b: 'carlos-ulberg', rounds: 5, title: true,
         result: { winner: 'carlos-ulberg', method: { ru: 'KO (левый хук)', en: 'KO (left hook)' }, round: 1, time: '3:45', cards: null, stats: null,
           why: {
-            ru: 'Бой за вакантный пояс после ухода Перейры в тяжёлый вес. Ульберг повредил колено по ходу раунда, но поймал Прохазку идеальным левым хуком.',
-            en: 'A fight for the belt Pereira vacated to move up. Ulberg hurt his knee during the round but caught Prochazka with a perfect left hook.' } } }
+            ru: 'Бой за вакантный пояс после ухода Перейры в тяжёлый вес. Ульберг повредил колено по ходу раунда, но поймал Прохазку левым хуком.',
+            en: 'A fight for the belt Pereira vacated to move up. Ulberg hurt his knee during the round but caught Prochazka with a left hook.' } } }
     ]
   },
   {
@@ -425,8 +441,8 @@ UFC.EVENTS = [
         result: { winner: 'islam-makhachev', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 5, time: '5:00', cards: ['50-45', '50-45', '50-45'],
           stats: null,
           why: {
-            ru: 'Махачев выиграл каждый раунд одной схемой: клинч у сетки → перевод → контроль со спины. Бокс Делла Маддалены почти не включился — 66% защиты от ТД против элитного борца оказалось мало, а вставания съели всю энергию для разменов.',
-            en: 'Makhachev won every round with one recipe: clinch on the fence → takedown → back control. Della Maddalena\'s boxing barely switched on — 66% takedown defence was not enough against an elite wrestler, and the get-ups drained the energy he needed for exchanges.' } },
+            ru: 'Махачев выиграл каждый раунд одной схемой: клинч у сетки → перевод → контроль со спины. Бокс Делла Маддалены почти не включился — 66% защиты от ТД против Махачева оказалось мало, а вставания съели всю энергию для разменов.',
+            en: 'Makhachev won every round with one recipe: clinch on the fence → takedown → back control. Della Maddalena\'s boxing barely switched on — 66% takedown defence was not enough against Makhachev, and the get-ups drained the energy he needed for exchanges.' } },
         quotes: [
           { who: 'islam-makhachev', phase: 'post', ru: 'Два дивизиона, два пояса. Джек очень крепкий, но борьба есть борьба — в любой весовой категории.', text: 'Two divisions, two belts. Jack is very tough, but wrestling is wrestling — in every weight class.' },
           { who: 'jack-della-maddalena', phase: 'post', ru: 'Обидно. Не смог остановить тейкдауны в начале, а потом он не дал мне вздохнуть. Возвращаюсь в зал.', text: 'Gutted. Couldn\'t stop the takedowns early and he never let me breathe. Back to the gym.' }
@@ -475,17 +491,17 @@ UFC.EVENTS = [
             ru: 'Перейра изменил план по сравнению с первым боем: сам пошёл первым номером, не дал Анкалаеву войти в клинч и прижал его к сетке. Потрясённый Анкалаев упал, добивание в партере закончило бой за полторы минуты.',
             en: 'Pereira changed the plan from the first fight: he led himself, never let Ankalaev into the clinch and pinned him on the fence. A hurt Ankalaev went down and ground strikes ended it inside a minute and a half.' } },
         quotes: [
-          { who: 'alex-pereira', phase: 'post', ru: 'В первом бою он меня обнимал. Сегодня на объятия времени не было. Шама! 🏹', text: 'First fight he hugged me. Tonight no time to hug. Chama! 🏹' },
+          { who: 'alex-pereira', phase: 'post', ru: 'В первом бою он меня обнимал. Сегодня на объятия времени не было. Шама!', text: 'First fight he hugged me. Tonight no time to hug. Chama!' },
           { who: 'magomed-ankalaev', phase: 'post', ru: 'Остановили рано. Хочу трилогию.', text: 'Stoppage was early. I want the trilogy.' }
         ] },
       { slot: 'co', a: 'merab-dvalishvili', b: 'cory-sandhagen', rounds: 5, title: true,
         result: { winner: 'merab-dvalishvili', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 5, time: '5:00', cards: null,
           stats: null,
           why: {
-            ru: 'Классический Мераб: десятки попыток перевода и темп, который не падает пять раундов. Сэндхаген выигрывал отдельные эпизоды в стойке, но у сетки терял раунды один за другим.',
-            en: 'Classic Merab: dozens of takedown attempts and a pace that never drops over five rounds. Sandhagen won moments on the feet, but lost the rounds one by one on the fence.' } },
+            ru: 'Мераб пять раундов шёл в ноги, не снижая темпа. Сэндхаген выигрывал отдельные эпизоды в стойке, но у сетки терял раунды один за другим.',
+            en: 'Merab kept shooting for five rounds without slowing down. Sandhagen won moments on the feet, but lost the rounds one by one on the fence.' } },
         quotes: [
-          { who: 'merab-dvalishvili', phase: 'post', ru: 'Кори очень опасен, но мой темп не выдерживает никто. Кто следующий? Подерусь с кем угодно. 🇬🇪', text: 'Cory is very dangerous, but nobody can keep my pace. Who is next? I fight anyone. 🇬🇪' }
+          { who: 'merab-dvalishvili', phase: 'post', ru: 'Кори очень опасен, но мой темп не выдерживает никто. Кто следующий? Подерусь с кем угодно.', text: 'Cory is very dangerous, but nobody can keep my pace. Who is next? I fight anyone.' }
         ] }
     ]
   },
@@ -496,10 +512,10 @@ UFC.EVENTS = [
         result: { winner: 'khamzat-chimaev', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 5, time: '5:00', cards: ['50-44', '50-44', '50-44'],
           stats: null,
           why: {
-            ru: 'Одна из самых односторонних титульных побед в истории средних весов: Чимаев перевёл в первые секунды и держал верх почти все 25 минут. Главный вопрос — кардио Хамзата — снят: темп в пятом раунде был тем же, что в первом.',
-            en: 'One of the most one-sided middleweight title wins ever: Chimaev took him down in the opening seconds and held top position for almost all 25 minutes. The big question — Khamzat\'s cardio — was answered: round-5 pace matched round 1.' } },
+            ru: 'Все три судьи — 50-44: Чимаев перевёл в первые секунды и держал верх почти все 25 минут. Темп в пятом раунде не упал.',
+            en: 'All three judges had it 50-44: Chimaev took him down in the opening seconds and held top position for almost all 25 minutes. His pace did not drop in round 5.' } },
         quotes: [
-          { who: 'khamzat-chimaev', phase: 'post', ru: 'Говорили, что у Борза нет кардио. Пять раундов — и я всё равно всех разношу. Следующие — все. 🐺', text: 'They said Borz has no cardio. Five rounds, I smash. Everybody is next. 🐺' },
+          { who: 'khamzat-chimaev', phase: 'post', ru: 'Говорили, что у Борза нет кардио. Пять раундов — и я всё равно всех разношу. Следующие — все.', text: 'They said Borz has no cardio. Five rounds, I smash. Everybody is next.' },
           { who: 'dricus-du-plessis', phase: 'post', ru: 'Отдаю должное: борьба была на другом уровне. Я исправлю это и вернусь за поясом.', text: 'Credit to him, the wrestling was on another level. I\'ll fix it and I\'ll be back for that belt.' }
         ] }
     ]
@@ -521,8 +537,8 @@ UFC.EVENTS = [
         result: { winner: 'alexandre-pantoja', method: { ru: 'Сабмишен (удушение сзади)', en: 'Submission (rear-naked choke)' }, round: 3, time: '1:55', cards: null,
           stats: null,
           why: {
-            ru: 'Кара-Франс выигрывал отдельные размены, но Пантожа сделал то, что делает всегда: перевёл в скрэмбл, забрал спину и задушил в третьем раунде.',
-            en: 'Kara-France won some exchanges, but Pantoja did what he always does: dragged it into a scramble, took the back and choked him out in round 3.' } },
+            ru: 'Кара-Франс выигрывал отдельные размены, но Пантожа перевёл в скрэмбл, забрал спину и задушил в третьем раунде.',
+            en: 'Kara-France won some exchanges, but Pantoja dragged it into a scramble, took the back and choked him out in round 3.' } },
         quotes: [
           { who: 'alexandre-pantoja', phase: 'post', ru: 'Кай бьёт сильно, но стоит мне взять спину — спокойной ночи. Каннибал всё ещё здесь!', text: 'Kai hits hard, but once I get the back — night night. The Cannibal is still here!' }
         ] }
@@ -614,8 +630,8 @@ UFC.EVENTS = [
         'Опыт Питбуля против агрессии «Корейского суперлюбителя» — остановка ударами и локтями в первом раунде.',
         'Pitbull\'s experience against the Korean\'s aggression — a stoppage with punches and elbows in round 1.')),
       F('card', 'sean-sharaf', 'gable-steveson', R('sean-sharaf', M.ko, 1, '0:12', null,
-        'Сенсация: олимпийский чемпион по борьбе Стивенсон пропустил первый же удар — нокаут за 12 секунд.',
-        'A shock: Olympic wrestling champion Steveson walked into the first punch — knocked out in 12 seconds.')),
+        'Апсет: олимпийский чемпион по борьбе Стивенсон пропустил первый же удар — нокаут за 12 секунд.',
+        'An upset: Olympic wrestling champion Steveson walked into the first punch — knocked out in 12 seconds.')),
       F('card', 'alonzo-menifield', 'iwo-baraniewski', R('alonzo-menifield', M.sd, 3, '5:00', ['29-28', '29-28', '28-29'],
         'Раздельное решение: опыт и мощь Менифилда перевесили у двух судей из трёх.',
         'A split decision: Menifield\'s experience and power edged it on two of three cards.',
@@ -658,8 +674,8 @@ UFC.EVENTS = [
         'Хокит выдержал мощь Льюиса и задавил его давлением — TKO во втором раунде.',
         'Hokit absorbed Lewis\'s power and overwhelmed him with pressure — TKO in round 2.')),
       F('card', 'mauricio-ruffy', 'michael-chandler', R('mauricio-ruffy', m('TKO (вертушка и удары)', 'TKO (spinning wheel kick and punches)'), 1, '4:29', null,
-        'Хайлайт турнира: Руффи попал вертушкой с разворота и добил Чендлера.',
-        'The highlight of the night: Ruffy landed a spinning wheel kick and finished Chandler.')),
+        'Руффи попал вертушкой с разворота и добил Чендлера.',
+        'Ruffy landed a spinning wheel kick and finished Chandler.')),
       F('card', 'bo-nickal', 'kyle-daukaus', R('bo-nickal', M.tkoPE, 1, '4:34', null,
         'Никал перевёл и добил Даукауса ударами и локтями сверху.',
         'Nickal took Daukaus down and finished him with ground strikes and elbows.')),
@@ -686,8 +702,8 @@ UFC.EVENTS = [
         'Волков перебил Кортеса-Акосту на дистанции — джеб и удары ногами.',
         'Volkov outstruck Cortes-Acosta at range — the jab and the kicks.')),
       F('card', 'sean-brady', 'joaquin-buckley', R('sean-brady', M.ud, 3, '5:00', ['30-25', '30-25', '30-27'],
-        'Доминирование: Брэди задавил Бакли борьбой, два судьи поставили 30-25.',
-        'Domination: Brady smothered Buckley with wrestling, two judges had it 30-25.')),
+        'Брэди задавил Бакли борьбой, два судьи поставили 30-25.',
+        'Brady smothered Buckley with wrestling, two judges had it 30-25.')),
       F('card', 'king-green', 'jeremy-stephens', R('king-green', M.rnc, 1, '4:20', null,
         'Грин забрал спину и задушил Стивенса в первом раунде (кетчвейт 160).',
         'Green took the back and choked Stephens out in round 1 (160-lb catchweight).'))
@@ -781,8 +797,8 @@ UFC.EVENTS = [
     ],
     'ufc-322': [
       F('co', 'valentina-shevchenko', 'zhang-weili', R('valentina-shevchenko', M.ud, 5, '5:00', U3('50-45'),
-        'Шевченко полностью нейтрализовала чемпионку минимального веса, поднявшуюся в наилегчайший, — 50-45 у всех.',
-        'Shevchenko completely neutralised the strawweight champion moving up — 50-45 on every card.'),
+        'Шевченко выиграла все пять раундов у чемпионки минимального веса, поднявшейся в наилегчайший: 50-45 у всех судей.',
+        'Shevchenko won all five rounds against the strawweight champion moving up: 50-45 on every card.'),
         { rounds: 5, title: true }),
       F('card', 'michael-morales', 'sean-brady', R('michael-morales', M.tko, 1, '3:27', null,
         'Моралес защитился от переводов и остановил Брэди ударами в первом раунде.',

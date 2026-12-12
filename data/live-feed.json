@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-06",
+  "syncedAt": "2026-12-12",
   "note": {
-    "ru": "Сверено 6 дек 2026 по официальным данным ufc.com: UFC Saudi Arabia (5 дек) — Копылов победил Адесанью единогласным решением (48-47, 49-46, 48-47), все 14 итогов турнира внесены в базу; официальные рейтинги от 24 ноября пока без изменений.",
-    "en": "Checked Dec 6, 2026 against official ufc.com data: UFC Saudi Arabia (Dec 5) — Kopylov beat Adesanya by unanimous decision (48-47, 49-46, 48-47), and all 14 results from the event are in the database; the official rankings from Nov 24 are unchanged so far."
+    "ru": "Сверено 12 дек 2026 по ufc.com: рейтинги от 8 декабря (Копылов №10 в среднем весе, Адесанья №13), кард UFC 335 после взвешивания, новые бои в Кливленде, добавлен UFC 337. Новых завершённых турниров после 5 декабря нет: UFC 335 проходит 12 декабря.",
+    "en": "Checked Dec 12, 2026 against ufc.com: rankings of Dec 8 (Kopylov No. 10 at middleweight, Adesanya No. 13), the UFC 335 card after the weigh-ins, new bouts in Cleveland, UFC 337 added. No events have finished since Dec 5: UFC 335 takes place on Dec 12."
   },
   "results": [
     {
@@ -21,6 +21,8 @@
   ],
   "rankings": {
     "navajo-stirling": 2,
-    "kevin-vallejos": 5
+    "kevin-vallejos": 5,
+    "roman-kopylov": 10,
+    "israel-adesanya": 13
   }
 }

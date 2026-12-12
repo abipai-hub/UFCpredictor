@@ -44,11 +44,11 @@ UFC.AUTHORS = {
 UFC.POSTS = [
   /* UFC 335 — 12 декабря */
   { author: 'lopes', tag: 'callout', ago: '2ч', about: ['diego-lopes', 'charles-oliveira'], matchup: 'oliveira-lopes',
-    ru: 'Говорят, я слишком мал для 155. Я дерусь не весами, а сердцем. 12 декабря пояс BMF уедет в Мексику. 🇲🇽',
-    text: 'People say I am too small for 155. I don\'t fight with the scale, I fight with the heart. December 12, the BMF belt goes to Mexico. 🇲🇽' },
+    ru: 'Говорят, я слишком мал для 155. Я дерусь не весами, а сердцем. 12 декабря пояс BMF уедет в Мексику.',
+    text: 'People say I am too small for 155. I don\'t fight with the scale, I fight with the heart. December 12, the BMF belt goes to Mexico.' },
   { author: 'oliveira', tag: 'trash', ago: '4ч', about: ['charles-oliveira', 'diego-lopes'], matchup: 'oliveira-lopes',
-    ru: 'Диего — воин, уважаю. Но он идёт в мой вес, в мой партер. Все знают, что бывает с теми, кто идёт в партер с До Бронксом. 🙏🏽',
-    text: 'Diego is a warrior, respect. But he comes to my weight, to my ground. Everybody knows what happens when they go to the ground with Do Bronx. 🙏🏽' },
+    ru: 'Диего — воин, уважаю. Но он идёт в мой вес, в мой партер. Все знают, что бывает с теми, кто идёт в партер с До Бронксом.',
+    text: 'Diego is a warrior, respect. But he comes to my weight, to my ground. Everybody knows what happens when they go to the ground with Do Bronx.' },
   { author: 'tape', tag: 'intel', ago: '6ч', about: ['diego-lopes', 'charles-oliveira'], matchup: 'oliveira-lopes',
     ru: 'Разбор записи: Лопес атакует со спины и любит скрэмблы — ровно там, где Оливейра опаснее всего. Если Лопес хочет сенсацию, выигрывать её нужно в стойке, а не в партере.',
     text: 'Film note: Lopes attacks from his back and loves scrambles — exactly where Oliveira is most dangerous. If Lopes wants the upset, he wins it on the feet, not on the mat.' },
@@ -56,8 +56,8 @@ UFC.POSTS = [
     ru: 'Перейра уже почувствовал мощь тяжёлого веса с Ганом. Со мной это случится быстрее.',
     text: 'Pereira feels heavyweight power with Gane. With me it will be faster.' },
   { author: 'pereira', tag: 'callout', ago: '7ч', about: ['alex-pereira', 'sergei-pavlovich'], matchup: 'pereira-pavlovich',
-    ru: 'Одно поражение не меняет план. Тяжёлый вес. Шама. 🏹',
-    text: 'One loss does not change the plan. Heavyweight. Chama. 🏹' },
+    ru: 'Одно поражение не меняет план. Тяжёлый вес. Шама.',
+    text: 'One loss does not change the plan. Heavyweight. Chama.' },
 
   /* Lightweight */
   { author: 'gaethje', tag: 'callout', ago: '1д', about: ['justin-gaethje', 'arman-tsarukyan'], matchup: 'gaethje-tsarukyan',
@@ -70,8 +70,8 @@ UFC.POSTS = [
     ru: 'Одно поражение — много уроков. Я вернусь и заберу своё. Пэдди, ты много болтаешь — ты будешь первым.',
     text: 'One loss, many lessons. I come back and I take back what is mine. Paddy, you talk a lot — you will be first.' },
   { author: 'paddy', tag: 'trash', ago: '10ч', about: ['paddy-pimblett', 'ilia-topuria'], matchup: 'topuria-pimblett',
-    ru: 'Отстоял пять раундов с Гейджи и попал больше него, лэд. А Илию он остановил. Посчитайте сами 😂',
-    text: 'Went five rounds with Gaethje and landed more than him lad. Ilia got stopped by him. Do the maths 😂' },
+    ru: 'Отстоял пять раундов с Гейджи и попал больше него, лэд. А Илию он остановил. Посчитайте сами.',
+    text: 'Went five rounds with Gaethje and landed more than him lad. Ilia got stopped by him. Do the maths.' },
 
   /* Welterweight / Middleweight */
   { author: 'ali', tag: 'intel', ago: '1д', about: ['islam-makhachev'], matchup: 'makhachev-morales',
@@ -84,8 +84,8 @@ UFC.POSTS = [
     ru: 'Я же говорил. Три раунда обнимашек — и он сдулся. Реванш? Конечно. Результат будет тот же: чемпион — тот, кто делает кардио.',
     text: 'Told you. Three rounds of hugging, then he\'s done. Rematch? Sure. Same result, champ\'s still the guy who does cardio.' },
   { author: 'chimaev', tag: 'callout', ago: '4ч', about: ['khamzat-chimaev', 'sean-strickland'], matchup: 'strickland-chimaev',
-    ru: 'Раздельное решение. Все всё видели. Дайте реванш — в этот раз я его финиширую. 🐺',
-    text: 'Split decision. Everybody saw. Give me the rematch and I finish him this time. 🐺' },
+    ru: 'Раздельное решение. Все всё видели. Дайте реванш — в этот раз я его финиширую.',
+    text: 'Split decision. Everybody saw. Give me the rematch and I finish him this time.' },
 
   /* Light heavyweight / Heavyweight */
   { author: 'ulberg', tag: 'camp', ago: '2д', about: ['carlos-ulberg', 'magomed-ankalaev'], matchup: 'ulberg-ankalaev',
@@ -103,11 +103,11 @@ UFC.POSTS = [
 
   /* Bantam / Feather / Fly */
   { author: 'merab', tag: 'callout', ago: '3ч', about: ['merab-dvalishvili', 'petr-yan'],
-    ru: '48-47 трижды. Так близко. Я не останавливаюсь. Вернусь и пробьюсь обратно победами. 🇬🇪',
-    text: '48-47 three times. So close. I don\'t stop. I come back, I win my way back. 🇬🇪' },
+    ru: '48-47 трижды. Так близко. Я не останавливаюсь. Вернусь и пробьюсь обратно победами.',
+    text: '48-47 three times. So close. I don\'t stop. I come back, I win my way back.' },
   { author: 'omalley', tag: 'callout', ago: '5ч', about: ['sean-omalley', 'petr-yan'], matchup: 'yan-omalley',
-    ru: 'Пётр, я уже побеждал тебя однажды. Давай реванш за пояс. 🍬',
-    text: 'Petr, I already beat you once. Run it back for the belt. 🍬' },
+    ru: 'Пётр, я уже побеждал тебя однажды. Давай реванш за пояс.',
+    text: 'Petr, I already beat you once. Run it back for the belt.' },
   { author: 'volk', tag: 'camp', ago: '1д', about: ['alexander-volkanovski'],
     ru: 'Лопес и Евлоев за один год. Неплохо для старика, приятель. Кто следующий? Давайте.',
     text: 'Lopes and Evloev in one year. Not bad for an old man, mate. Who\'s next? Bring \'em.' },

@@ -1,7 +1,7 @@
 /* =====================================================================
    UFC Predictor — официальные рейтинги UFC (голосование медиа)
    ---------------------------------------------------------------------
-   Снимок ufc.com/rankings, обновление от 24 ноября 2026.
+   Снимок ufc.com/rankings (Media Panel), обновление от 8 декабря 2026.
    divisions[DIV] = [[место, 'Имя как на ufc.com'], ...], 'C' — чемпион.
    Одинаковые места (например, два №1) — официальные «ничьи» в голосовании.
    Имена сопоставляются с ростером автоматически; бойцы, которых нет
@@ -11,8 +11,8 @@ window.UFC = window.UFC || {};
 
 UFC.OFFICIAL_RANKINGS = {
   source: 'https://www.ufc.com/rankings',
-  date: '2026-11-24',
-  updated: { ru: 'ufc.com, 24 ноября 2026', en: 'ufc.com, Nov 24, 2026' },
+  date: '2026-12-08',
+  updated: { ru: 'ufc.com, 8 декабря 2026', en: 'ufc.com, Dec 8, 2026' },
   divisions: {
     FLW: [['C', 'Joshua Van'], [1, 'Alexandre Pantoja'], [1, 'Manel Kape'], [3, 'Brandon Royval'], [4, 'Tatsuro Taira'], [5, 'Kyoji Horiguchi'],
       [6, "Lone'er Kavanagh"], [7, 'Asu Almabayev'], [8, 'Brandon Moreno'], [9, 'Amir Albazi'], [10, 'Ramazan Temirov'], [11, 'Tim Elliott'],
@@ -30,8 +30,8 @@ UFC.OFFICIAL_RANKINGS = {
       [6, 'Sean Brady'], [7, 'Belal Muhammad'], [8, 'Leon Edwards'], [9, 'Mike Malott'], [10, 'Kamaru Usman'], [11, 'Uroš Medić'],
       [12, 'Yaroslav Amosov'], [13, 'Joaquin Buckley'], [14, 'Kevin Holland'], [15, 'Daniel Rodriguez']],
     MW: [['C', 'Sean Strickland'], [1, 'Khamzat Chimaev'], [2, 'Dricus Du Plessis'], [3, 'Nassourdine Imavov'], [4, 'Brendan Allen'], [5, 'Caio Borralho'],
-      [6, 'Joe Pyfer'], [7, 'Gregory Rodrigues'], [8, 'Anthony Hernandez'], [9, 'Israel Adesanya'], [10, 'Christian Leroy Duncan'], [11, 'Ikram Aliskerov'],
-      [12, 'Abus Magomedov'], [13, 'Bo Nickal'], [14, 'Shara Magomedov'], [15, 'Jared Cannonier']],
+      [6, 'Joe Pyfer'], [7, 'Gregory Rodrigues'], [8, 'Anthony Hernandez'], [9, 'Christian Leroy Duncan'], [10, 'Roman Kopylov'], [11, 'Ikram Aliskerov'],
+      [12, 'Abus Magomedov'], [13, 'Israel Adesanya'], [14, 'Bo Nickal'], [15, 'Shara Magomedov']],
     LHW: [['C', 'Carlos Ulberg'], [1, 'Magomed Ankalaev'], [2, 'Navajo Stirling'], [3, 'Jiří Procházka'], [4, 'Alex Pereira'], [5, 'Khalil Rountree Jr.'],
       [6, 'Dominick Reyes'], [7, 'Paulo Costa'], [8, 'Bogdan Guskov'], [9, 'Azamat Murzakanov'], [10, 'Robert Whittaker'], [11, 'Jan Błachowicz'],
       [12, 'Abdul Rakhman Yakhyaev'], [13, 'Alonzo Menifield'], [14, 'Reinier de Ridder'], [15, 'Nikita Krylov']],
@@ -46,7 +46,7 @@ UFC.OFFICIAL_RANKINGS = {
       [12, "Casey O'Neill"], [13, 'Eduarda Moura'], [14, 'Regina Tarin'], [15, 'Gabriella Fernandes']],
     WBW: [['C', 'Kayla Harrison'], [1, 'Amanda Nunes'], [2, 'Julianna Peña'], [2, 'Joselyne Edwards'], [4, 'Ailin Perez'], [5, 'Luana Santos'],
       [6, 'Yana Santos'], [7, 'Bia Mesquita'], [8, 'Raquel Pennington'], [9, 'Jacqueline Cavalcanti'], [10, 'Karol Rosa'], [11, 'Michelle Montague'],
-      [12, 'Macy Chiasson'], [13, 'Nora Cornolle'], [14, 'Alice Pereira'], [15, 'Chelsea Chandler']]
+      [12, 'Nora Cornolle'], [13, 'Alice Pereira'], [14, 'Chelsea Chandler'], [15, 'Melissa Croden']]
   }
 };
 

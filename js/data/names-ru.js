@@ -74,6 +74,7 @@ UFC.VENUE_RU = {
   'Meta APEX, Las Vegas': 'Meta APEX, Лас-Вегас',
   'Afterpay Arena, Sydney': 'Afterpay Arena, Сидней',
   'Rocket Arena, Cleveland': 'Rocket Arena, Кливленд',
+  'Kia Center, Orlando': 'Kia Center, Орландо',
   'Mexico City': 'Мехико',
   'Doha, Qatar': 'Доха, Катар',
   'Climate Pledge Arena, Seattle': 'Climate Pledge Arena, Сиэтл',

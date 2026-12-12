@@ -13,8 +13,8 @@ UFC.EN_NOTES = {
     'Opens up on the entry in the first two minutes — chin up, the counter over the jab is there.'
   ],
   'alexandre-pantoja': [
-    'Invites exchanges so the opponent shoots in — then takes the back in the scramble. Holds a body triangle for 3–4 minutes.',
-    'Speeds up in rounds 4–5: multiple title defences without ever fading.',
+    'Invites exchanges so the opponent shoots, then takes the back in the scramble.',
+    'Holds pace for five rounds: in title defences he beat Royval and Erceg on points and choked out Asakura and Kara-France in rounds 2 and 3.',
     'Against lefties he happily goes open stance and fires the right straight down the inside line — his main striking weapon.'
   ],
   'tatsuro-taira': [
@@ -24,42 +24,42 @@ UFC.EN_NOTES = {
   ],
   'brandon-royval': [
     'Switches stance constantly and throws flying knees — hard to read, but the switch often leaves him without a planted base.',
-    'Absorbs more than he lands (5.4 vs 5.0 per minute) — the core risk against a sharp boxer.',
+    'Absorbs more than he lands (5.4 vs 5.0 per minute): a sharp boxer wins the exchanges.',
     'Barely stops takedowns, but is dangerous off his back with guillotines and kimuras — shooting on him is costly.'
   ],
   'manel-kape': [
     'Counter-puncher: circles out and catches the advancing man with a left hook and uppercut. If nobody comes forward, the round is empty.',
-    'Heaviest hands in the division per minute. Mostly just watches for the first 2–3 minutes.',
+    'Slow starter: spends the opening minutes reading the opponent and throws little.',
     'Output drops noticeably in round 3 — pressure wrestlers steal the late stretches.'
   ],
   'petr-yan': [
     'Spends round 1 reading: tests reactions to feints and from round 2 fires into the openings he found.',
     'Against orthodox fighters he switches to southpaw and digs the left straight to the liver — the classic closed-stance answer.',
-    'Championship rounds are his territory: he raises the pace in 4–5 and wins them more often than the first two.'
+    'Five rounds are familiar ground: he won both title fights with Dvalishvili on the cards.'
   ],
   'merab-dvalishvili': [
-    'Six takedown attempts per 15 minutes — it is volume, not accuracy: by round 4 the opponent\'s defence breaks on its own.',
-    'Best gas tank in the UFC: round-5 pace equals round 1. You cannot wait him out.',
-    'Shoots without setting it up with strikes — a well-timed uppercut or knee on the entry is his main risk.'
+    'Averages 6 takedowns per 15 minutes at 37% accuracy (ufc.com): it is the volume of attempts, not precision.',
+    'His pace holds into round 5: that is how he outpointed O\'Malley (UFC 306) and Umar Nurmagomedov (UFC 311).',
+    'Shoots without setting it up with strikes, so a well-timed uppercut or knee on the entry is dangerous for him.'
   ],
   'umar-nurmagomedov': [
-    'Southpaw with a long straight and a body kick; holds outside foot position against orthodox and punishes every step in.',
+    'Works from long range: a long straight and a body kick, punishing every step in.',
     'Blends striking and wrestling: one-two → single leg. 90% takedown defence — nearly impossible to put down.',
-    'Slowed late against Merab and dropped rounds 4–5 — the big question before any title fight.'
+    'Slowed late against Merab (UFC 311) and dropped rounds 4 and 5.'
   ],
   'sean-omalley': [
-    'Best long-range counter striker in the division: the right straight on the opponent\'s step, knockout power with no wind-up.',
-    'Two losses to Merab exposed it: pinned on the fence he loses all his weapons and cannot turn out.',
+    'Long-range counter striker: the right straight on the opponent\'s step, thrown with no wind-up.',
+    'Lost to Merab twice, on points at UFC 306 and by choke in round 3 at UFC 316. Pinned on the fence, he barely strikes.',
     'Switches for angles, not defence — in southpaw he leaves the liver open for a right body kick.'
   ],
   'cory-sandhagen': [
-    'Switches stance more than anyone in the top 10, mixes spinning shots and flying knees — awkward at open range.',
-    'The problem is a wrestler who closes distance: pinned, Sandhagen gives away rounds even though he is hard to finish.',
+    'Switches stance often and adds spinning shots and flying knees. Awkward to face at open range.',
+    'Loses to wrestlers who close the distance: Umar Nurmagomedov and Dvalishvili took rounds from him on the fence.',
     'Holds pace for five rounds, but late he outworks rather than finishes.'
   ],
   'alexander-volkanovski': [
     'Builds fights on feints and rhythm: shows a shot, reads the reaction and by round 3 hits exactly where the opponent defends wrong.',
-    'Three stoppage losses in 2023–2024 — the chin is not what it was; a powerful aggressive striker can end it early.',
+    'Two straight knockout losses, to Makhachev (2023) and Topuria (2024): a powerful striker can end it early.',
     'Uses wrestling surgically: a takedown late in the round to steal it on the cards.'
   ],
   'diego-lopes': [
@@ -70,11 +70,11 @@ UFC.EN_NOTES = {
   'movsar-evloev': [
     'Clinch takedown along the fence is his main road. Calm top control: hits, holds, never lets you up.',
     'Not a puncher on the feet — jab and low kicks just to get into the clinch. Almost no UFC finishes.',
-    'Every fight is a grinding decision, but his round-3 pace never drops — his trump card against strikers with cardio issues.'
+    'Most of his UFC wins are decisions; his pace does not drop by round 3.'
   ],
   'max-holloway': [
-    'Volume that breaks people: 7+ significant strikes a minute, jab head and body, talking the whole time.',
-    'Round 5 is Holloway\'s best round: he throws more late than early.',
+    '7.2 significant strikes per minute (ufc.com): jab to head and body, pressure without pauses.',
+    'Does not slow down late: throws as much in the late rounds as in round 1.',
     'The Topuria KO was the first of his career; against an explosive puncher he stays in the pocket too long.'
   ],
   'jean-silva': [
@@ -89,17 +89,17 @@ UFC.EN_NOTES = {
   ],
   'arman-tsarukyan': [
     'Fast takedowns: double legs from the middle of the cage, not just on the fence. Gets up top and immediately strikes.',
-    'Absorbs only 1.6 per minute — the lowest in the top 5. Beats volume strikers on defence, not by trading.',
-    'Balanced: his close decision loss to Makhachev proved he can go 5 rounds with the elite.'
+    'Absorbs 1.6 significant strikes per minute (ufc.com): beats volume strikers on defence, not by trading.',
+    'Lost a close three-round decision to Makhachev in 2019.'
   ],
   'charles-oliveira': [
     'UFC record holder for submissions: rear-naked choke, guillotine, triangle — any mistake on the mat ends the fight.',
-    'His classic script: gets dropped in round 1 — and wins in round 2. Betting on an early KO against him is risky.',
-    'Only 56% takedown defence, but it is a trap: many opponents avoid shooting because he is more dangerous off his back.'
+    'An early knockdown does not stop him: Chandler hurt him in round 1, and Oliveira won by TKO in round 2.',
+    'Only 56% takedown defence, but shooting on him is risky: off his back he hunts submissions.'
   ],
   'justin-gaethje': [
     'Low kick to the lead leg from minute one. By round 3 the opponent stands on one leg and cannot punch.',
-    'Absorbs 7.4 per minute — the most in the top 15. A clean puncher can catch him on the way in.',
+    'Absorbs 7.4 significant strikes per minute (ufc.com): an accurate puncher can catch him on the way in.',
     'A wrestler by background (NCAA), but only uses it to get up. Defence relies on range and low kicks.'
   ],
   'paddy-pimblett': [
@@ -109,63 +109,63 @@ UFC.EN_NOTES = {
   ],
   'mauricio-ruffy': [
     'Relaxed stance, karate footwork and spinning shots from a standstill — finishes without warming up.',
-    'Has not yet faced a top-10 wrestler — the main question for his rise.',
+    'Lost his first fight with a top-5 wrestler: Tsarukyan finished him with elbows in round 1 (UFC 331).',
     'Has never seen round 5; a long fight against pressure will be the test.'
   ],
   'islam-makhachev': [
     'Southpaw: keeps his lead foot outside and fires the left straight to body and head. Against orthodox it also opens the liver kick.',
     'Clinch takedowns, trips, wrist control — 60% accuracy. Transitions from the takedown straight into the arm-triangle.',
-    'Only increases pressure in rounds 4–5; just one UFC fight went to a close decision.'
+    'Pressure does not drop in rounds 4–5; only the first Volkanovski fight (2023) was close on the cards.'
   ],
   'jack-della-maddalena': [
     'Boxing in 4–5 punch combinations with an emphasis on the body; explodes at the end of rounds.',
-    'Takedown defence is 66% — against an elite wrestler he gives away rounds, and getting up on the fence drains him.',
+    '66% takedown defence: Makhachev took him down every round and won the belt (UFC 322).',
     'Won the belt in a five-round fight and holds the pace — but top pressure visibly slows him.'
   ],
   'belal-muhammad': [
-    'Chain wrestling on the fence: 10–15 attempts per fight. Low accuracy, but the opponent is always defending.',
+    'Chain wrestling on the fence: 32% accuracy (ufc.com), but the opponent is always defending.',
     'Wins round 5 through pressure — you will not wait him out in a long fight.',
-    'Little power: rarely finishes — he can only win on the scorecards.'
+    'Little power: most of his UFC wins are decisions.'
   ],
   'shavkat-rakhmonov': [
-    'Has finished 100% of his UFC fights — chokes from any position; the guillotine on the opponent\'s shot is his signature.',
-    'Longest reach in the top 5 (196 cm) — front kicks and straights keep people out.',
+    'Every UFC win before the Garry fight (decision, UFC 310) was a finish. Often catches a guillotine on the opponent\'s shot.',
+    '196 cm reach: front kicks and straights keep people out.',
     'A long injury layoff — first-round rust is a real factor.'
   ],
   'ian-machado-garry': [
     'Long range, low kick and right straight — works like a classic karateka and refuses to let you in.',
-    'Surprised everyone with his defence and get-ups against Rakhmonov; a wrestler holding him on the fence remains the issue.',
+    'Defended and got up for five rounds against Rakhmonov; a wrestler who holds him on the fence is still a danger.',
     'Against lefties he leans toward open stance, where his right straight goes down the middle.'
   ],
   'michael-morales': [
     'Cold-blooded counter puncher with a right cross; finishes with flurries on the fence once the opponent is hurt.',
-    '86% takedown defence so far, but untested against the elite.',
+    '86% takedown defence: Brady could not take him down, and Morales stopped him in round 1.',
     'Has never been in rounds 4–5 — an unknown variable for a title fight.'
   ],
   'khamzat-chimaev': [
     'Double leg from second one, relentless top control — kept Du Plessis under him almost the entire fight.',
     'After Burns and Usman there were round-3 questions; he held pace against Du Plessis but still drops output late.',
-    'If the takedowns do not land in the first 7–8 minutes, he becomes a striker with little variety.'
+    'If the takedowns do not land in the early rounds, he becomes a striker with little variety.'
   ],
   'dricus-du-plessis': [
     'Unorthodox technique: strikes from awkward angles, switches stance mid-combination, feints with his body.',
     'Takedown defence is only 58% — against a wrestler of Chimaev\'s level it became the deciding factor.',
-    'Has won several title fights in the late rounds — by round 4 the opponent usually breaks first.'
+    'The late rounds are his: he choked out Adesanya in round 4 and beat Strickland twice on points over five rounds.'
   ],
   'nassourdine-imavov': [
     'Precise right straight and rhythm changes; at his best on the back foot when the opponent lunges.',
     'Sometimes switches to southpaw for a body kick — opens an angle against orthodox fighters.',
-    '72% takedown defence — vulnerable to an elite wrestler on the fence.'
+    '72% takedown defence: a strong wrestler can hold him on the fence.'
   ],
   'sean-strickland': [
     'Philly shell and jab, jab, jab — for 5 rounds. Does not knock people out, but erodes them with volume.',
     'Low power — against the chins of Du Plessis or Chimaev he can only win on points.',
-    'One of the best engines in the division; by round 5 he absorbs less than in round 1.'
+    'Holds pace for five rounds: the title fights with Adesanya and both with Du Plessis went the distance.'
   ],
   'caio-borralho': [
     'Patient southpaw counter striker — waits for the orthodox man to step and fires the left straight down the inside line.',
     'Takedowns off the opponent\'s attack: they lunge — Borralho drops into the shot.',
-    'Minimal damage, maximum control — wins on points, but very reliably.'
+    'Absorbs 2.0 significant strikes per minute (ufc.com): takes few risks and controls position.'
   ],
   'paulo-costa': [
     'Stands square and almost never changes stance: against a southpaw his lead foot ends up inside, and the left cross to the liver lands again and again. He needs to step his right foot outside vs lefties — and rarely does.',
@@ -173,9 +173,9 @@ UFC.EN_NOTES = {
     'Speed drops sharply in round 3 — if the opponent survives the first 10 minutes, the fight turns.'
   ],
   'alex-pereira': [
-    'Left hook on the step back — the most dangerous counter in the UFC. In the Ankalaev rematch he led himself and finished in round 1.',
+    'His main counter is the left hook on the step back. In the Ankalaev rematch he led himself and finished it in round 1.',
     'Low kick to the lead leg and clinch knees — everything he throws can end the fight.',
-    '70% takedown defence — a wrestler who can hold him on the fence is the main risk.'
+    '70% takedown defence: a wrestler who can hold him on the fence is a danger to him.'
   ],
   'magomed-ankalaev': [
     'Strong clinch on the fence — that is how he won the first Pereira fight: taking away distance and angles.',
@@ -184,12 +184,12 @@ UFC.EN_NOTES = {
   ],
   'jiri-prochazka': [
     'Hands low, head on the centre line — 45% defence. Every fight turns into a shootout.',
-    'Unorthodox rhythm and strikes from impossible positions; a 203 cm reach lets him hit from long range.',
+    'Unorthodox rhythm and strikes from awkward positions; a 203 cm reach lets him hit from long range.',
     'More dangerous on the mat than he looks — choked out Teixeira in round 5.'
   ],
   'carlos-ulberg': [
-    'City Kickboxing striker: right straight down the middle and body kicks. Long winning streak.',
-    'Takedown defence relies on range and get-ups — the Adesanya partnership shows.',
+    'City Kickboxing striker: right straight down the middle and body kicks. Has not lost since his UFC debut (2021).',
+    '85% takedown defence, built on range and get-ups.',
     'Not yet tested in rounds 4–5 against a top opponent.'
   ],
   'dominick-reyes': [
@@ -199,22 +199,22 @@ UFC.EN_NOTES = {
   ],
   'tom-aspinall': [
     'Welterweight speed in a heavyweight body: one-two with a step in — most fights ended in round 1.',
-    'Average fight time is about 2 minutes. Nobody knows how he looks in rounds 4–5.',
+    'Has never gone five rounds in the UFC: how he looks in rounds 4–5 is unknown.',
     'BJJ black belt and top-10 wrestling — takedowns are no plan B against him.'
   ],
   'ciryl-gane': [
     'Middleweight footwork with a 206 cm reach — jab, oblique kick, exit. Very hard to catch.',
-    'Takedown defence 46% — Ngannou and Jones took him down with ease. Wrestling is the big hole.',
+    'Takedown defence 46% — Ngannou and Jones took him down with ease. Wrestling is his weak spot.',
     'Moves beautifully for 5 rounds, but under pressure he shells up and stops striking.'
   ],
   'alexander-volkov': [
-    'The most disciplined striker in the division: jab, body kick, distance. Uses every inch of his 201 cm.',
-    'A strong wrestler overloads him (Blaydes, Pavlovich), but against strikers he wins on range.',
-    'Still gets caught on the entry by explosive punchers — his main risk.'
+    'A disciplined striker: jab, body kick, distance. Uses every inch of his 201 cm.',
+    'A strong wrestler overloads him (Blaydes, 2020), while against strikers he wins on range.',
+    'Gets caught on the entry by explosive punchers: Lewis knocked him out in 2018.'
   ],
   'curtis-blaydes': [
     'Division record holder for takedowns — double legs from the centre and ground-and-pound.',
-    'The chin is the main problem: four KO losses. Against a puncher every entry is a risk.',
+    'Has been knocked out by Ngannou, Lewis, Pavlovich and Aspinall: against a puncher every entry is a risk.',
     'Striking has improved, but it only works as a setup for the shot.'
   ],
   'sergei-pavlovich': [
@@ -232,14 +232,14 @@ Object.assign(UFC.EN_NOTES, {
     'Four title fights with Figueiredo — five rounds at a high pace are normal for him.'
   ],
   'kai-kara-france': [
-    'Counter puncher with a right cross on the opponent\'s step; the heaviest hands among City Kickboxing\'s flyweights.',
+    'City Kickboxing counter puncher: the right cross on the opponent\'s step.',
     '77% takedown defence, but on the fence he loses position to a sticky wrestler.',
-    'Gave up his back in a scramble against Pantoja — the main hole is getting up off the fence.'
+    'Against Pantoja (UFC 317) he gave up his back in a scramble and was choked out in round 3.'
   ],
   'mario-bautista': [
     'Volume and level changes: body shot → shot, pressure without pauses.',
     'Strong scrambler, catches chokes as opponents come out of takedowns.',
-    'Against a more accurate southpaw striker (the Umar fight) he never found range and lost every round.'
+    'Never found his range against Umar Nurmagomedov and lost a decision.'
   ],
   'song-yadong': [
     'Explosive right-hand counters, real power for bantamweight.',
@@ -249,17 +249,17 @@ Object.assign(UFC.EN_NOTES, {
   'lerone-murphy': [
     'Patient counter puncher: range, low kicks and a spinning elbow — that is how he knocked out Pico.',
     '80% takedown defence and calm get-ups; shoots himself to steal rounds.',
-    'Unbeaten in the UFC, but has not yet faced sustained pressure from an elite wrestler.'
+    'Record 17-1-1 (ufc.com): one loss in his career.'
   ],
   'aljamain-sterling': [
-    'Takes the back from the clinch and holds a body triangle for minutes — the best back control in the lighter weights.',
+    'Takes the back from the clinch and holds a body triangle for long stretches.',
     'On the feet it is only setup: long-range kicks and level changes.',
     'No power: against a sturdy wrestler (Evloev) he could neither finish nor take him down.'
   ],
   'mateusz-gamrot': [
-    'Non-stop chain wrestling — almost 5 attempts per 15 minutes, wins on volume.',
-    'One of the best engines in the division; his round-3 pace is higher than round 1.',
-    'Against an elite grappler (Oliveira) he ends up in submission positions himself.'
+    'Non-stop chain wrestling: 4.9 takedowns per 15 minutes (ufc.com).',
+    'His pace does not drop by round 3.',
+    'Lost decisions to Tsarukyan and Dariush (both in 2022).'
   ],
   'renato-moicano': [
     'Long jab and low kick, leads at mid-range.',
@@ -277,51 +277,51 @@ Object.assign(UFC.EN_NOTES, {
     'Two straight losses, the second by Prates KO — less confidence in exchanges.'
   ],
   'robert-whittaker': [
-    'In-and-out blitzes with a right cross and kicks; some of the best footwork in the division.',
-    '82% takedown defence going backwards, but in the clinch with Chimaev he was choked almost immediately.',
-    'After several hard losses in a row, the speed is not what it was.'
+    'In-and-out blitzes with a right cross and kicks.',
+    '82% takedown defence, but Chimaev got hold of him in the clinch and finished him with a face crank in round 1 (UFC 308).',
+    'Stopped by Du Plessis (2023) and Chimaev (2024).'
   ],
   'reinier-de-ridder': [
-    'Clinch on the fence → trip → back. On the mat he is one of the best in the division.',
+    'Clinch on the fence → trip → back. 1.5 submission attempts per 15 minutes (ufc.com).',
     'Awkward on the feet, but a long front kick and knee keep distance.',
     'Wins over Holland and Nickal came from the clinch — dangerous for anyone who closes distance.'
   ],
   'khalil-rountree': [
     'Southpaw Muay Thai: low kick to the orthodox lead leg and the left straight are his main tools.',
-    'One of the heaviest hitters in the division; won rounds against Pereira through courage and power.',
+    'Hits hard: lasted three rounds with Pereira (UFC 307) and lost by TKO in round 4.',
     'Minimal wrestling, defence relies on mobility.'
   ],
   'jamahal-hill': [
-    'Southpaw with a long straight and high volume — the fastest jab at light heavyweight.',
-    'Since the Achilles injury — a run of knockout losses: chin and mobility are not what they were.',
+    'Southpaw with a long straight: 6.8 significant strikes per minute (ufc.com).',
+    'Since the Achilles injury he has been stopped by Pereira (2024) and Rountree (2025).',
     '72% takedown defence built on frames and reach.'
   ],
   'jailton-almeida': [
-    'Almost 6 takedown attempts per 15 minutes and an instant transition to mount — a middleweight\'s profile at heavyweight.',
+    '5.6 takedowns per 15 minutes (ufc.com) and a quick transition to mount.',
     'Limited on the feet: if the takedown fails, he becomes a target for punchers.',
     'Rear-naked choke and arm-triangle are his main paths to victory.'
   ]
 });
 
 UFC.EN_MATCHUPS = {
-  'oliveira-lopes': { label: 'UFC 335 · BMF title', angle: 'Lopes moves up to lightweight for Oliveira: two of the most dangerous submission artists with real power.',
-    keys: ['Lopes is coming off the Volkanovski loss — how does his frame carry to 155?', 'Oliveira is one of the best submission fighters in UFC history: the mat is riskier for Lopes than the exchanges.'] },
-  'pereira-pavlovich': { label: 'UFC 335 · Heavyweight', angle: 'After losing to Gane, Pereira stays at heavyweight — against the division\'s fastest-starting puncher.',
+  'oliveira-lopes': { label: 'UFC 335 · BMF title', angle: 'Lopes moves up to lightweight to fight Oliveira. Both win by submission and by knockout.',
+    keys: ['Lopes is coming off the Volkanovski loss and moving up to 155 lb.', 'Oliveira holds the UFC record for submission wins: the mat is riskier for Lopes than the exchanges.'] },
+  'pereira-pavlovich': { label: 'UFC 335 · Heavyweight', angle: 'After losing to Gane, Pereira stays at heavyweight. Pavlovich once scored six straight first-round knockouts in the UFC.',
     keys: ['Pavlovich starts instantly — Pereira cannot spend the first minute feeling him out.', 'Pereira\'s low kicks vs Pavlovich\'s stance are the path to a decision in a long fight.'] },
-  'gaethje-tsarukyan': { label: 'Lightweight · title', angle: 'The new champion himself named Tsarukyan the deserving contender — wrestling vs the division\'s most dangerous brawler.',
-    keys: ['Gaethje\'s takedown defence is the big question: Tsarukyan shoots and holds top.', 'If Arman trades on the feet, Gaethje drags him into his fight and his low kicks.'] },
-  'strickland-chimaev': { label: 'Middleweight · rematch', angle: 'A split decision at UFC 328 — the rematch sells itself.',
+  'gaethje-tsarukyan': { label: 'Lightweight · title', angle: 'The new champion himself named Tsarukyan the deserving contender: a wrestler against a striker who likes to trade.',
+    keys: ['Tsarukyan shoots and holds top; Gaethje stops 75% of takedowns (ufc.com).', 'If Arman trades on the feet, Gaethje drags him into his fight and his low kicks.'] },
+  'strickland-chimaev': { label: 'Middleweight · rematch', angle: 'Their first fight at UFC 328 ended in a split decision.',
     keys: ['Chimaev won the early rounds with wrestling — and hit the cardio wall in 4–5 again.', 'Strickland\'s jab and defence worked; Khamzat needs instant takedowns.'] },
   'gane-aspinall': { label: 'Heavyweight · unfinished business', angle: 'Gane is undisputed champion, Aspinall is #1. Their first fight ended without a result.',
     keys: ['Aspinall can wrestle — Gane defends only 46% of takedowns.', 'Gane survived five rounds of Hokit\'s pressure — the cardio edge is the Frenchman\'s.'] },
   'ulberg-ankalaev': { label: 'Light Heavyweight · title', angle: 'Ulberg\'s first defence after his knee injury — against the #1 and former champion.',
     keys: ['Ulberg\'s early power vs Ankalaev\'s clinch and patience.', 'The knee after injury: can Carlos manage distance for 25 minutes?'] },
-  'yan-omalley': { label: 'Bantamweight · rematch', angle: 'After the Merab trilogy, the logical next fight for Yan is the O\'Malley rematch.',
-    keys: ['O\'Malley took the first fight (UFC 280) by a disputed split decision — Yan pressured and wrestled.', 'O\'Malley\'s range and accuracy are the weapons against Yan\'s slow starts.'] },
+  'yan-omalley': { label: 'Bantamweight · rematch', angle: 'After the Merab trilogy, next in line for Yan is O\'Malley, who won their first fight.',
+    keys: ['O\'Malley took the first fight (UFC 280) by a disputed split decision — Yan pressured and wrestled.', 'O\'Malley lands 60% of significant strikes (ufc.com) and works at range, while Yan starts slowly.'] },
   'van-kape': { label: 'Flyweight · title', angle: 'Two Van defences in 2026 — next in line is Manel Kape, tied at #1.',
     keys: ['Van wins on volume — Kape needs pinpoint counters.', 'Kape starts slowly: Van banks rounds before he warms up.'] },
   'makhachev-morales': { label: 'Welterweight · contender', angle: 'Islam\'s 17-fight win streak against the undefeated Morales.',
     keys: ['Morales has never been in rounds 4–5 — that is exactly where Makhachev wins.', 'Morales\'s reach and power are a problem on the entry.'] },
   'topuria-pimblett': { label: 'Lightweight · comeback', angle: 'Topuria named Pimblett as his comeback opponent after his first loss.',
-    keys: ['Topuria fights for the first time after a loss — a mental question.', 'Pimblett went five rounds with Gaethje — but Topuria\'s power is another level.'] }
+    keys: ['Topuria fights for the first time after a loss — a mental question.', 'Pimblett went five rounds with Gaethje; Topuria knocked out Volkanovski, Holloway and Oliveira.'] }
 };

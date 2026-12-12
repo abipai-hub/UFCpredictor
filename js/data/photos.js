@@ -311,7 +311,16 @@ UFC.PHOTOS = {
   'henry-cejudo': 'h:2025-12/CEJUDO_HENRY_12-06.png?itok=8rZfmi_1',
   'michael-page': 'h:2026-03/PAGE_MICHAEL_03-21.png?itok=oSvGjLsI',
   'kai-asakura': 'h:2026-08/ASAKURA_KAI_08-29.png?itok=ANrEoOEE',
-  'felipe-lima': 'h:2026-09/LIMA_FELIPE_09-05.png?itok=Gcgloznv'
+  'felipe-lima': 'h:2026-09/LIMA_FELIPE_09-05.png?itok=Gcgloznv',
+  'jared-gordon': 'h:2026-12/GORDON_JARED_12-12.png?itok=sYBDCZsA',
+  'malcolm-wellmaker': 'h:2026-12/WELLMAKER_MALCOM_12-12.png?itok=W2A5iKqH',
+  'angela-hill': 'h:2026-12/HILL_ANGELA_12-12.png?itok=Htp0WLD3',
+  'shanelle-dyer': 'h:2026-12/DYER_SHANELLE_12-12.png?itok=8WOey_Al',
+  'cody-garbrandt': 'h:2026-07/GARBRANDT_CODY_07-11.png?itok=t961sbuQ',
+  'carlos-vera': 'h:2025-03/VERA_CARLOS_03-15.png?itok=q-tZ8BxK',
+  'jovan-leka': 'h:2026-07/LEKA_JOVAN_08-01.png?itok=V4dTgAL6',
+  'alex-perez': 'h:2026-08/PEREZ_ALEX_08-29.png?itok=TD2d2mAo',
+  'sean-king-iii': 'h:2026-09/KING_III_SEAN_09-12.png?itok=SXCtrlav'
 };
 
 /* id → URL портрета. big = true для крупных аватаров (lg/xl): берём оригинал 520×325 — он резче */

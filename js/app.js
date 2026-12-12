@@ -633,11 +633,11 @@
         <div><h2><a href="#/event/${ev.id}">${esc(evName(ev))}</a></h2><p>${fmtDate(ev)} · ${esc(UFC.venueOf(ev))}</p>${eventNote(ev)}</div>
         ${eventBadge(ev)}
       </header>
-      <section class="cardsec cs-main">
+      ${main.length ? `<section class="cardsec cs-main">
         <h3 class="cs-head">${cardSecTitle('Main card', main.length)}</h3>
         <div class="hl-grid">${top.map((f) => headlineFight(ev, f)).join('')}</div>
         ${rest.length ? `<div class="fc-grid">${rest.map((f) => fightCard(ev, f)).join('')}</div>` : ''}
-      </section>
+      </section>` : ''}
       ${prelimSection(ev, pre, (l) => `<div class="fc-grid">${l.map((f) => fightCard(ev, f)).join('')}</div>`)}
     </section>`;
   }
