@@ -11,6 +11,26 @@
 window.UFC = window.UFC || {};
 
 UFC.JUDGE_CARDS = [
+  /* ── UFC 335 · 12 дек 2026 (раунды совпадают с RoundScores ufc.com) ── */
+  { ev: 'ufc-335', pair: ['brandon-moreno', 'charles-johnson'], first: 'brandon-moreno',
+    src: 'https://mmadecisions.com/decision/16527/Brandon-Moreno-vs-Charles-Johnson',
+    judges: [['Ben Cartlidge', '9-10 10-9 10-9'], ['Derek Cleary', '9-10 10-9 10-9'], ["Sal D'Amato", '9-10 10-9 10-9']] },
+  { ev: 'ufc-335', pair: ['jared-gordon', 'king-green'], first: 'jared-gordon',
+    src: 'https://mmadecisions.com/decision/16526/Jared-Gordon-vs-King-Green',
+    deduction: { ru: 'Грину снят 1 балл в R1 (тычок в глаз)', en: 'Green docked 1 point in R1 (eye poke)' },
+    judges: [['Michael Bell', '9-9 10-9 10-9'], ['Eric Colón', '9-9 10-9 10-9'], ['Clemens Werner', '9-9 10-9 10-9']] },
+  { ev: 'ufc-335', pair: ['ethyn-ewing', 'kyler-phillips'], first: 'ethyn-ewing',
+    src: 'https://mmadecisions.com/decision/16524/Ethyn-Ewing-vs-Kyler-Phillips',
+    judges: [['Michael Bell', '9-10 10-9 10-9'], ["Sal D'Amato", '10-9 10-9 10-9'], ['Ron McCarthy', '9-10 10-9 10-9']] },
+  { ev: 'ufc-335', pair: ['john-yannis', 'malcolm-wellmaker'], first: 'john-yannis',
+    src: 'https://mmadecisions.com/decision/16519/John-Yannis-vs-Malcolm-Wellmaker',
+    judges: [['Ben Cartlidge', '9-10 10-9 10-9'], ['Mark Smith', '9-10 9-10 10-9'], ['Clemens Werner', '9-10 10-9 10-9']] },
+  { ev: 'ufc-335', pair: ['angela-hill', 'shanelle-dyer'], first: 'angela-hill',
+    src: 'https://mmadecisions.com/decision/16518/Angela-Hill-vs-Shanelle-Dyer',
+    judges: [['Michael Bell', '10-9 10-9 9-10'], ['Derek Cleary', '10-9 10-9 9-10'], ["Sal D'Amato", '10-9 10-9 9-10']] },
+  { ev: 'ufc-335', pair: ['roque-conceicao', 'nilson-rojas'], first: 'roque-conceicao',
+    src: 'https://mmadecisions.com/decision/16517/Roque-Conceicao-vs-Nilson-Rojas',
+    judges: [['Junichiro Kamijo', '9-10 10-8 10-9'], ['Chris Lee', '9-10 10-8 10-9'], ['Tony Weeks', '10-9 10-9 10-9']] },
   /* ── UFC Saudi Arabia · 5 дек 2026 (итоги сверены с официальными FightScores ufc.com) ── */
   { ev: 'ufc-fn-riyadh-2026', pair: ['roman-kopylov', 'israel-adesanya'], first: 'roman-kopylov',
     src: 'https://mmadecisions.com/decision/16513/Roman-Kopylov-vs-Israel-Adesanya',

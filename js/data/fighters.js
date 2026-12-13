@@ -172,7 +172,7 @@ UFC.FIGHTERS = [
   },
   {
     id: 'diego-lopes', name: 'Diego Lopes', ru: 'Диего Лопес', nick: '',
-    div: 'FW', rank: 1, country: 'BRA', born: 1994, rec: [28, 8, 0],
+    div: 'FW', rank: 1, country: 'BRA', born: 1994, rec: [29, 8, 0],
     h: 180, reach: 183, stance: 'Orthodox', styles: ['striker', 'sub'],
     s: { slpm: 4.1, acc: 55, sapm: 3.6, def: 52, td: 0.7, tdAcc: 30, tdDef: 60, sub: 1.4 },
     r: { str: 84, pow: 84, wre: 60, grap: 86, cardio: 82, chin: 84, iq: 74 },
@@ -252,7 +252,7 @@ UFC.FIGHTERS = [
   },
   {
     id: 'charles-oliveira', name: 'Charles Oliveira', ru: 'Чарльз Оливейра', nick: 'Do Bronx',
-    div: 'LW', rank: 3, country: 'BRA', born: 1989, rec: [37, 11, 0],
+    div: 'LW', rank: 3, country: 'BRA', born: 1989, rec: [37, 12, 0],
     h: 178, reach: 188, stance: 'Orthodox', styles: ['sub', 'striker'],
     s: { slpm: 3.4, acc: 53, sapm: 3.2, def: 51, td: 2.3, tdAcc: 40, tdDef: 56, sub: 2.5 },
     r: { str: 82, pow: 80, wre: 70, grap: 98, cardio: 82, chin: 72, iq: 86 },
@@ -466,7 +466,7 @@ UFC.FIGHTERS = [
   /* ───────────── LIGHT HEAVYWEIGHT ───────────── */
   {
     id: 'alex-pereira', name: 'Alex Pereira', ru: 'Алекс Перейра', nick: 'Poatan',
-    div: 'LHW', rank: 4, country: 'BRA', born: 1987, rec: [13, 4, 0],
+    div: 'LHW', rank: 4, country: 'BRA', born: 1987, rec: [14, 4, 0],
     h: 193, reach: 200, stance: 'Orthodox', styles: ['striker', 'counter'],
     s: { slpm: 5.1, acc: 62, sapm: 3.6, def: 52, td: 0.2, tdAcc: 50, tdDef: 70, sub: 0 },
     r: { str: 94, pow: 99, wre: 58, grap: 60, cardio: 78, chin: 84, iq: 84 },
@@ -585,7 +585,7 @@ UFC.FIGHTERS = [
   },
   {
     id: 'sergei-pavlovich', name: 'Sergei Pavlovich', ru: 'Сергей Павлович', nick: '',
-    div: 'HW', rank: 3, country: 'RUS', born: 1992, rec: [21, 3, 0],
+    div: 'HW', rank: 3, country: 'RUS', born: 1992, rec: [21, 4, 0],
     h: 191, reach: 213, stance: 'Southpaw', styles: ['striker', 'pressure'],
     s: { slpm: 4.9, acc: 54, sapm: 2.0, def: 58, td: 0, tdAcc: 0, tdDef: 80, sub: 0 },
     r: { str: 82, pow: 96, wre: 50, grap: 52, cardio: 66, chin: 80, iq: 70 },
@@ -600,7 +600,7 @@ UFC.FIGHTERS = [
   /* ═════════════ РАСШИРЕНИЕ РОСТЕРА ═════════════ */
   {
     id: 'brandon-moreno', name: 'Brandon Moreno', ru: 'Брэндон Морено', nick: 'The Assassin Baby',
-    div: 'FLW', rank: 8, country: 'MEX', born: 1993, rec: [24, 10, 2],
+    div: 'FLW', rank: 8, country: 'MEX', born: 1993, rec: [25, 10, 2],
     h: 170, reach: 178, stance: 'Orthodox', styles: ['striker', 'sub'],
     s: { slpm: 4.3, acc: 44, sapm: 3.6, def: 60, td: 1.5, tdAcc: 42, tdDef: 66, sub: 0.6 },
     r: { str: 82, pow: 72, wre: 74, grap: 84, cardio: 88, chin: 82, iq: 86 },

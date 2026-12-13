@@ -304,14 +304,12 @@ Object.assign(UFC.EN_NOTES, {
 });
 
 UFC.EN_MATCHUPS = {
-  'oliveira-lopes': { label: 'UFC 335 · BMF title', angle: 'Lopes moves up to lightweight to fight Oliveira. Both win by submission and by knockout.',
-    keys: ['Lopes is coming off the Volkanovski loss and moving up to 155 lb.', 'Oliveira holds the UFC record for submission wins: the mat is riskier for Lopes than the exchanges.'] },
-  'pereira-pavlovich': { label: 'UFC 335 · Heavyweight', angle: 'After losing to Gane, Pereira stays at heavyweight. Pavlovich once scored six straight first-round knockouts in the UFC.',
-    keys: ['Pavlovich starts instantly — Pereira cannot spend the first minute feeling him out.', 'Pereira\'s low kicks vs Pavlovich\'s stance are the path to a decision in a long fight.'] },
+  'strickland-imavov': { label: 'UFC 337 · Middleweight title', angle: 'A rematch of their 2023 fight, which Strickland won by unanimous decision on short notice at light heavyweight. Imavov comes in on a five-fight win streak.',
+    keys: ['Strickland makes his first defence since beating Chimaev by split decision at UFC 328.', 'Imavov did not fight in 2026 (ufc.com).'] },
+  'masvidal-perry': { label: 'UFC 337 · Welterweight', angle: 'Masvidal comes out of retirement; Perry returns to the UFC after five years in bare-knuckle fighting.',
+    keys: ['Masvidal has not fought since April 2023, when he lost to Burns at UFC 287.', 'Perry last fought in the UFC in April 2021.'] },
   'gaethje-tsarukyan': { label: 'Lightweight · title', angle: 'The new champion himself named Tsarukyan the deserving contender: a wrestler against a striker who likes to trade.',
     keys: ['Tsarukyan shoots and holds top; Gaethje stops 75% of takedowns (ufc.com).', 'If Arman trades on the feet, Gaethje drags him into his fight and his low kicks.'] },
-  'strickland-chimaev': { label: 'Middleweight · rematch', angle: 'Their first fight at UFC 328 ended in a split decision.',
-    keys: ['Chimaev won the early rounds with wrestling — and hit the cardio wall in 4–5 again.', 'Strickland\'s jab and defence worked; Khamzat needs instant takedowns.'] },
   'gane-aspinall': { label: 'Heavyweight · unfinished business', angle: 'Gane is undisputed champion, Aspinall is #1. Their first fight ended without a result.',
     keys: ['Aspinall can wrestle — Gane defends only 46% of takedowns.', 'Gane survived five rounds of Hokit\'s pressure — the cardio edge is the Frenchman\'s.'] },
   'ulberg-ankalaev': { label: 'Light Heavyweight · title', angle: 'Ulberg\'s first defence after his knee injury — against the #1 and former champion.',

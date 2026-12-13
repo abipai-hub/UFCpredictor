@@ -479,7 +479,7 @@
   function cardAccChips(ev) {
     const o = cardAccuracy(ev);
     if (!o.tt) return '';
-    const tip = tr('Фаворит модели против реального победителя (ничьи и NC не считаются)', 'Model favourite vs the actual winner (draws and NCs excluded)');
+    const tip = tr('Фаворит модели в прогнозе до боя против реального победителя (ничьи и NC не считаются)', 'The model\'s pre-fight favourite vs the actual winner (draws and NCs excluded)');
     return `<span class="cacc" title="${tip}"><span class="acc"><b>${o.mh}/${o.mt}</b> Main Card Hits</span>${o.pre ? `<span class="acc"><b>${o.th}/${o.tt}</b> Total Card Accuracy</span>` : ''}</span>`;
   }
 
@@ -511,11 +511,11 @@
     return d.toLocaleDateString(UFC.getLang() === 'en' ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
-  // Совпал ли прогноз модели с итогом (null — no contest)
+  // Совпал ли с итогом прогноз, который сайт опубликовал ДО боя (f.pre, см. events.js).
+  // Задним числом не пересчитываем: без f.pre бой в точность не входит; null — ещё и no contest/ничья.
   function modelCheck(f) {
-    if (!f.result || !f.result.winner) return null;
-    const res = predictFight(f);
-    return { res, hit: res.fav.id === f.result.winner, pct: res.fav === res.a ? res.winA : res.winB };
+    if (!f.result || !f.result.winner || !f.pre || !byId[f.pre.fav]) return null;
+    return { fav: byId[f.pre.fav], pct: f.pre.pct, method: f.pre.method, hit: f.pre.fav === f.result.winner };
   }
 
   function modelAccuracy() {
@@ -563,8 +563,8 @@
 
   function modelChip(f) {
     const c = modelCheck(f);
-    if (!c) return f.result && (f.result.nc || f.result.draw) ? `<span class="mchip mchip-na">${tr('Модель: —', 'Model: —')}</span>` : '';
-    return `<span class="mchip ${c.hit ? 'mchip-hit' : 'mchip-miss'}" title="${tr('Выбор модели', 'Model pick')}: ${esc(nm(c.res.fav))} ${c.pct}%">${c.hit ? '✓' : '✗'} <span class="mchip-l">${tr('Модель', 'Model')}: </span>${esc(surname(c.res.fav))} ${c.pct}%</span>`;
+    if (!c) return f.pre && f.result && (f.result.nc || f.result.draw) ? `<span class="mchip mchip-na">${tr('Модель: —', 'Model: —')}</span>` : '';
+    return `<span class="mchip ${c.hit ? 'mchip-hit' : 'mchip-miss'}" title="${tr('Прогноз до боя', 'Pre-fight pick')}: ${esc(nm(c.fav))} ${c.pct}%">${c.hit ? '✓' : '✗'} <span class="mchip-l">${tr('Модель', 'Model')}: </span>${esc(surname(c.fav))} ${c.pct}%</span>`;
   }
 
   /* Стабильный ключ боя для голосований/оценок (не зависит от порядка в карде) */
@@ -656,7 +656,7 @@
 
   function accuracyBadge() {
     const { hit, total } = modelAccuracy();
-    return total ? `<span class="acc" title="${tr('Прогноз модели на текущих данных против реальных итогов', 'Model forecast on current data vs actual results')}"><b>${hit}/${total}</b> ${tr('точность модели', 'model accuracy')}</span>` : '';
+    return total ? `<span class="acc" title="${tr('Прогнозы, опубликованные до боя, против реальных итогов', 'Picks published before the fight vs actual results')}"><b>${hit}/${total}</b> ${tr('точность модели', 'model accuracy')}</span>` : '';
   }
 
   /* ================= VIEW: карды ================= */
@@ -812,11 +812,11 @@
               : tr('Бой закончился досрочно — записки судей не понадобились.', 'The fight ended early — no scorecards needed.')}</p>`}
           <h2 class="panel-title mt">${tr('Модель против реальности', 'Model vs reality')}</h2>
           ${check ? `<p class="model-check ${check.hit ? 'hit' : 'miss'}">${check.hit ? '✓' : '✗'} ${tr(
-            `Выбор модели — <b>${esc(nm(check.res.fav))}</b> (${check.pct}%, ${({ ko: 'KO/TKO', sub: 'сабмишен', dec: 'решение' })[check.res.method.top]}).`,
-            `The model picked <b>${esc(nm(check.res.fav))}</b> (${check.pct}%, ${({ ko: 'KO/TKO', sub: 'submission', dec: 'decision' })[check.res.method.top]}).`)}
+            `Выбор модели — <b>${esc(nm(check.fav))}</b> (${check.pct}%, ${({ ko: 'KO/TKO', sub: 'сабмишен', dec: 'решение' })[check.method]}).`,
+            `The model picked <b>${esc(nm(check.fav))}</b> (${check.pct}%, ${({ ko: 'KO/TKO', sub: 'submission', dec: 'decision' })[check.method]}).`)}
             ${check.hit ? tr('Прогноз совпал.', 'The pick was right.') : tr('Апсет по версии модели.', 'An upset by the model\'s numbers.')}</p>
-            <p class="muted small">${tr('Считается на текущих данных бойцов, поэтому частично «знает» итог боя.', 'Computed on current fighter data, so it partly “knows” the result.')}</p>`
-            : `<p class="muted">${(r.draw ? tr('Ничья — проверить прогноз нельзя.', 'Draw — nothing to check.') : tr('Бой признан несостоявшимся — проверить прогноз нельзя.', 'No contest — nothing to check.'))}</p>`}
+            <p class="muted small">${tr('Этот прогноз сайт опубликовал до боя.', 'The site published this pick before the fight.')}</p>`
+            : `<p class="muted">${(r.draw ? tr('Ничья — проверить прогноз нельзя.', 'Draw — nothing to check.') : r.nc ? tr('Бой признан несостоявшимся — проверить прогноз нельзя.', 'No contest — nothing to check.') : tr('До этого боя сайт прогноз не публиковал, поэтому в точность модели бой не входит.', 'The site did not publish a pick before this fight, so it does not count towards model accuracy.'))}</p>`}
         </section>
       </div>
       ${roundCardsPanel(ev, f, a, b)}
@@ -1188,6 +1188,14 @@
         </div>
         <p class="muted small">${tr('Полоса «Сила» — среднее экспертных рейтингов модели (40–100). Серия W/L и точки формы — по боям из базы карточек; подтверждённые серии отмечены отдельно. Бейджи-отсылки — фан-сервис.', 'The "Power" bar is the average of the model\'s ratings (40–100). W/L streaks and form dots come from fights in the card database; confirmed streaks are marked. Lore badges are fan service.')}</p>
       </section>
+      ${OFF_R && OFF_R.p4p ? `<section class="block">
+        <div class="block-head"><h2>${tr('Pound-for-pound: официальный топ-15', 'Pound-for-pound: official top 15')}</h2>
+          <p class="sub">${tr('Голосование медиа, все дивизионы', 'Media vote across all divisions')} · ${esc(L(OFF_R.updated))}</p></div>
+        <div class="rk-grid">${[['men', tr('Мужчины', 'Men')], ['women', tr('Женщины', 'Women')]].map(([k, title]) => `<section class="panel"><h3 class="panel-title">${title}</h3><ol class="rk-list">${(OFF_R.p4p[k] || []).map(([rank, name], i) => {
+          const id = idByName[normName(name)], f = id && byId[id];
+          return rkRow(i, rank, f, name, f ? `<span class="muted">${esc(divName(f.div))}</span>` : '');
+        }).join('')}</ol></section>`).join('')}</div>
+      </section>` : ''}
       <section class="block">
         <div class="block-head"><h2>${tr('Где модель и медиа расходятся сильнее всего', 'Where the model and the media disagree most')}</h2>
           <p class="sub">${tr('Разница в 3+ места внутри своего дивизиона', 'A gap of 3+ places within the fighter\'s division')}</p></div>

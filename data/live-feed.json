@@ -1,11 +1,23 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-12",
+  "syncedAt": "2026-12-14",
   "note": {
-    "ru": "Сверено 12 дек 2026 по ufc.com: рейтинги от 8 декабря (Копылов №10 в среднем весе, Адесанья №13), кард UFC 335 после взвешивания, новые бои в Кливленде, добавлен UFC 337. Новых завершённых турниров после 5 декабря нет: UFC 335 проходит 12 декабря.",
-    "en": "Checked Dec 12, 2026 against ufc.com: rankings of Dec 8 (Kopylov No. 10 at middleweight, Adesanya No. 13), the UFC 335 card after the weigh-ins, new bouts in Cleveland, UFC 337 added. No events have finished since Dec 5: UFC 335 takes place on Dec 12."
+    "ru": "Сверено 14 дек 2026 по ufc.com, ufcstats.com и Wikipedia: UFC 335 (12 дек) — Лопес нокаутировал Оливейру на 58-й секунде и забрал пояс BMF, Перейра нокаутировал Павловича во втором раунде; все 13 итогов турнира внесены в базу. Официальные рейтинги — от 8 декабря, после турнира ещё не обновлялись.",
+    "en": "Checked Dec 14, 2026 against ufc.com, ufcstats.com and Wikipedia: UFC 335 (Dec 12) — Lopes knocked out Oliveira 58 seconds in to take the BMF belt, and Pereira knocked out Pavlovich in round 2; all 13 results from the event are in the database. The official rankings are from Dec 8 and have not been updated since the event."
   },
   "results": [
+    {
+      "event": "ufc-335",
+      "a": "charles-oliveira",
+      "b": "diego-lopes",
+      "result": { "winner": "diego-lopes", "round": 1, "time": "0:58" }
+    },
+    {
+      "event": "ufc-335",
+      "a": "alex-pereira",
+      "b": "sergei-pavlovich",
+      "result": { "winner": "alex-pereira", "round": 2, "time": "2:28" }
+    },
     {
       "event": "ufc-fn-riyadh-2026",
       "a": "israel-adesanya",

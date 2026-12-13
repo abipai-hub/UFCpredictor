@@ -19,6 +19,10 @@
                        ctrl:[a,b], kd:[a,b] } или null — тогда UI честно пишет,
                        что цифр нет (оценок «на глаз» не вносим),
                 why    {ru,en} — почему победил
+     pre        прогноз, который сайт опубликовал ДО боя: { fav: id, pct, method: 'ko'|'sub'|'dec' }.
+                Берётся из последней версии сайта на GitHub Pages перед турниром
+                (не пересчитывается задним числом). Только бои с pre входят
+                в точность модели; без pre бой не засчитывается.
      quotes     [{ who: id, phase: 'pre'|'post', pick?: {ru,en}, ru, text }]
                 text — оригинал (EN), ru — перевод для русской версии.
                 Цитаты СМОДЕЛИРОВАНЫ для демо и помечаются SIM.
@@ -27,39 +31,6 @@ window.UFC = window.UFC || {};
 
 UFC.EVENTS = [
   /* ═════════════ ПРЕДСТОЯЩИЕ (официально анонсированы) ═════════════ */
-  {
-    id: 'ufc-335', name: 'UFC 335 · Oliveira vs Lopes', date: '2026-12-12', venue: 'T-Mobile Arena, Las Vegas', status: 'upcoming', confirmed: true,
-    fights: [
-      { slot: 'main', a: 'charles-oliveira', b: 'diego-lopes', rounds: 5, title: false, belt: 'BMF',
-        quotes: [
-          { who: 'charles-oliveira', phase: 'pre', pick: { ru: 'Сабмишен', en: 'Submission' },
-            ru: 'Диего смелый, он выходит драться. Но в лёгком весе, в партере — это мой дом. До Бронкс!', text: 'Diego is brave, he comes to fight. But at lightweight, on the ground — this is my house. Do Bronx!' },
-          { who: 'diego-lopes', phase: 'pre', pick: { ru: 'KO, 2-й раунд', en: 'KO, round 2' },
-            ru: 'Я не боюсь партера с Чарльзом. Я поднимаюсь в весе ради боя с легендой — и иду его финишировать.', text: 'I am not afraid of the ground with Charles. I go up in weight to fight a legend, and I come to finish him.' }
-        ] },
-      { slot: 'co', a: 'alex-pereira', b: 'sergei-pavlovich', rounds: 5,
-        quotes: [
-          { who: 'alex-pereira', phase: 'pre', pick: { ru: 'KO', en: 'KO' },
-            ru: 'Проиграл — сделал выводы. Тяжёлый вес — всё ещё мой план. Шама.', text: 'I lost, I learned. Heavyweight is still my plan. Chama.' },
-          { who: 'sergei-pavlovich', phase: 'pre', pick: { ru: 'KO, 1-й раунд', en: 'KO, round 1' },
-            ru: 'Он полутяж. Один мой удар — и он почувствует тяжёлый вес.', text: 'He is light heavyweight. I hit him once — he feels heavyweight.' }
-        ] },
-      { slot: 'card', a: 'brandon-moreno', b: 'charles-johnson', rounds: 3 },
-      { slot: 'card', a: 'king-green', b: 'jared-gordon', rounds: 3 },   // кетчвейт, ufc.com
-      { slot: 'card', a: 'damian-pinas', b: 'christopher-ewert', rounds: 3 },
-      /* прелимы (порядок ufc.com, 12 дек 2026) */
-      { slot: 'prelim', a: 'kyler-phillips', b: 'ethyn-ewing', rounds: 3 },
-      { slot: 'prelim', a: 'chase-hooper', b: 'chris-padilla', rounds: 3 },
-      { slot: 'prelim', a: 'chris-gutierrez', b: 'cody-haddon', rounds: 3 },
-      /* Тафа не сделал вес: бой стал кетчвейтом 222 фунта, штраф 40% гонорара (Sherdog, Yahoo Sports, 11 дек) */
-      { slot: 'prelim', a: 'quentin-pasley', b: 'junior-tafa', rounds: 3 },
-      /* ранние прелимы */
-      { slot: 'prelim', a: 'jacqueline-cavalcanti', b: 'michelle-montague', rounds: 3 },
-      { slot: 'prelim', a: 'malcolm-wellmaker', b: 'john-yannis', rounds: 3 },
-      { slot: 'prelim', a: 'angela-hill', b: 'shanelle-dyer', rounds: 3 },
-      { slot: 'prelim', a: 'roque-conceicao', b: 'nilson-rojas', rounds: 3 }
-    ]
-  },
   {
     id: 'ufc-336', name: 'UFC 336 · Van vs Kape', date: '2027-01-30', venue: 'Scotiabank Arena, Toronto', status: 'upcoming', confirmed: true,
     note: { ru: 'Деление на Main Card / Prelims UFC ещё не объявил — порядок по анонсу.', en: 'UFC has not announced the main card / prelims split yet — order follows the announcement.' },
@@ -136,11 +107,120 @@ UFC.EVENTS = [
     ]
   },
   {
-    id: 'ufc-337', name: 'UFC 337', date: '2027-02-20', venue: 'Kia Center, Orlando', status: 'upcoming', confirmed: true,
-    note: { ru: 'UFC объявил дату и арену, бои пока не названы (ufc.com, 12 дек 2026). Кард добавим после анонса.', en: 'UFC has announced the date and venue; no bouts are named yet (ufc.com, Dec 12, 2026). The card will be added once announced.' },
-    fights: []
+    /* Главный и соглавный бои — статья ufc.com от 12 дек 2026, ufcstats.com и Wikipedia.
+       Остальные бои из Wikipedia (Борральо — Родригес и др.) пока ничем не подтверждены — не вносим. */
+    id: 'ufc-337', name: 'UFC 337 · Strickland vs Imavov', date: '2027-02-20', venue: 'Kia Center, Orlando', status: 'upcoming', confirmed: true,
+    note: { ru: 'UFC объявил главный и соглавный бои (ufc.com, 12 дек 2026). Остальной кард пока не объявлен.', en: 'UFC has announced the main and co-main events (ufc.com, Dec 12, 2026). The rest of the card is not announced yet.' },
+    fights: [
+      { slot: 'main', a: 'sean-strickland', b: 'nassourdine-imavov', rounds: 5, title: true },
+      { slot: 'co', a: 'jorge-masvidal', b: 'mike-perry', rounds: 3 }
+    ]
   },
   /* ═════════════ ПРОШЕДШИЕ · 2026 ═════════════ */
+  {
+    /* Итоги, способ и время — ufc.com, ufcstats.com и Wikipedia (совпадают по всем 13 боям).
+       Записки судей по раундам — js/data/judges.js (ufc.com и mmadecisions.com),
+       поударная статистика — js/data/fight-stats.js (ufc.com, сверена с ufcstats.com).
+       Бонусы: «Бой вечера» — Яннис и Уэллмейкер, «Выступление вечера» — Лопес и Перейра.
+       pre — прогнозы версии сайта 2b16096, опубликованной на GitHub Pages 12 дек 2026
+       в 13:55 UTC, до начала турнира (ранние прелимы — 22:00 UTC). */
+    id: 'ufc-335', name: 'UFC 335 · Oliveira vs Lopes', date: '2026-12-12', venue: 'T-Mobile Arena, Las Vegas', status: 'past', confirmed: true,
+    fights: [
+      { slot: 'main', a: 'charles-oliveira', b: 'diego-lopes', rounds: 5, title: false, belt: 'BMF',
+        pre: { fav: 'diego-lopes', pct: 53, method: 'ko' },
+        result: { winner: 'diego-lopes', method: { ru: 'KO/TKO (удар)', en: 'KO/TKO (punch)' }, round: 1, time: '0:58', cards: null, stats: null,
+          why: {
+            ru: 'Лопес забрал пояс BMF в первом бою в лёгком весе: нокаут ударом с дистанции на 58-й секунде, до остановки по значимым было 7–7. Бонус «Выступление вечера».',
+            en: 'Lopes took the BMF belt in his first fight at lightweight: a knockout with a punch at range 58 seconds in, with significant strikes level at 7–7 before the stoppage. A Performance of the Night bonus.' } },
+        quotes: [
+          { who: 'charles-oliveira', phase: 'pre', pick: { ru: 'Сабмишен', en: 'Submission' },
+            ru: 'Диего смелый, он выходит драться. Но в лёгком весе, в партере — это мой дом. До Бронкс!', text: 'Diego is brave, he comes to fight. But at lightweight, on the ground — this is my house. Do Bronx!' },
+          { who: 'diego-lopes', phase: 'pre', pick: { ru: 'KO, 2-й раунд', en: 'KO, round 2' },
+            ru: 'Я не боюсь партера с Чарльзом. Я поднимаюсь в весе ради боя с легендой — и иду его финишировать.', text: 'I am not afraid of the ground with Charles. I go up in weight to fight a legend, and I come to finish him.' }
+        ] },
+      { slot: 'co', a: 'alex-pereira', b: 'sergei-pavlovich', rounds: 5,
+        pre: { fav: 'alex-pereira', pct: 54, method: 'ko' },
+        result: { winner: 'alex-pereira', method: { ru: 'KO/TKO (удары)', en: 'KO/TKO (punches)' }, round: 2, time: '2:28', cards: null, stats: null,
+          why: {
+            ru: 'Во втором раунде Перейра выбил нокдаун и добил серией на 2:28. По значимым 28–25, из ударов Перейры 12 пришлись по ногам. Первая победа Перейры в тяжёлом весе и бонус «Выступление вечера».',
+            en: 'In round 2 Pereira scored a knockdown and finished it with a flurry at 2:28. Significant strikes were 28–25, with 12 of Pereira\'s landing to the legs. Pereira\'s first win at heavyweight and a Performance of the Night bonus.' } },
+        quotes: [
+          { who: 'alex-pereira', phase: 'pre', pick: { ru: 'KO', en: 'KO' },
+            ru: 'Проиграл — сделал выводы. Тяжёлый вес — всё ещё мой план. Шама.', text: 'I lost, I learned. Heavyweight is still my plan. Chama.' },
+          { who: 'sergei-pavlovich', phase: 'pre', pick: { ru: 'KO, 1-й раунд', en: 'KO, round 1' },
+            ru: 'Он полутяж. Один мой удар — и он почувствует тяжёлый вес.', text: 'He is light heavyweight. I hit him once — he feels heavyweight.' }
+        ] },
+      { slot: 'card', a: 'brandon-moreno', b: 'charles-johnson', rounds: 3,
+        pre: { fav: 'brandon-moreno', pct: 84, method: 'sub' },
+        result: { winner: 'brandon-moreno', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 3, time: '5:00', cards: ['29-28', '29-28', '29-28'], stats: null,
+          why: {
+            ru: 'Джонсон взял первый раунд у всех судей, второй и третий забрал Морено: 99–56 по значимым, 3 тейкдауна из 5 и 2:10 контроля. 29-28 трижды.',
+            en: 'Johnson took round 1 on every card, Moreno won rounds 2 and 3: 99–56 in significant strikes, 3 of 5 takedowns and 2:10 of control. 29-28 three times.' } } },
+      { slot: 'card', a: 'king-green', b: 'jared-gordon', rounds: 3,   // кетчвейт 165 фунтов (ufc.com, Wikipedia)
+        pre: { fav: 'king-green', pct: 66, method: 'dec' },
+        result: { winner: 'jared-gordon', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 3, time: '5:00', cards: ['29-27', '29-27', '29-27'], stats: null,
+          why: {
+            ru: 'Гордон перевёл 3 раза из 5 и набрал 5:41 контроля, хотя по значимым уступил 40–47. В первом раунде с Грина сняли очко за тычок в глаз, поэтому у всех трёх судей 29-27.',
+            en: 'Gordon landed 3 of 5 takedowns and banked 5:41 of control, despite losing the significant strikes 40–47. Green was docked a point for an eye poke in round 1, so all three judges had it 29-27.' } } },
+      { slot: 'card', a: 'damian-pinas', b: 'christopher-ewert', rounds: 3,
+        pre: { fav: 'damian-pinas', pct: 77, method: 'ko' },
+        result: { winner: 'damian-pinas', method: { ru: 'KO/TKO (удар)', en: 'KO/TKO (punch)' }, round: 1, time: '2:31', cards: null, stats: null,
+          why: {
+            ru: 'Пинас выбил нокдаун и остановил Эверта на 2:31 первого раунда. До остановки по значимым 27–19.',
+            en: 'Pinas scored a knockdown and stopped Ewert at 2:31 of round 1. Significant strikes were 27–19 before the stoppage.' } } },
+      /* прелимы (порядок ufc.com, 12 дек 2026) */
+      { slot: 'prelim', a: 'kyler-phillips', b: 'ethyn-ewing', rounds: 3,
+        pre: { fav: 'ethyn-ewing', pct: 72, method: 'ko' },
+        result: { winner: 'ethyn-ewing', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 3, time: '5:00', cards: ['29-28', '30-27', '29-28'], stats: null,
+          why: {
+            ru: 'Юинг перебил Филлипса 129–82 по значимым и защитился от всех 7 попыток перевода. Первый раунд двое судей отдали Филлипсу, Д\'Амато поставил Юингу 30-27.',
+            en: 'Ewing outlanded Phillips 129–82 in significant strikes and stopped all 7 takedown attempts. Two judges gave Phillips round 1; D\'Amato had it 30-27 for Ewing.' } } },
+      { slot: 'prelim', a: 'chase-hooper', b: 'chris-padilla', rounds: 3,
+        pre: { fav: 'chris-padilla', pct: 63, method: 'dec' },
+        result: { winner: null, nc: true, method: { ru: 'Бой не состоялся (случайный удар в пах)', en: 'No Contest (accidental low blow)' }, round: 2, time: '1:28', cards: null, stats: null,
+          why: {
+            ru: 'Во втором раунде Хупер случайно попал Падилье в пах, и тот не смог продолжить: бой признан несостоявшимся. До остановки Хупер вёл по значимым 23–15 и провёл 1 тейкдаун из 4.',
+            en: 'In round 2 Hooper landed an accidental low blow and Padilla could not continue, so the bout was ruled a no contest. Hooper led 23–15 in significant strikes before the stoppage and landed 1 of 4 takedowns.' } } },
+      { slot: 'prelim', a: 'chris-gutierrez', b: 'cody-haddon', rounds: 3,
+        pre: { fav: 'cody-haddon', pct: 79, method: 'dec' },
+        result: { winner: 'cody-haddon', method: { ru: 'Сабмишен (удушение сзади)', en: 'Submission (rear-naked choke)' }, round: 2, time: '1:36', cards: null, stats: null,
+          why: {
+            ru: 'Хэддон перевёл 4 раза из 5, набрал 4:30 контроля и во втором раунде задушил Гутьерреса сзади на 1:36.',
+            en: 'Haddon landed 4 of 5 takedowns, built 4:30 of control and choked Gutierrez out from the back at 1:36 of round 2.' } } },
+      /* Тафа не сделал вес: бой стал кетчвейтом 222 фунта, штраф 40% гонорара (Sherdog, Yahoo Sports, 11 дек) */
+      { slot: 'prelim', a: 'quentin-pasley', b: 'junior-tafa', rounds: 3,
+        pre: { fav: 'quentin-pasley', pct: 65, method: 'dec' },
+        result: { winner: 'junior-tafa', method: { ru: 'KO/TKO (удар)', en: 'KO/TKO (punch)' }, round: 1, time: '3:54', cards: null, stats: null,
+          why: {
+            ru: 'Пэсли вёл по значимым 21–13 и перевёл 2 раза из 3, но на 3:54 первого раунда Тафа нокаутировал его ударом. Тафа перед боем не сделал вес.',
+            en: 'Pasley led 21–13 in significant strikes and landed 2 of 3 takedowns, but Tafa knocked him out with a punch at 3:54 of round 1. Tafa had missed weight.' } } },
+      /* ранние прелимы */
+      { slot: 'prelim', a: 'jacqueline-cavalcanti', b: 'michelle-montague', rounds: 3,
+        pre: { fav: 'jacqueline-cavalcanti', pct: 70, method: 'dec' },
+        result: { winner: 'michelle-montague', method: { ru: 'Техн. сабмишен (кимура)', en: 'Technical submission (kimura)' }, round: 2, time: '2:20', cards: null, stats: null,
+          why: {
+            ru: 'Кавалканти перебивала её 37–16 по значимым, но во втором раунде Монтегю поймала кимуру в стойке: технический сабмишен на 2:20. Монтегю теперь 9-0.',
+            en: 'Cavalcanti was outlanding her 37–16 in significant strikes, but in round 2 Montague caught a standing kimura for a technical submission at 2:20. Montague moves to 9-0.' } } },
+      { slot: 'prelim', a: 'malcolm-wellmaker', b: 'john-yannis', rounds: 3,
+        pre: { fav: 'john-yannis', pct: 55, method: 'dec' },
+        result: { winner: 'john-yannis', method: { ru: 'Решение (раздельное)', en: 'Decision (split)' }, round: 3, time: '5:00', cards: ['29-28', '28-29', '29-28'], cardsFor: ['john-yannis', 'malcolm-wellmaker', 'john-yannis'], stats: null,
+          why: {
+            ru: 'Яннис дважды отправил Уэллмейкера в нокдаун и выиграл по значимым 103–83. Смит отдал бой Уэллмейкеру, двое других судей — Яннису: раздельное решение и бонус «Бой вечера» обоим.',
+            en: 'Yannis dropped Wellmaker twice and won the significant strikes 103–83. Smith scored it for Wellmaker, the other two judges for Yannis: a split decision and a Fight of the Night bonus for both.' } } },
+      { slot: 'prelim', a: 'angela-hill', b: 'shanelle-dyer', rounds: 3,
+        pre: { fav: 'shanelle-dyer', pct: 77, method: 'ko' },
+        result: { winner: 'angela-hill', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 3, time: '5:00', cards: ['29-28', '29-28', '29-28'], stats: null,
+          why: {
+            ru: 'Дайер попала больше (121–97 по значимым), но первые два раунда все судьи отдали Хилл, у которой 2:49 контроля. Третий раунд за Дайер, итог 29-28 трижды.',
+            en: 'Dyer landed more (121–97 in significant strikes), but every judge gave the first two rounds to Hill, who had 2:49 of control. Round 3 went to Dyer, 29-28 three times.' } } },
+      { slot: 'prelim', a: 'roque-conceicao', b: 'nilson-rojas', rounds: 3,
+        pre: { fav: 'nilson-rojas', pct: 53, method: 'ko' },
+        result: { winner: 'roque-conceicao', method: { ru: 'Решение (единогласное)', en: 'Decision (unanimous)' }, round: 3, time: '5:00', cards: ['29-27', '29-27', '30-27'], stats: null,
+          why: {
+            ru: 'Консейсан выбил нокдаун, перевёл 2 раза из 4 и набрал 7:34 контроля: 84–53 по значимым. Двое судей поставили второй раунд 10-8, Уикс — 30-27.',
+            en: 'Conceição scored a knockdown, landed 2 of 4 takedowns and banked 7:34 of control: 84–53 in significant strikes. Two judges scored round 2 10-8; Weeks had it 30-27.' } } }
+    ]
+  },
   {
     /* Итоги, способ и время — официальные данные ufc.com (турнир завершён 5 дек 2026).
        Записки судей по раундам — js/data/judges.js (mmadecisions.com, совпадают с итогами UFC),

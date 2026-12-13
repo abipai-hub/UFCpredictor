@@ -16,8 +16,37 @@ window.UFC = window.UFC || {};
   const P = (kd, sl, sa, head, body, legs, tdl, tda, ctrl) => ({ kd, sl, sa, head, body, legs, tdl, tda, ctrl });
   const E = (ev, fid) => `https://www.espn.com/mma/fightcenter/_/id/${ev}/league/ufc${fid ? '/fightId/' + fid : ''}`;
   const RIYADH = 'https://www.ufc.com/event/ufc-fight-night-december-05-2026';
+  const U335 = 'https://www.ufc.com/event/ufc-335';
 
   UFC.FIGHT_STATS = [
+    // ---------- UFC 335 · 12 дек 2026 (ufc.com, весь кард; сверено с ufcstats.com) ----------
+    ['ufc-335', 'charles-oliveira', 'diego-lopes',
+      P(0, 7, 13, 2, 3, 2, 0, 0, '0:00'), P(1, 7, 10, 5, 0, 2, 0, 0, '0:01'), U335],
+    ['ufc-335', 'alex-pereira', 'sergei-pavlovich',
+      P(1, 28, 69, 13, 3, 12, 0, 0, '0:01'), P(0, 25, 66, 21, 1, 3, 0, 2, '1:03'), U335],
+    ['ufc-335', 'brandon-moreno', 'charles-johnson',
+      P(0, 99, 212, 67, 24, 8, 3, 5, '2:10'), P(0, 56, 112, 35, 10, 11, 1, 1, '0:33'), U335],
+    ['ufc-335', 'king-green', 'jared-gordon',
+      P(0, 47, 97, 24, 19, 4, 1, 3, '2:03'), P(0, 40, 91, 24, 9, 7, 3, 5, '5:41'), U335],
+    ['ufc-335', 'damian-pinas', 'christopher-ewert',
+      P(1, 27, 40, 14, 6, 7, 0, 0, '0:02'), P(0, 19, 45, 10, 0, 9, 0, 0, '0:00'), U335],
+    ['ufc-335', 'kyler-phillips', 'ethyn-ewing',
+      P(0, 82, 252, 53, 28, 1, 0, 7, '0:10'), P(0, 129, 254, 94, 29, 6, 0, 0, '0:07'), U335],
+    ['ufc-335', 'chase-hooper', 'chris-padilla',
+      P(0, 23, 42, 13, 8, 2, 1, 4, '1:08'), P(0, 15, 30, 5, 0, 10, 0, 0, '0:30'), U335],
+    ['ufc-335', 'chris-gutierrez', 'cody-haddon',
+      P(0, 10, 27, 2, 0, 8, 0, 0, '0:00'), P(0, 12, 24, 8, 0, 4, 4, 5, '4:30'), U335],
+    ['ufc-335', 'quentin-pasley', 'junior-tafa',
+      P(0, 21, 36, 5, 2, 14, 2, 3, '0:42'), P(1, 13, 28, 9, 0, 4, 0, 0, '0:03'), U335],
+    ['ufc-335', 'jacqueline-cavalcanti', 'michelle-montague',
+      P(0, 37, 113, 22, 5, 10, 0, 0, '0:00'), P(0, 16, 68, 16, 0, 0, 1, 1, '0:42'), U335],
+    ['ufc-335', 'malcolm-wellmaker', 'john-yannis',
+      P(0, 83, 167, 36, 37, 10, 0, 1, '0:15'), P(2, 103, 188, 65, 16, 22, 1, 1, '0:24'), U335],
+    ['ufc-335', 'angela-hill', 'shanelle-dyer',
+      P(0, 97, 189, 78, 19, 0, 1, 2, '2:49'), P(0, 121, 261, 73, 33, 15, 0, 3, '0:57'), U335],
+    ['ufc-335', 'roque-conceicao', 'nilson-rojas',
+      P(1, 84, 177, 70, 10, 4, 2, 4, '7:34'), P(0, 53, 104, 20, 20, 13, 0, 0, '0:22'), U335],
+
     // ---------- UFC Saudi Arabia · 5 дек 2026 (ufc.com, весь кард) ----------
     ['ufc-fn-riyadh-2026', 'israel-adesanya', 'roman-kopylov',
       P(0, 114, 202, 40, 31, 43, 0, 0, '0:00'), P(0, 76, 159, 47, 23, 6, 5, 6, '1:52'), RIYADH],

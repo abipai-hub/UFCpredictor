@@ -1,8 +1,11 @@
 /* =====================================================================
    UFC Predictor — официальные рейтинги UFC (голосование медиа)
    ---------------------------------------------------------------------
-   Снимок ufc.com/rankings (Media Panel), обновление от 8 декабря 2026.
+   Снимок ufc.com/rankings (Media Panel), обновление от 8 декабря 2026;
+   после UFC 335 рейтинги ещё не обновлялись (проверено 14 дек 2026).
+   Сверено со снимком ufcalendar.com/rankings/2026-12-08: дивизионы и P4P совпадают.
    divisions[DIV] = [[место, 'Имя как на ufc.com'], ...], 'C' — чемпион.
+   p4p.men / p4p.women = [[место, 'Имя как на ufc.com'], ...] — pound-for-pound.
    Одинаковые места (например, два №1) — официальные «ничьи» в голосовании.
    Имена сопоставляются с ростером автоматически; бойцы, которых нет
    в базе, показываются в рейтинге без ссылки на профиль.
@@ -13,6 +16,14 @@ UFC.OFFICIAL_RANKINGS = {
   source: 'https://www.ufc.com/rankings',
   date: '2026-12-08',
   updated: { ru: 'ufc.com, 8 декабря 2026', en: 'ufc.com, Dec 8, 2026' },
+  p4p: {
+    men: [[1, 'Islam Makhachev'], [2, 'Alexander Volkanovski'], [3, 'Petr Yan'], [4, 'Justin Gaethje'], [5, 'Ilia Topuria'],
+      [6, 'Joshua Van'], [7, 'Sean Strickland'], [8, 'Ciryl Gane'], [9, 'Tom Aspinall'], [10, 'Merab Dvalishvili'],
+      [11, 'Alex Pereira'], [12, 'Khamzat Chimaev'], [13, 'Arman Tsarukyan'], [14, 'Alexandre Pantoja'], [15, 'Carlos Ulberg']],
+    women: [[1, 'Kayla Harrison'], [2, 'Valentina Shevchenko'], [3, 'Zhang Weili'], [4, 'Natalia Silva'], [5, 'Mackenzie Dern'],
+      [6, 'Alexa Grasso'], [7, 'Amanda Nunes'], [8, 'Manon Fiorot'], [9, 'Tatiana Suarez'], [10, 'Jasmine Jasudavicius'],
+      [11, 'Erin Blanchfield'], [12, 'Julianna Peña'], [13, 'Rose Namajunas'], [14, 'Denise Gomes'], [15, 'Joselyne Edwards']]
+  },
   divisions: {
     FLW: [['C', 'Joshua Van'], [1, 'Alexandre Pantoja'], [1, 'Manel Kape'], [3, 'Brandon Royval'], [4, 'Tatsuro Taira'], [5, 'Kyoji Horiguchi'],
       [6, "Lone'er Kavanagh"], [7, 'Asu Almabayev'], [8, 'Brandon Moreno'], [9, 'Amir Albazi'], [10, 'Ramazan Temirov'], [11, 'Tim Elliott'],

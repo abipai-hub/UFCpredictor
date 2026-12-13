@@ -63,7 +63,8 @@ UFC.NICK_RU = {
   'daniel-zellhuber': 'Золотой мальчик', 'edgar-chairez': 'Пуро Чикали', 'felipe-bunes': 'Фелипиньо', 'imanol-rodriguez': 'Химан',
   'kevin-borjas': 'Эль Гальо Негро', 'tallison-teixeira': 'Шикан', 'tai-tuivasa': 'Бам-Бам', 'jamie-mullarkey': 'Хулиган',
   'rose-namajunas': 'Таг', 'henry-cejudo': 'Трипл Си', 'valentina-shevchenko': 'Пуля', 'zhang-weili': 'Магнум',
-  'geoff-neal': 'Стальные руки', 'michael-page': 'Веном', 'felipe-lima': 'Парень из джунглей'
+  'geoff-neal': 'Стальные руки', 'michael-page': 'Веном', 'felipe-lima': 'Парень из джунглей',
+  'jorge-masvidal': 'Геймбред', 'mike-perry': 'Платинум'
 };
 
 UFC.VENUE_RU = {
@@ -96,6 +97,7 @@ Object.assign(UFC.RU_NAMES = UFC.RU_NAMES || {}, {
   'Ben Cartlidge': 'Бен Картлидж', 'Clemens Werner': 'Клеменс Вернер', 'David Lethaby': 'Дэвид Летаби', 'Vito Paolillo': 'Вито Паолилло',
   'Darryl Ransom': 'Даррил Рэнсом', 'Ron McCarthy': 'Рон Маккарти', 'Jacob Montalvo': 'Джейкоб Монтальво',
   'Cezary Wojciechowski': 'Цезарий Войцеховский', 'Anders Ohlsson': 'Андерс Ольссон', 'Scott Manhardt': 'Скотт Манхардт',
+  'Mark Smith': 'Марк Смит', 'Junichiro Kamijo': 'Дзюнъитиро Камидзё', 'Tony Weeks': 'Тони Уикс',
   'Mizuki': 'Мидзуки'
 });
 

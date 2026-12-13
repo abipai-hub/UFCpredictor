@@ -320,7 +320,9 @@ UFC.PHOTOS = {
   'carlos-vera': 'h:2025-03/VERA_CARLOS_03-15.png?itok=q-tZ8BxK',
   'jovan-leka': 'h:2026-07/LEKA_JOVAN_08-01.png?itok=V4dTgAL6',
   'alex-perez': 'h:2026-08/PEREZ_ALEX_08-29.png?itok=TD2d2mAo',
-  'sean-king-iii': 'h:2026-09/KING_III_SEAN_09-12.png?itok=SXCtrlav'
+  'sean-king-iii': 'h:2026-09/KING_III_SEAN_09-12.png?itok=SXCtrlav',
+  'jorge-masvidal': 'h:2023-04/MASVIDAL_JORGE_04-08.png?itok=9lyUcl7l',
+  'mike-perry': 'h:2021-04/68841%252Fprofile-galery%252Fprofile-picture%252FPERRY_MIKE_04-10.png?itok=3O0UkUo1'
 };
 
 /* id → URL портрета. big = true для крупных аватаров (lg/xl): берём оригинал 520×325 — он резче */

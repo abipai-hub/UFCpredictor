@@ -25,7 +25,7 @@ window.UFC = window.UFC || {};
     ['tim-elliott', 'Tim Elliott', 'Тим Эллиотт', '', 'FLW', 11, 'USA', 39, '23-14-1', 67, 66, 'Southpaw', 3.55, 42, 3.05, 56, 3.69, 23, 59, 1.0, 3, 8, 12],
     ['steve-erceg', 'Steve Erceg', 'Стив Эрцег', 'Astroboy', 'FLW', 12, 'AUS', 31, '14-5-0', 68, 68, 'Orthodox', 4.56, 47, 4.14, 56, 1.09, null, 67, 0.36, 2, 6, 6],
     ['sumudaerji', 'Sumudaerji', 'Сумудаэрцзи', 'The Tibetan Eagle', 'FLW', 12, 'CHN', 30, '20-7-0', 68, 72, 'Southpaw', 4.21, 51, 2.10, 64, 0.68, null, 70, 0.45, 13, 1, 6],
-    ['charles-johnson', 'Charles Johnson', 'Чарльз Джонсон', 'InnerG', 'FLW', 14, 'USA', 35, '20-9-0', 69, 70, 'Switch', 4.60, 50, 3.93, 56, 0.44, null, 67, 0.44, 8, 4, 8],
+    ['charles-johnson', 'Charles Johnson', 'Чарльз Джонсон', 'InnerG', 'FLW', 14, 'USA', 35, '20-10-0', 69, 70, 'Switch', 4.60, 50, 3.93, 56, 0.44, null, 67, 0.44, 8, 4, 8],
     ['tagir-ulanbekov', 'Tagir Ulanbekov', 'Тагир Уланбеков', '', 'FLW', 15, 'RUS', 35, '17-3-0', 67, 70, 'Southpaw', 3.01, 48, 3.44, 51, 2.73, 24, 63, 1.52, 1, 7, 9],
 
     /* ── BANTAMWEIGHT ── */

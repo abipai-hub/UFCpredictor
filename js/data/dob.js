@@ -89,7 +89,8 @@ window.UFC = window.UFC || {};
     'malcolm-wellmaker': '1994-06-04', 'shanelle-dyer': '2001-04-23', 'carlos-vera': '1987-11-05', 'jovan-leka': '2002-03-15',
     'cody-garbrandt': '1991-07-07', 'angela-hill': '1985-01-12', 'thomas-petersen': '1995-03-30', 'taner-trembley': '1994-12-28',
     'manolo-zecchini': '1996-10-22', 'alex-perez': '1992-03-21', 'sean-king-iii': '2003-10-17', 'ryan-loder': '1991-06-05',
-    'ollie-schmid': '2000-12-28', 'cezary-oleksiejczuk': '2000-01-06', 'sean-omalley': '1994-10-24'
+    'ollie-schmid': '2000-12-28', 'cezary-oleksiejczuk': '2000-01-06', 'sean-omalley': '1994-10-24',
+    'jorge-masvidal': '1984-11-12', 'mike-perry': '1991-09-15'
   };
   (UFC.FIGHTERS || []).forEach((f) => {
     const d = UFC.DOB[f.id];

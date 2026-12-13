@@ -9,10 +9,10 @@ window.UFC = window.UFC || {};
 UFC.META = {
   dataAsOf: { ru: 'Рейтинги ufc.com: 8 декабря 2026', en: 'ufc.com rankings: Dec 8, 2026' },
   /* Последняя сверка базы с интернетом (веб-поиск): результаты, рейтинги, карды */
-  syncedAt: '2026-12-12',
+  syncedAt: '2026-12-14',
   syncNote: {
-    ru: 'Сверено 12 дек 2026. Официальные рейтинги обновлены по ufc.com от 8 декабря: Копылов вошёл в топ-15 среднего веса под №10, Адесанья опустился на №13. Кард UFC 335 сверен с ufc.com после взвешивания: 13 боёв, Тафа не сделал вес, его бой с Пэсли пройдёт в кетчвейте 222 фунта. В карде Кливленда (13 февраля) теперь семь объявленных боёв, добавлен UFC 337 (20 февраля, Орландо), бои там ещё не названы.',
-    en: 'Checked Dec 12, 2026. Official rankings follow the ufc.com update of Dec 8: Kopylov entered the middleweight top 15 at No. 10, Adesanya dropped to No. 13. The UFC 335 card matches ufc.com after the weigh-ins: 13 bouts, Tafa missed weight and his fight with Pasley moves to a 222-lb catchweight. The Cleveland card (Feb 13) now has seven announced bouts, and UFC 337 (Feb 20, Orlando) is added with no bouts named yet.'
+    ru: 'Сверено 14 дек 2026. UFC 335 (12 дек) внесён полностью: итоги всех 13 боёв по ufc.com, ufcstats.com и Wikipedia, записки судей по раундам и поударная статистика, рекорды участников обновлены. Официальные рейтинги и P4P — от 8 декабря: после UFC 335 ufc.com их ещё не обновлял. META — снимок от 5 декабря. В UFC 337 (20 февраля) объявлены главный и соглавный бои. Точность модели считается только по прогнозам, опубликованным до боя.',
+    en: 'Checked Dec 14, 2026. UFC 335 (Dec 12) is in full: results of all 13 bouts from ufc.com, ufcstats.com and Wikipedia, round-by-round scorecards and fight stats, with fighters\' records updated. Official rankings and P4P are from Dec 8: ufc.com has not updated them since UFC 335. META is the Dec 5 snapshot. UFC 337 (Feb 20) has its main and co-main events announced. Model accuracy counts only picks published before the fight.'
   },
   disclaimer: {
     ru: 'Рекорды, ранги и статы — редакционный снимок по открытым данным (UFC Stats / ufc.com). Перед публикацией сверяйте чемпионские статусы с ufc.com/rankings.',
