@@ -8,7 +8,10 @@
    Выбор бойца везде идёт через модальный пикер (openPicker),
    язык переключается кнопками RU / EN в шапке.
    ===================================================================== */
-(function () {
+/* Стартуем, когда загружены данные о боях (src/data/fights.json, см. js/data/events.js) */
+(UFC.dataReady || Promise.resolve()).then(function () {
+  // бойцы, которых добавил скрипт обновления (src/data/fighters-auto.json)
+  if (UFC._addAutoFighters) UFC._addAutoFighters(UFC.AUTO_FIGHTERS);
   const { FIGHTERS, DIVISIONS, STYLES, STANCES, FLAGS, NOTE_CATS, AXES, MATCHUPS, POSTS, AUTHORS, BUZZ_TAGS, BUZZ_ROLES, engine, tr, L } = UFC;
   const byId = Object.fromEntries(FIGHTERS.map((f) => [f.id, f]));
   const divById = Object.fromEntries(DIVISIONS.map((d) => [d.id, d]));
@@ -613,7 +616,11 @@
   }
 
   /* Блок «предстоящий кард»: main + co сверху, остальное списком */
-  const eventNote = (ev) => (ev.note ? `<p class="ev-note">ⓘ ${esc(L(ev.note))}</p>` : '');
+  const eventNote = (ev) => (ev.note ? `<p class="ev-note">ⓘ ${esc(L(ev.note))}</p>` : '')
+    + ((ev.cancelled || []).length ? `<p class="ev-note">ⓘ ${tr('Сняты с карда', 'Removed from the card')}: ${ev.cancelled.map((x) => {
+      const who = (id, name) => (byId[id] ? surname(byId[id]) : name || id);
+      return esc(`${who(x.a, x.aName)} vs ${who(x.b, x.bName)}`) + (L(x) ? ` (${esc(L(x))})` : '');
+    }).join(', ')}</p>` : '');
 
   /* Сворачиваемая секция Prelims */
   const prelimSection = (ev, list, render, open) => (list.length ? `<details class="cardsec cs-prelims"${open ? ' open' : ''}>
@@ -705,7 +712,7 @@
         <span class="${r.winner === b.id ? 'won' : r.winner ? 'lost' : ''}">${avatar(b, 'b', 'sm')}<b>${esc(nm(b))}</b></span>
       </div>
       <p class="rcard-res">${resultLine(f)}</p>
-      <p class="rcard-why">${esc(L(r.why))}</p>
+      ${L(r.why) ? `<p class="rcard-why">${esc(L(r.why))}</p>` : ''}
     </a>`;
   }
 
@@ -791,8 +798,8 @@
         <span class="kf-label">${tr('Итог боя', 'Result')}</span>
         <h3 class="kf-title">${r.nc ? tr('Бой не состоялся', 'No Contest') : r.draw ? tr('Ничья', 'Draw') : esc(nm(byId[r.winner]))}</h3>
         <p class="res-meta">${esc(L(r.method))} · ${tr('Раунд', 'Round')} ${r.round}${r.time ? ' · ' + r.time : ''}</p>
-        <h4 class="sub-h">${tr('Почему так вышло', 'Why it happened')}</h4>
-        <p class="kf-text">${esc(L(r.why))}</p>
+        ${L(r.why) ? `<h4 class="sub-h">${tr('Почему так вышло', 'Why it happened')}</h4>
+        <p class="kf-text">${esc(L(r.why))}</p>` : ''}
       </section>
 
       <div class="vs-grid">
@@ -1418,4 +1425,8 @@
   UFC.sync.init({ esc, tr, L, onUpdate: () => { keepScroll = true; route(); } });
   window.addEventListener('hashchange', route);
   route();
-})();
+}).catch(function (err) {
+  console.error(err);
+  const app = document.getElementById('app');
+  if (app) app.innerHTML = `<div class="empty"><b>${UFC.tr('Не удалось загрузить данные о боях.', 'Could not load the fight data.')}</b> ${UFC.tr('Обновите страницу.', 'Please reload the page.')}</div>`;
+});

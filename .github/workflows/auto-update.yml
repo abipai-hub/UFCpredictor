@@ -1,0 +1,68 @@
+# Автообновление данных о боях UFC Predictor.
+# Скрипт scripts/update-fights.js сверяет ESPN и ufc.com и обновляет
+# src/data/fights.json (и при необходимости src/data/fighters-auto.json),
+# после чего бот коммитит изменения в main. Vercel (если репозиторий подключён
+# к проекту) и GitHub Pages пересобирают сайт после пуша.
+name: Auto-update fights
+
+on:
+  schedule:
+    - cron: '17 */12 * * *'   # каждые 12 часов (00:17 и 12:17 UTC)
+    - cron: '30 7 * * 0'      # воскресенье, 07:30 UTC — после субботних турниров
+  workflow_dispatch:          # кнопка «Run workflow» во вкладке Actions
+    inputs:
+      dry_run:
+        description: 'Только проверить: показать изменения без коммита'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # коммит и пуш fights.json
+  pages: write      # запрос пересборки GitHub Pages
+
+concurrency:
+  group: auto-update-fights
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Update fights.json
+        run: node scripts/update-fights.js
+        env:
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+
+      - name: Commit and push
+        id: push
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if git diff --quiet -- src/data; then
+            echo "Изменений нет — коммит не нужен."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/fights.json src/data/fighters-auto.json
+          git commit -m "Автообновление боёв: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Пуш токеном GITHUB_TOKEN не запускает другие workflow, поэтому сборку
+      # GitHub Pages просим явно. Vercel реагирует на пуш сам (через Git-интеграцию).
+      - name: Rebuild GitHub Pages
+        if: ${{ steps.push.outputs.pushed == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"

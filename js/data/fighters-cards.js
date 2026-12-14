@@ -115,7 +115,7 @@ window.UFC = window.UFC || {};
     ['azamat-bekoev', 'Azamat Bekoev', 'Азамат Бекоев', 'Iron', 'MW', 'NR', 'RUS', 30, '20-5-0', 72, 72, 'Orthodox', 4.57, 52, 6.83, 31, 3.48, N, 63, 0.00, 8, 8, 4],
     ['eric-mcconico', 'Eric McConico', 'Эрик Макконико', '', 'MW', 'NR', 'USA', 36, '11-5-1', 72, 77, 'Southpaw', 2.95, 47, 3.18, 48, 0.61, N, 69, 0.00, 4, 3, 4],
     ['yadier-del-valle', 'Yadier del Valle', 'Ядьер дель Валье', 'The Cuban Problem', 'FW', 'NR', 'CUB', 30, '11-1-0', 69, 69, 'Southpaw', 4.12, 61, 2.13, 56, 1.21, 14, 62, 2.02, 3, 4, 4],
-    ['ezra-elliot', 'Ezra Elliot', 'Эзра Эллиот', '', 'FW', 'NR', 'USA', 26, '8-0-0', 69, 72, 'Orthodox', 0.40, 55, 0.47, 65, 12.00, N, 100, 3.00, 2, 5, 1],
+    ['ezra-elliot', 'Ezra Elliott', 'Эзра Эллиотт', '', 'FW', 'NR', 'USA', 26, '8-0-0', 69, 72, 'Orthodox', 0.40, 55, 0.47, 65, 12.00, N, 100, 3.00, 2, 5, 1],
     ['trent-miller', 'Trent Miller', 'Трент Миллер', '', 'MW', 'NR', 'USA', 30, '10-3-0', 70.5, 72, 'Orthodox', 2.13, 33, 5.94, 48, 3.36, N, N, 1.68, 0, 0, 0],
     ['nick-klein', 'Nick Klein', 'Ник Кляйн', 'Blue Collar', 'MW', 'NR', 'USA', 31, '6-4-0', 73, 77, 'Orthodox', 2.37, 50, 3.19, 38, 5.47, N, 50, 1.37, 2, 3, 1],
     ['ramon-taveras', 'Ramon Taveras', 'Рамон Таверас', 'The Savage', 'FW', 'NR', 'USA', 31, '10-4-0', 68, 70, 'Southpaw', 4.07, 43, 6.45, 54, 0.00, 0, 73, 0.00, 5, 3, 2],
@@ -234,8 +234,10 @@ window.UFC = window.UFC || {};
   const have = new Set(UFC.FIGHTERS.map((f) => f.id));
   UFC.EN_NOTES = UFC.EN_NOTES || {};
 
-  ROWS.forEach((src) => {
-    if (have.has(src[0])) return;
+  /* Добавляет бойца из строки формата ROWS. auto — профиль завёл скрипт обновления
+     (src/data/fighters-auto.json): статистики UFC у такого бойца в базе нет. */
+  function addRow(src, auto) {
+    if (have.has(src[0])) return null;
     const row = src.slice();
     const est = row[12] == null; // нет UFC-статистики
     if (est) { row[12] = AVG.slpm; row[13] = AVG.acc; row[14] = AVG.sapm; row[15] = AVG.def; row[16] = AVG.td; row[19] = AVG.sub; }
@@ -266,10 +268,38 @@ window.UFC = window.UFC || {};
       const keep = fighter.notes.map(([c]) => c !== 'lead' && c !== 'td');
       fighter.notes = fighter.notes.filter((_, i) => keep[i]);
       notesEn = notesEn.filter((_, i) => keep[i]);
-      fighter.notes.unshift(['game', 'Дебют или нет статистики на ufc.com: в модели средние значения UFC, поэтому прогноз с этим бойцом осторожнее и менее надёжен.']);
-      notesEn.unshift('UFC debut or no ufc.com stats yet: the model uses UFC averages, so forecasts involving this fighter are more cautious and less reliable.');
+      if (auto) {
+        fighter.notes.unshift(['game', 'Профиль добавлен автоматически по ESPN и ufc.com, статистики UFC в базе пока нет: в модели средние значения UFC, поэтому прогноз с этим бойцом менее надёжен.']);
+        notesEn.unshift('Profile added automatically from ESPN and ufc.com; there are no UFC stats in the database yet: the model uses UFC averages, so forecasts involving this fighter are less reliable.');
+      } else {
+        fighter.notes.unshift(['game', 'Дебют или нет статистики на ufc.com: в модели средние значения UFC, поэтому прогноз с этим бойцом осторожнее и менее надёжен.']);
+        notesEn.unshift('UFC debut or no ufc.com stats yet: the model uses UFC averages, so forecasts involving this fighter are more cautious and less reliable.');
+      }
     }
     UFC.FIGHTERS.push(fighter);
     UFC.EN_NOTES[fighter.id] = notesEn;
+    have.add(fighter.id);
+    return fighter;
+  }
+  ROWS.forEach((src) => addRow(src, false));
+
+  /* Бойцы из src/data/fighters-auto.json (их заводит scripts/update-fights.js):
+     { id, name, ru, ruAuto, nick, div, country, dob: 'YYYY-MM-DD'|null, rec: 'W-L-D',
+       h, reach (дюймы, null — неизвестно), stance, sources }
+     Способы побед неизвестны (0-0-0), статы — средние UFC с пометкой «нет данных». */
+  UFC._addAutoFighters = (list) => (list || []).forEach((x) => {
+    if (!x || !x.id || have.has(x.id)) return;
+    let age = null;
+    if (x.dob) {
+      const [y, m, d] = x.dob.split('-').map(Number), now = new Date();
+      age = now.getFullYear() - y - ((now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) ? 1 : 0);
+    }
+    const f = addRow([x.id, x.name, x.ru || x.name, x.nick || '', x.div, 'NR', x.country || '', age, x.rec,
+      x.h == null ? null : x.h, x.reach == null ? null : x.reach, x.stance,
+      null, null, null, null, null, null, null, null, 0, 0, 0], true);
+    if (!f) return;
+    f.auto = true;
+    if (x.ruAuto) f.ruAuto = true;
+    if (x.dob) { f.dob = x.dob; f.born = +x.dob.slice(0, 4); }
   });
 })();
