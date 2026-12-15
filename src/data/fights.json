@@ -18,79 +18,144 @@
           "slot": "main",
           "a": "yair-rodriguez",
           "b": "steve-garcia",
-          "rounds": 5
+          "rounds": 5,
+          "pre": {
+            "fav": "steve-garcia",
+            "pct": 81,
+            "method": "ko"
+          }
         },
         {
           "slot": "co",
           "a": "daniel-rodriguez",
           "b": "roberto-soldic",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "roberto-soldic",
+            "pct": 88,
+            "method": "ko"
+          }
         },
         {
           "slot": "card",
           "a": "geoff-neal",
           "b": "chris-curtis",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "geoff-neal",
+            "pct": 62,
+            "method": "ko"
+          }
         },
         {
           "slot": "card",
           "a": "chidi-njokuani",
           "b": "ignacio-bahamondes",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "chidi-njokuani",
+            "pct": 61,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "ryan-spann",
           "b": "louie-sutherland",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "louie-sutherland",
+            "pct": 67,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "kennedy-nzechukwu",
           "b": "elisha-ellison",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "kennedy-nzechukwu",
+            "pct": 84,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "gilbert-urbina",
           "b": "robert-valentin",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "gilbert-urbina",
+            "pct": 65,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "alden-coria",
           "b": "michael-aljarouj",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "alden-coria",
+            "pct": 74,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "diego-ferreira",
           "b": "marquel-mederos",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "marquel-mederos",
+            "pct": 72,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "magomed-zaynukov",
           "b": "piero-guaylupo",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "magomed-zaynukov",
+            "pct": 83,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "john-garza",
           "b": "toshiomi-kazama",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "john-garza",
+            "pct": 60,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "steven-asplund",
           "b": "gokhan-saricam",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "steven-asplund",
+            "pct": 75,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "sam-hughes",
           "b": "karolina-kowalkiewicz",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "sam-hughes",
+            "pct": 68,
+            "method": "dec"
+          }
         }
       ]
     },
@@ -110,67 +175,122 @@
           "slot": "main",
           "a": "sean-brady",
           "b": "gabriel-bonfim",
-          "rounds": 5
+          "rounds": 5,
+          "pre": {
+            "fav": "sean-brady",
+            "pct": 52,
+            "method": "dec"
+          }
         },
         {
           "slot": "co",
           "a": "pat-sabatini",
           "b": "vinicius-oliveira",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "vinicius-oliveira",
+            "pct": 75,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "neil-magny",
           "b": "daniil-donchenko",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "daniil-donchenko",
+            "pct": 77,
+            "method": "ko"
+          }
         },
         {
           "slot": "card",
           "a": "azamat-bekoev",
           "b": "eric-mcconico",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "eric-mcconico",
+            "pct": 67,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "yadier-del-valle",
           "b": "ezra-elliot",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "yadier-del-valle",
+            "pct": 67,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "trent-miller",
           "b": "nick-klein",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "nick-klein",
+            "pct": 75,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "ramon-taveras",
           "b": "roman-puga",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "roman-puga",
+            "pct": 60,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "jamall-emmers",
           "b": "ramiro-jimenez",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "ramiro-jimenez",
+            "pct": 69,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "anna-melisano",
           "b": "marina-spasic",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "marina-spasic",
+            "pct": 71,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "ty-miller",
           "b": "christopher-alvidrez",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "christopher-alvidrez",
+            "pct": 52,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "smilla-sundell",
           "b": "melissa-mullins",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "melissa-mullins",
+            "pct": 57,
+            "method": "dec"
+          }
         }
       ]
     },
@@ -191,7 +311,12 @@
           "a": "joshua-van",
           "b": "manel-kape",
           "rounds": 5,
-          "title": true
+          "title": true,
+          "pre": {
+            "fav": "joshua-van",
+            "pct": 56,
+            "method": "dec"
+          }
         },
         {
           "slot": "co",
@@ -199,49 +324,89 @@
           "b": "michael-morales",
           "rounds": 5,
           "title": true,
-          "belt": "Interim"
+          "belt": "Interim",
+          "pre": {
+            "fav": "carlos-prates",
+            "pct": 51,
+            "method": "ko"
+          }
         },
         {
           "slot": "card",
           "a": "lance-gibson-jr",
           "b": "michael-johnson",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "michael-johnson",
+            "pct": 51,
+            "method": "dec"
+          }
         },
         {
-          "slot": "card",
+          "slot": "prelim",
           "a": "tanner-boser",
           "b": "jose-montanha",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "tanner-boser",
+            "pct": 63,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "marc-andre-barriault",
           "b": "tresean-gore",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "marc-andre-barriault",
+            "pct": 75,
+            "method": "ko"
+          }
         },
         {
-          "slot": "prelim",
+          "slot": "card",
           "a": "gable-steveson",
           "b": "terrance-chatman",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "gable-steveson",
+            "pct": 65,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "serhiy-sidey",
           "b": "louis-lee-scott",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "louis-lee-scott",
+            "pct": 62,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "cam-nelson",
           "b": "sean-clancy-jr",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "sean-clancy-jr",
+            "pct": 55,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "julien-leblanc",
           "b": "vlasto-cepo",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "julien-leblanc",
+            "pct": 51,
+            "method": "dec"
+          }
         }
       ]
     },
@@ -261,31 +426,56 @@
           "slot": "main",
           "a": "quillan-salkilld",
           "b": "benoit-saint-denis",
-          "rounds": 5
+          "rounds": 5,
+          "pre": {
+            "fav": "quillan-salkilld",
+            "pct": 58,
+            "method": "dec"
+          }
         },
         {
           "slot": "co",
           "a": "bogdan-guskov",
           "b": "robert-whittaker",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "robert-whittaker",
+            "pct": 83,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "jonathan-micallef",
           "b": "sam-patterson",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "sam-patterson",
+            "pct": 57,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "marwan-rahiki",
           "b": "joosang-yoo",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "marwan-rahiki",
+            "pct": 75,
+            "method": "ko"
+          }
         },
         {
           "slot": "card",
           "a": "kaan-ofli",
           "b": "joanderson-brito",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "joanderson-brito",
+            "pct": 65,
+            "method": "dec"
+          }
         }
       ]
     },
@@ -305,43 +495,78 @@
           "slot": "main",
           "a": "joe-pyfer",
           "b": "bo-nickal",
-          "rounds": 5
+          "rounds": 5,
+          "pre": {
+            "fav": "bo-nickal",
+            "pct": 79,
+            "method": "sub"
+          }
         },
         {
           "slot": "co",
           "a": "cody-garbrandt",
           "b": "carlos-vera",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "cody-garbrandt",
+            "pct": 67,
+            "method": "ko"
+          }
         },
         {
           "slot": "card",
           "a": "jovan-leka",
           "b": "thomas-petersen",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "thomas-petersen",
+            "pct": 56,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "taner-trembley",
           "b": "manolo-zecchini",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "taner-trembley",
+            "pct": 57,
+            "method": "dec"
+          }
         },
         {
           "slot": "card",
           "a": "mitch-raposo",
           "b": "alex-perez",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "alex-perez",
+            "pct": 66,
+            "method": "dec"
+          }
         },
         {
           "slot": "prelim",
           "a": "sean-king-iii",
           "b": "ollie-schmid",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "sean-king-iii",
+            "pct": 82,
+            "method": "ko"
+          }
         },
         {
           "slot": "prelim",
           "a": "cezary-oleksiejczuk",
           "b": "ryan-loder",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "ryan-loder",
+            "pct": 54,
+            "method": "dec"
+          }
         }
       ]
     },
@@ -362,13 +587,23 @@
           "a": "sean-strickland",
           "b": "nassourdine-imavov",
           "rounds": 5,
-          "title": true
+          "title": true,
+          "pre": {
+            "fav": "nassourdine-imavov",
+            "pct": 52,
+            "method": "dec"
+          }
         },
         {
           "slot": "co",
           "a": "jorge-masvidal",
           "b": "mike-perry",
-          "rounds": 3
+          "rounds": 3,
+          "pre": {
+            "fav": "jorge-masvidal",
+            "pct": 58,
+            "method": "dec"
+          }
         }
       ]
     }
@@ -4096,5 +4331,6 @@
         }
       ]
     }
-  ]
+  ],
+  "ufcEventIdHint": 1356
 }
