@@ -1,4 +1,43 @@
 {
   "version": 1,
-  "fighters": []
+  "fighters": [
+    {
+      "id": "charles-jourdain",
+      "name": "Charles Jourdain",
+      "ru": "Чарльз Джоурдайн",
+      "ruAuto": true,
+      "nick": "Air",
+      "div": "BW",
+      "country": "CAN",
+      "dob": "1995-11-27",
+      "rec": "18-9-1",
+      "h": 69,
+      "reach": 69,
+      "stance": "Switch",
+      "sources": {
+        "espn": "4421978",
+        "ufc": "3292"
+      },
+      "added": "2026-12-15"
+    },
+    {
+      "id": "rob-font",
+      "name": "Rob Font",
+      "ru": "Роб Фонт",
+      "ruAuto": true,
+      "nick": "",
+      "div": "BW",
+      "country": "PUR",
+      "dob": "1987-06-25",
+      "rec": "22-10-0",
+      "h": 68,
+      "reach": 71.5,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "3090451",
+        "ufc": "2266"
+      },
+      "added": "2026-12-15"
+    }
+  ]
 }

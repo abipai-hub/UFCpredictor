@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -602,6 +602,17 @@
           "pre": {
             "fav": "jorge-masvidal",
             "pct": 58,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "charles-jourdain",
+          "b": "rob-font",
+          "rounds": 3,
+          "pre": {
+            "fav": "charles-jourdain",
+            "pct": 57,
             "method": "dec"
           }
         }
