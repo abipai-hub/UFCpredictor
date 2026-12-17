@@ -687,29 +687,7 @@
               "ru": "Лопес забрал пояс BMF в первом бою в лёгком весе: нокаут ударом с дистанции на 58-й секунде, до остановки по значимым было 7–7. Бонус «Выступление вечера».",
               "en": "Lopes took the BMF belt in his first fight at lightweight: a knockout with a punch at range 58 seconds in, with significant strikes level at 7–7 before the stoppage. A Performance of the Night bonus."
             }
-          },
-          "quotes": [
-            {
-              "who": "charles-oliveira",
-              "phase": "pre",
-              "pick": {
-                "ru": "Сабмишен",
-                "en": "Submission"
-              },
-              "ru": "Диего смелый, он выходит драться. Но в лёгком весе, в партере — это мой дом. До Бронкс!",
-              "text": "Diego is brave, he comes to fight. But at lightweight, on the ground — this is my house. Do Bronx!"
-            },
-            {
-              "who": "diego-lopes",
-              "phase": "pre",
-              "pick": {
-                "ru": "KO, 2-й раунд",
-                "en": "KO, round 2"
-              },
-              "ru": "Я не боюсь партера с Чарльзом. Я поднимаюсь в весе ради боя с легендой — и иду его финишировать.",
-              "text": "I am not afraid of the ground with Charles. I go up in weight to fight a legend, and I come to finish him."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -735,29 +713,7 @@
               "ru": "Во втором раунде Перейра выбил нокдаун и добил серией на 2:28. По значимым 28–25, из ударов Перейры 12 пришлись по ногам. Первая победа Перейры в тяжёлом весе и бонус «Выступление вечера».",
               "en": "In round 2 Pereira scored a knockdown and finished it with a flurry at 2:28. Significant strikes were 28–25, with 12 of Pereira's landing to the legs. Pereira's first win at heavyweight and a Performance of the Night bonus."
             }
-          },
-          "quotes": [
-            {
-              "who": "alex-pereira",
-              "phase": "pre",
-              "pick": {
-                "ru": "KO",
-                "en": "KO"
-              },
-              "ru": "Проиграл — сделал выводы. Тяжёлый вес — всё ещё мой план. Шама.",
-              "text": "I lost, I learned. Heavyweight is still my plan. Chama."
-            },
-            {
-              "who": "sergei-pavlovich",
-              "phase": "pre",
-              "pick": {
-                "ru": "KO, 1-й раунд",
-                "en": "KO, round 1"
-              },
-              "ru": "Он полутяж. Один мой удар — и он почувствует тяжёлый вес.",
-              "text": "He is light heavyweight. I hit him once — he feels heavyweight."
-            }
-          ]
+          }
         },
         {
           "slot": "card",
@@ -3527,21 +3483,7 @@
               "ru": "Ян остановил главный план Мераба: большинство проходов закончились у сетки без перевода. В стойке Петр бил чище — двойки в голову и левый в корпус из левосторонней стойки, а к чемпионским раундам объём Мераба уже не превращался в контроль.",
               "en": "Yan shut down Merab's main plan: most of the shots ended on the fence without a takedown. On the feet Petr was cleaner — one-twos upstairs and the southpaw left to the body — and by the championship rounds Merab's volume no longer turned into control."
             }
-          },
-          "quotes": [
-            {
-              "who": "petr-yan",
-              "phase": "post",
-              "ru": "Я всем говорил — в этот раз всё будет иначе. Я читал его проходы с первого раунда. Пояс дома.",
-              "text": "I told everybody — this time is different. I read his entries from the first round. Belt is home."
-            },
-            {
-              "who": "merab-dvalishvili",
-              "phase": "post",
-              "ru": "Без оправданий. Пётр сегодня был лучше. Я вернусь сильнее и хочу реванш.",
-              "text": "No excuses. Petr was better tonight. I will come back stronger and I want the rematch."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -3564,15 +3506,7 @@
               "ru": "Бой закончился в первом размене: Пантожа неудачно упал на руку и не смог продолжать. Ван выиграл пояс, не успев показать свой объём, — исход скорее про случай, чем про стилистику.",
               "en": "It ended in the first exchange: Pantoja landed badly on his arm and could not continue. Van won the belt before he could show his volume — the outcome says more about bad luck than about styles."
             }
-          },
-          "quotes": [
-            {
-              "who": "joshua-van",
-              "phase": "post",
-              "ru": "Не так я хотел победить. Пантожа — легенда, я хочу дать ему реванш, когда он восстановится.",
-              "text": "Not how I wanted to win it. Pantoja is a legend — I want to give him the rematch when he's healthy."
-            }
-          ]
+          }
         },
         {
           "slot": "card",
@@ -3685,21 +3619,7 @@
               "ru": "Махачев выиграл каждый раунд одной схемой: клинч у сетки → перевод → контроль со спины. Бокс Делла Маддалены почти не включился — 66% защиты от ТД против Махачева оказалось мало, а вставания съели всю энергию для разменов.",
               "en": "Makhachev won every round with one recipe: clinch on the fence → takedown → back control. Della Maddalena's boxing barely switched on — 66% takedown defence was not enough against Makhachev, and the get-ups drained the energy he needed for exchanges."
             }
-          },
-          "quotes": [
-            {
-              "who": "islam-makhachev",
-              "phase": "post",
-              "ru": "Два дивизиона, два пояса. Джек очень крепкий, но борьба есть борьба — в любой весовой категории.",
-              "text": "Two divisions, two belts. Jack is very tough, but wrestling is wrestling — in every weight class."
-            },
-            {
-              "who": "jack-della-maddalena",
-              "phase": "post",
-              "ru": "Обидно. Не смог остановить тейкдауны в начале, а потом он не дал мне вздохнуть. Возвращаюсь в зал.",
-              "text": "Gutted. Couldn't stop the takedowns early and he never let me breathe. Back to the gym."
-            }
-          ]
+          }
         },
         {
           "slot": "card",
@@ -3720,15 +3640,7 @@
               "ru": "Пратес задавил смену стоек и нашёл дистанцию для левого прямого. Эдвардс пытался переводить, но не удержал — во втором раунде пропустил чистый удар и серию добивания.",
               "en": "Prates' stance switches and pressure found the range for the left straight. Edwards tried to wrestle but could not hold him down — in round 2 he got caught clean and finished with follow-ups."
             }
-          },
-          "quotes": [
-            {
-              "who": "carlos-prates",
-              "phase": "post",
-              "ru": "Бывший чемпион, громкое имя — я же говорил, что Кошмар финиширует всех. Дайте мне кого-то из топ-3.",
-              "text": "Former champion, big name — I told you the Nightmare finishes everybody. Give me a top 3 next."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -3829,15 +3741,7 @@
               "ru": "Победителя нет: после непреднамеренного тычка в оба глаза Аспиналл не смог продолжить, бой признан несостоявшимся. До этого раунд был равным — Ган работал джебом на дистанции, Аспиналл искал вход.",
               "en": "No winner: after an accidental poke to both eyes Aspinall could not continue and the bout was ruled a no contest. Before that the round was even — Gane worked the jab at range, Aspinall looked for the entry."
             }
-          },
-          "quotes": [
-            {
-              "who": "tom-aspinall",
-              "phase": "post",
-              "ru": "Ничего не видел. Обидно перед фанатами. Реванш — как только глаза придут в норму.",
-              "text": "Couldn't see anything. Gutted for the fans. Run it back as soon as the eyes are right."
-            }
-          ]
+          }
         },
         {
           "slot": "card",
@@ -3858,15 +3762,7 @@
               "ru": "Умар держал внешнюю позицию левши и наказывал каждый вход Баутисты прямым и ударом ногой в корпус. Скрэмблы, в которых Баутиста опасен, просто не случились.",
               "en": "Umar held outside southpaw position and punished every Bautista entry with the straight and body kick. The scrambles where Bautista is dangerous simply never happened."
             }
-          },
-          "quotes": [
-            {
-              "who": "umar-nurmagomedov",
-              "phase": "post",
-              "ru": "Чистый бой, три раунда, без урона. Теперь я хочу титульный бой.",
-              "text": "Clean fight, three rounds, no damage. Now I want the title shot."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -3975,21 +3871,7 @@
               "ru": "Перейра изменил план по сравнению с первым боем: сам пошёл первым номером, не дал Анкалаеву войти в клинч и прижал его к сетке. Потрясённый Анкалаев упал, добивание в партере закончило бой за полторы минуты.",
               "en": "Pereira changed the plan from the first fight: he led himself, never let Ankalaev into the clinch and pinned him on the fence. A hurt Ankalaev went down and ground strikes ended it inside a minute and a half."
             }
-          },
-          "quotes": [
-            {
-              "who": "alex-pereira",
-              "phase": "post",
-              "ru": "В первом бою он меня обнимал. Сегодня на объятия времени не было. Шама!",
-              "text": "First fight he hugged me. Tonight no time to hug. Chama!"
-            },
-            {
-              "who": "magomed-ankalaev",
-              "phase": "post",
-              "ru": "Остановили рано. Хочу трилогию.",
-              "text": "Stoppage was early. I want the trilogy."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -4011,15 +3893,7 @@
               "ru": "Мераб пять раундов шёл в ноги, не снижая темпа. Сэндхаген выигрывал отдельные эпизоды в стойке, но у сетки терял раунды один за другим.",
               "en": "Merab kept shooting for five rounds without slowing down. Sandhagen won moments on the feet, but lost the rounds one by one on the fence."
             }
-          },
-          "quotes": [
-            {
-              "who": "merab-dvalishvili",
-              "phase": "post",
-              "ru": "Кори очень опасен, но мой темп не выдерживает никто. Кто следующий? Подерусь с кем угодно.",
-              "text": "Cory is very dangerous, but nobody can keep my pace. Who is next? I fight anyone."
-            }
-          ]
+          }
         },
         {
           "slot": "card",
@@ -4118,21 +3992,7 @@
               "ru": "Все три судьи — 50-44: Чимаев перевёл в первые секунды и держал верх почти все 25 минут. Темп в пятом раунде не упал.",
               "en": "All three judges had it 50-44: Chimaev took him down in the opening seconds and held top position for almost all 25 minutes. His pace did not drop in round 5."
             }
-          },
-          "quotes": [
-            {
-              "who": "khamzat-chimaev",
-              "phase": "post",
-              "ru": "Говорили, что у Борза нет кардио. Пять раундов — и я всё равно всех разношу. Следующие — все.",
-              "text": "They said Borz has no cardio. Five rounds, I smash. Everybody is next."
-            },
-            {
-              "who": "dricus-du-plessis",
-              "phase": "post",
-              "ru": "Отдаю должное: борьба была на другом уровне. Я исправлю это и вернусь за поясом.",
-              "text": "Credit to him, the wrestling was on another level. I'll fix it and I'll be back for that belt."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -4252,21 +4112,7 @@
               "ru": "Топурия не дал Оливейре ни одной позиции для партера: держал центр, читал входы и при первой ошибке в обороне пробил серию — левый хук стал третьим нокаутом подряд над чемпионом.",
               "en": "Topuria never gave Oliveira a grappling position: he held the centre, read the entries and on the first defensive mistake landed a combination — the left hook made it three straight knockouts of champions."
             }
-          },
-          "quotes": [
-            {
-              "who": "ilia-topuria",
-              "phase": "post",
-              "ru": "Два дивизиона, два пояса, три легенды в нокауте. Я говорил, что так и будет.",
-              "text": "Two divisions, two belts, three legends knocked out. I told you what would happen."
-            },
-            {
-              "who": "charles-oliveira",
-              "phase": "post",
-              "ru": "Илия — феномен. Сегодня была его ночь. Я вернусь: До Бронкс никогда не останавливается.",
-              "text": "Ilia is a phenomenon. Tonight was his night. I will be back, Do Bronx never stops."
-            }
-          ]
+          }
         },
         {
           "slot": "co",
@@ -4288,15 +4134,7 @@
               "ru": "Кара-Франс выигрывал отдельные размены, но Пантожа перевёл в скрэмбл, забрал спину и задушил в третьем раунде.",
               "en": "Kara-France won some exchanges, but Pantoja dragged it into a scramble, took the back and choked him out in round 3."
             }
-          },
-          "quotes": [
-            {
-              "who": "alexandre-pantoja",
-              "phase": "post",
-              "ru": "Кай бьёт сильно, но стоит мне взять спину — спокойной ночи. Каннибал всё ещё здесь!",
-              "text": "Kai hits hard, but once I get the back — night night. The Cannibal is still here!"
-            }
-          ]
+          }
         },
         {
           "slot": "card",

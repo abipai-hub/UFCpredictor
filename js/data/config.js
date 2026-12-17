@@ -208,11 +208,3 @@ UFC.SURNAME = {
     return pre + ' · ' + vs.split(' vs ').map(side).join(' vs ');
   };
 })();
-
-UFC.BUZZ_ROLES = { fighter: 'Fighter', manager: 'Manager', insider: 'Insider' };
-UFC.BUZZ_TAGS = {
-  trash:   { label: 'Trash Talk', cls: 'tag-trash' },
-  callout: { label: 'Callout',    cls: 'tag-callout' },
-  camp:    { label: 'Camp News',  cls: 'tag-camp' },
-  intel:   { label: 'Intel',      cls: 'tag-intel' }
-};

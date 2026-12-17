@@ -1,33 +1,43 @@
 /* =====================================================================
-   UFC Predictor — сообщество: AI Verdict Poll, звёздный рейтинг боёв,
-   отзывы фанатов с лайками.
+   UFC Predictor — сообщество: голосование «А ты за кого?», оценка боя
+   звёздами и отзывы зрителей.
    ---------------------------------------------------------------------
-   Бэкенда нет: «база» голосов, средний рейтинг и предзаполненные отзывы —
-   детерминированная модель (SIM, одинаковая у всех). Голоса, оценки,
-   отзывы и лайки пользователя хранятся в localStorage этого браузера.
+   Общего сервера нет, поэтому показываем только настоящие данные этого
+   браузера (localStorage): один голос и одна оценка на бой — повторный
+   клик меняет выбор, а не добавляет голос. Счётчики начинаются с нуля,
+   никаких «базовых» голосов, оценок и отзывов нет.
    ===================================================================== */
 window.UFC = window.UFC || {};
 
 (function () {
   const cm = (UFC.community = {});
-  let C = null; // { esc, tr, L, byId, surname }
+  let C = null; // { esc, tr, L, surname }
   cm.init = (ctx) => { C = ctx; };
 
   /* ---------- хранилище ---------- */
   const KEY = 'ufc-community-v1';
+  const empty = () => ({ votes: {}, ratings: {}, reviews: {} });
   const load = () => {
-    try { return Object.assign({ votes: {}, ratings: {}, reviews: {}, likes: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); }
-    catch (e) { return { votes: {}, ratings: {}, reviews: {}, likes: {} }; }
+    try {
+      const d = Object.assign(empty(), JSON.parse(localStorage.getItem(KEY) || '{}'));
+      delete d.likes; // лайков больше нет — убираем старые данные
+      return d;
+    } catch (e) { return empty(); }
   };
   let db = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* приватный режим */ } };
 
-  /* ---------- детерминированный RNG (одинаковая «база» у всех) ---------- */
-  const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const rng = (seed) => { let x = hash(seed) || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000; }; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? few : many; };
   const fmtN = (n) => n.toLocaleString(C.tr('ru-RU', 'en-US'));
+  const ago = (ts) => {
+    if (!ts) return '';
+    const s = Math.max(0, (Date.now() - ts) / 1000);
+    if (s < 60) return C.tr('только что', 'just now');
+    if (s < 3600) { const m = Math.floor(s / 60); return C.tr(`${m} мин назад`, `${m} min ago`); }
+    if (s < 86400) { const h = Math.floor(s / 3600); return C.tr(`${h} ч назад`, `${h} h ago`); }
+    return new Date(ts).toLocaleDateString(C.tr('ru-RU', 'en-US'), { day: 'numeric', month: 'short', year: 'numeric' });
+  };
 
   /* Реестр отрисованных блоков: перерисовываем точечно, без перезагрузки страницы */
   const reg = new Map();
@@ -37,20 +47,18 @@ window.UFC = window.UFC || {};
   };
 
   /* =====================================================================
-     1) AI VERDICT POLL
+     1) ГОЛОСОВАНИЕ «А ТЫ ЗА КОГО?»
      ===================================================================== */
   cm.poll = (key, res, opts = {}) => {
     const render = () => {
       const { esc, tr, surname } = C;
       const fav = res.fav, pct = Math.round(Math.max(res.winA, res.winB));
-      const r = rng('poll:' + key);
-      const baseN = Math.round(180 + r() * 2200);
-      const baseAgree = clamp(Math.round(pct + (r() - 0.62) * 30), 24, 90) / 100;
-      const mine = db.votes[key] || null;
-      const agree = Math.round(baseN * baseAgree) + (mine === 'agree' ? 1 : 0);
-      const total = baseN + (mine ? 1 : 0);
-      const pA = Math.round(agree / total * 100), pU = 100 - pA;
       const dog = fav === res.a ? res.b : res.a;
+      const mine = db.votes[key] || null;
+      // Только реальные голоса: до первого голоса — 0 и 50/50
+      const total = mine ? 1 : 0;
+      const agree = mine === 'agree' ? 1 : 0;
+      const pA = total ? Math.round(agree / total * 100) : 50, pU = 100 - pA;
       return `<div class="poll ${mine ? 'voted' : ''} ${opts.compact ? 'poll-compact' : ''}" data-cm="${esc(key)}">
         <p class="poll-q">${tr('А ты за кого?', 'Who you got?')}</p>
         <div class="poll-btns">
@@ -58,12 +66,13 @@ window.UFC = window.UFC || {};
           <button type="button" class="poll-btn poll-upset ${mine === 'upset' ? 'on' : ''}" data-poll-vote="upset" data-key="${esc(key)}" aria-pressed="${mine === 'upset'}" title="${tr('Апсет', 'Upset')}">${esc(surname(dog))} <small>${tr('апсет', 'upset')}</small></button>
         </div>
         <div class="poll-res" ${mine ? '' : 'aria-hidden="true"'}>
-          <div class="poll-bar"><i class="pa" style="width:${mine ? pA : 50}%"></i><i class="pu" style="width:${mine ? pU : 50}%"></i></div>
+          <div class="poll-bar"><i class="pa" style="width:${pA}%"></i><i class="pu" style="width:${pU}%"></i></div>
           <div class="poll-nums">
-            <span class="pa-t">${mine ? pA : '—'}% ${tr(`за ${esc(surname(fav, 'a'))}`, esc(surname(fav)))}</span>
-            <span class="muted">${fmtN(total)} ${tr(plural(total, 'голос', 'голоса', 'голосов'), total === 1 ? 'vote' : 'votes')} <span class="sim" title="${tr('Базовые голоса смоделированы: общего сервера нет. Ваш голос хранится в этом браузере.', 'Baseline votes are simulated: there is no shared server. Your vote is stored in this browser.')}">SIM</span></span>
-            <span class="pu-t">${mine ? pU : '—'}% ${tr(`за ${esc(surname(dog, 'a'))}`, esc(surname(dog)))}</span>
+            <span class="pa-t">${pA}% ${tr(`за ${esc(surname(fav, 'a'))}`, esc(surname(fav)))}</span>
+            <span class="muted">${fmtN(total)} ${tr(plural(total, 'голос', 'голоса', 'голосов'), total === 1 ? 'vote' : 'votes')}</span>
+            <span class="pu-t">${pU}% ${tr(`за ${esc(surname(dog, 'a'))}`, esc(surname(dog)))}</span>
           </div>
+          ${mine && !opts.compact ? `<p class="poll-note muted">${tr('Ваш голос сохранён в этом браузере.', 'Your vote is saved in this browser.')}</p>` : ''}
         </div>
       </div>`;
     };
@@ -72,7 +81,7 @@ window.UFC = window.UFC || {};
   };
 
   /* =====================================================================
-     2) FAN FIGHT RATING & REVIEWS
+     2) ОЦЕНКА БОЯ И ОТЗЫВЫ
      ===================================================================== */
   const TAGS = {
     fotn:   { ru: 'Бой вечера',        en: 'Fight of the Night', ico: '🏆' },
@@ -82,111 +91,23 @@ window.UFC = window.UFC || {};
     boring: { ru: 'Скучная борьба',    en: 'Boring grappling',   ico: '😴' },
     robbery:{ ru: 'Ограбление судей',  en: 'Judges robbery',     ico: '🚨' }
   };
-  /* Шаблоны отзывов по типу исхода. {w} — победитель, {l} — проигравший;
-     {w:g}/{w:d}/{w:a} — фамилия в родительном/дательном/винительном падеже (RU);
-     [мужской|женский] — форма слова по полу бойцов (в женских боях — вторая) */
-  const TPL = {
-    ko: [
-      [5, 'ko', 'Пересматривал концовку раз десять. {w} просто [выключил|выключила] свет.', 'Rewatched the finish ten times. {w} just turned the lights off.'],
-      [4.5, 'fotn', '{l} хорошо [начал|начала], но как только {w} [нашёл|нашла] дистанцию — всё было вопросом времени.', '{l} started well, but once {w} found the range it was only a matter of time.'],
-      [4, 'war', 'Коротко, но плотно. Вот за такие бои и любим UFC.', 'Short but dense. This is exactly why we watch.'],
-      [3.5, 'master', 'Хотелось посмотреть подольше, но победа {w:g} заслуженная.', 'Wanted it to last longer, but {w} earned it.'],
-      [5, 'fotn', 'Арена взорвалась. Бонус за выступление обязан уйти {w:d}.', 'The arena exploded. {w} has to get the performance bonus.'],
-      [4.5, 'ko', 'Подбородок {l:g} сегодня подвёл. Жёстко, но красиво.', '{l}\'s chin let [him|her] down tonight. Brutal but beautiful.']
-    ],
-    sub: [
-      [5, 'master', '{w} [поймал|поймала] момент — чистая техника, без единого лишнего движения.', '{w} caught the moment — pure technique, not one wasted move.'],
-      [4, 'fotn', 'Скрэмблы были топовые, {l} [держался|держалась] до последнего.', 'Elite scrambles, {l} hung on until the very end.'],
-      [4.5, 'master', 'Партер уровня чемпиона. {w} [показал|показала], кто тут главный.', 'Championship-level grappling. {w} showed who is boss.'],
-      [3.5, 'boring', 'Первый раунд затянут, зато финиш стоил ожидания.', 'Slow first round, but the finish was worth the wait.']
-    ],
-    dec: [
-      [4.5, 'master', '{w} [провёл|провела] все раунды по плану — тактическая шахматная партия.', '{w} executed the plan every round — a tactical chess match.'],
-      [4, 'war', 'Ни одной передышки, {l} не [сдавался|сдавалась] до гонга.', 'No breathers at all, {l} kept coming until the final horn.'],
-      [3, 'boring', 'Перебор с клинчем у сетки, местами клонило в сон.', 'Too much clinching on the fence, I nodded off a couple of times.'],
-      [4, 'fotn', 'Темп сумасшедший для такого уровня. Реванш?', 'Insane pace for this level. Rematch?'],
-      [3.5, 'master', 'Записки честные — {w} [был|была] просто чуть точнее.', 'Fair cards — {w} was just a bit sharper.'],
-      [4.5, 'war', 'Поздние раунды решили всё: кардио {w:g} — космос.', 'The late rounds decided it: {w}\'s cardio is out of this world.']
-    ],
-    split: [
-      [2.5, 'robbery', 'Как можно было отдать бой {w:d}? Я считал в пользу {l:g}.', 'How do you give that to {w}? I had {l} winning.'],
-      [4.5, 'fotn', 'Ровнейший бой, любой исход был бы нормальным. Реванш обязателен.', 'Dead-even fight, either result was fine. Rematch is a must.'],
-      [3, 'robbery', 'Судейство опять в центре внимания вместо бойцов.', 'Judging is the headline again instead of the fighters.'],
-      [4, 'war', 'Последний раунд всё решил — {w} [вырвал|вырвала] его характером.', 'The last round decided it — {w} won it on heart.'],
-      [4, 'master', 'Жаль {l:a}, но джеб {w:g} набирал очки весь бой.', 'Feel for {l}, but {w}\'s jab was banking points all night.']
-    ],
-    draw: [
-      [2, 'robbery', 'Ничья? Серьёзно? Снятый балл всё перевернул.', 'A draw? Seriously? The point deduction flipped everything.'],
-      [3.5, 'war', 'Бой классный, а финал — странный.', 'Great fight, strange ending.'],
-      [2.5, 'robbery', 'Судьи забрали шоу. Нужен немедленный реванш.', 'The judges stole the show. Run it back immediately.'],
-      [4, 'fotn', 'Оба выложились полностью, ничья хотя бы честна к обоим.', 'Both left everything in there — at least a draw is fair to both.']
-    ],
-    nc: [
-      [1.5, 'boring', 'Обидно — бой только начал разгораться.', 'Gutting — the fight was just heating up.'],
-      [2.5, 'war', 'Нужен немедленный реванш, никто ничего не доказал.', 'Need an immediate rematch, nothing was settled.'],
-      [2, 'boring', 'Деньги за PPV можно возвращать.', 'Can I get my PPV money back?']
-    ]
-  };
-  const HANDLES = ['octagon_owl', 'LeftHookLarry', 'dagestan_dad', 'cage_side_cat', 'jab_and_jazz', 'nordic_ninja', 'ground_n_pound', 'BMF_believer',
-    'sweep_the_leg', 'TapOrNap', 'five_rounds_fan', 'southpaw_sasha', 'MSG_regular', 'calf_kick_carl', 'judge_dredd99', 'pressure_pete', 'RNC_rita', 'iron_chin_ivan'];
-
-  const kindOf = (r) => {
-    if (r.nc) return 'nc';
-    if (r.draw) return 'draw';
-    const m = (r.method && r.method.en || '').toLowerCase();
-    if (m.includes('split') || m.includes('majority') || (r.cardsFor && new Set(r.cardsFor).size > 1)) return 'split';
-    if (m.startsWith('decision')) return 'dec';
-    if (m.startsWith('sub')) return 'sub';
-    return 'ko';
-  };
-
-  /* «База» рейтинга и предзаполненные отзывы — детерминированно по бою */
-  function seedFor(key, fight) {
-    const r = rng('rate:' + key), res = fight.result, kind = kindOf(res);
-    const { byId } = C;
-    const w = res.winner ? byId[res.winner] : byId[fight.a];
-    const l = res.winner ? byId[res.winner === fight.a ? fight.b : fight.a] : byId[fight.b];
-    const who = { w, l };
-    const fem = UFC.isWomen(w.div);
-    // Каждый язык заполняем своими фамилиями: RU — кириллица в нужном падеже, EN — латиница
-    const fill = (s, lang) => s
-      .replace(/\{(\w)(?::(\w))?\}/g, (_, k, cs) => (who[k] ? UFC.surnameOf(who[k], cs, lang) : ''))
-      .replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, m, f) => (fem ? f : m));
-    const pool = TPL[kind].slice();
-    const reviews = [];
-    const nRev = Math.min(pool.length, 3 + Math.floor(r() * 2));
-    const handles = HANDLES.slice();
-    for (let i = 0; i < nRev; i++) {
-      const [stars, tag, ru, en] = pool.splice(Math.floor(r() * pool.length), 1)[0];
-      const h = handles.splice(Math.floor(r() * handles.length), 1)[0];
-      reviews.push({ id: key + '#s' + i, who: h, stars, tag, text: { ru: fill(ru, 'ru'), en: fill(en, 'en') }, likes: Math.round(4 + r() * 140), days: 1 + Math.floor(r() * 20), sim: true });
-    }
-    const mean = { ko: 4.5, sub: 4.4, dec: 3.9, split: 3.6, draw: 3.1, nc: 1.9 }[kind];
-    const boost = fight.slot === 'main' ? 1.6 : fight.slot === 'co' ? 1.2 : 0.8;
-    return { kind, avg: clamp(mean + (r() - 0.5) * 0.5, 1, 5), n: Math.round((60 + r() * 320) * boost), reviews };
-  }
 
   const starsHTML = (val, cls = '') => `<span class="stars ${cls}" style="--v:${(val / 5 * 100).toFixed(1)}%" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fg">★★★★★</span></span>`;
 
-  cm.rating = (key, fight) => {
+  cm.rating = (key) => {
     const render = () => {
       const { esc, tr, L } = C;
-      const s = seedFor(key, fight);
-      const mine = db.ratings[key];
-      const myRev = db.reviews[key] || [];
-      const n = s.n + (mine ? 1 : 0);
-      const avg = mine ? (s.avg * s.n + mine.stars) / n : s.avg;
+      const mine = db.ratings[key] || null;
+      const n = mine ? 1 : 0;
+      const avg = mine ? mine.stars : 0;
       const draft = (cm._draft[key] = cm._draft[key] || { stars: mine ? mine.stars : 0, tag: mine && mine.tag || null });
-      const all = [...myRev.map((x) => ({ ...x, mine: true })), ...s.reviews]
-        .map((x) => ({ ...x, liked: !!db.likes[x.id], likesN: x.likes + (db.likes[x.id] ? 1 : 0) }))
-        .sort((x, y) => (Number(!!y.mine) - Number(!!x.mine)) || ((y.ts || 0) - (x.ts || 0)) || (y.likesN - x.likesN));
-      const ago = (x) => x.mine ? tr('только что', 'just now') : tr(`${x.days} ${plural(x.days, 'день', 'дня', 'дней')} назад`, `${x.days} day${x.days === 1 ? '' : 's'} ago`);
+      const list = (db.reviews[key] || []).slice().sort((x, y) => (y.ts || 0) - (x.ts || 0));
       const tagChip = (t) => t && TAGS[t] ? `<span class="rv-tag rv-tag-${t}">${TAGS[t].ico} ${esc(L(TAGS[t]))}</span>` : '';
       return `<div class="rate" data-cm="${esc(key)}">
         <div class="rate-top">
           <div class="rate-avg">
-            <b>${avg.toFixed(1)}</b>${starsHTML(avg, 'stars-lg')}
-            <span class="muted">${fmtN(n)} ${tr(plural(n, 'оценка', 'оценки', 'оценок'), n === 1 ? 'rating' : 'ratings')} <span class="sim" title="${tr('Базовые оценки смоделированы', 'Baseline ratings are modelled')}">SIM</span></span>
+            <b>${n ? avg.toFixed(1) : '—'}</b>${starsHTML(avg, 'stars-lg')}
+            <span class="muted">${n ? `${fmtN(n)} ${tr(plural(n, 'оценка', 'оценки', 'оценок'), n === 1 ? 'rating' : 'ratings')}` : tr('Оценок пока нет', 'No ratings yet')}</span>
           </div>
           <div class="rate-mine">
             <span class="muted small">${mine ? tr('Ваша оценка', 'Your rating') : tr('Оцените бой', 'Rate this fight')}</span>
@@ -204,12 +125,12 @@ window.UFC = window.UFC || {};
             <button type="submit" class="btn btn-sm">${tr('Опубликовать отзыв', 'Post review')}</button>
           </div>
         </form>
-        <ul class="rv-list">${all.map((x, i) => `<li class="rv ${x.mine ? 'rv-mine' : ''}" style="--i:${i}">
-          <div class="rv-head"><span class="rv-ava">${x.mine ? '★' : esc((x.who || '?')[0].toUpperCase())}</span><b>${esc(x.mine ? tr('Вы', 'You') : '@' + x.who)}</b>${starsHTML(x.stars, 'stars-sm')}${tagChip(x.tag)}<span class="muted small">${ago(x)}</span>${x.sim ? '<span class="sim">SIM</span>' : ''}</div>
+        ${list.length ? `<ul class="rv-list">${list.map((x, i) => `<li class="rv rv-mine" style="--i:${i}">
+          <div class="rv-head"><span class="rv-ava" aria-hidden="true">★</span><b>${tr('Вы', 'You')}</b>${starsHTML(x.stars, 'stars-sm')}${tagChip(x.tag)}<span class="muted small">${ago(x.ts)}</span></div>
           ${x.text && L(x.text) ? `<p>${esc(L(x.text))}</p>` : ''}
-          <button type="button" class="like ${x.liked ? 'on' : ''}" data-like="${esc(x.id)}" data-key="${esc(key)}" aria-pressed="${x.liked}"><span class="heart">❤️</span> ${x.likesN}</button>
-        </li>`).join('')}</ul>
-        <p class="muted small">${tr('Базовый рейтинг и отзывы с пометкой SIM смоделированы для демо. Ваши оценки, отзывы и лайки хранятся только в этом браузере.', 'The baseline rating and SIM-tagged reviews are modelled for the demo. Your ratings, reviews and likes are stored only in this browser.')}</p>
+        </li>`).join('')}</ul>`
+          : `<p class="rv-empty">${tr('Пока нет отзывов. Будь первым, кто оценит бой!', 'No reviews yet. Be the first to rate this fight!')}</p>`}
+        <p class="muted small">${tr('Оценка и отзывы сохраняются в этом браузере.', 'Your rating and reviews are saved in this browser.')}</p>
       </div>`;
     };
     reg.set(key, { render });
@@ -251,14 +172,7 @@ window.UFC = window.UFC || {};
     if (tg) {
       const k = tg.dataset.key; const d = (cm._draft[k] = cm._draft[k] || { stars: 0, tag: null });
       d.tag = d.tag === tg.dataset.rvTag ? null : tg.dataset.rvTag;
-      keepText(k); rerender(k); return;
-    }
-    const lk = e.target.closest('[data-like]');
-    if (lk) {
-      const id = lk.dataset.like;
-      if (db.likes[id]) delete db.likes[id]; else db.likes[id] = 1;
-      save(); rerender(lk.dataset.key);
-      const nb = document.querySelector(`[data-like="${CSS.escape(id)}"]`); if (nb && db.likes[id]) nb.classList.add('burst');
+      keepText(k); rerender(k);
     }
   });
   document.addEventListener('mousemove', (e) => {
@@ -285,11 +199,11 @@ window.UFC = window.UFC || {};
     const err = f.querySelector('.rv-err');
     if (!d.stars) { err.textContent = C.tr('Сначала поставьте звёзды.', 'Pick a star rating first.'); f.classList.add('shake'); setTimeout(() => f.classList.remove('shake'), 400); return; }
     const list = (db.reviews[k] = db.reviews[k] || []);
-    list.unshift({ id: k + '#u' + Date.now(), who: 'you', stars: d.stars, tag: d.tag, text: { ru: text, en: text }, likes: 0, ts: Date.now() });
+    list.unshift({ id: k + '#u' + Date.now(), stars: d.stars, tag: d.tag, text: { ru: text, en: text }, ts: Date.now() });
     db.ratings[k] = { stars: d.stars, tag: d.tag, ts: Date.now() };
     cm._text[k] = '';
     save(); rerender(k);
   });
 
-  cm.reset = () => { db = { votes: {}, ratings: {}, reviews: {}, likes: {} }; save(); };
+  cm.reset = () => { db = empty(); save(); };
 })();

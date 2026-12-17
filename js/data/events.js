@@ -11,7 +11,7 @@
    EVENT
      id, name, date ('YYYY-MM-DD' или null), venue
      status     'upcoming' | 'past'
-     confirmed  false — демо-кард, не анонсирован официально (бейдж в UI)
+     confirmed  false — турнир ещё не анонсирован официально (бейдж в UI)
      note       {ru,en} — пояснение к карду (например, деление не объявлено)
      cancelled  [{ a, b, ru, en, date }] — бои, снятые с карда (не удаляются молча)
      fights     порядок не важен: UI сортирует main → co → card → prelim;
@@ -34,9 +34,6 @@
                 Скрипт обновления фиксирует его до начала турнира (git хранит,
                 когда он был опубликован); задним числом не пересчитывается.
                 Только бои с pre входят в точность модели.
-     quotes     [{ who: id, phase: 'pre'|'post', pick?: {ru,en}, ru, text }]
-                text — оригинал (EN), ru — перевод для русской версии.
-                Цитаты СМОДЕЛИРОВАНЫ для демо и помечаются SIM.
 
    Бойцы, которых добавил скрипт, лежат в src/data/fighters-auto.json
    (формат — в js/data/fighters-cards.js, UFC._addAutoFighters).

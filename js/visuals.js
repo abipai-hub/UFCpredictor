@@ -189,7 +189,7 @@ window.UFC = window.UFC || {};
   }
 
   // «Хозяева» аватаров: наведение на любую точку карточки оживляет её портреты
-  const HOSTS = '.fcard, .mcard, .fc, .hl, .quote, .rcard, .rk-row, .rk-champ, .p-head, .post, .sc-f, .champ, .tale-f, .ptile, .slot';
+  const HOSTS = '.fcard, .mcard, .fc, .hl, .rcard, .rk-row, .rk-champ, .p-head, .sc-f, .champ, .tale-f, .ptile, .slot';
   const avasOf = (host) => [...host.querySelectorAll('.ava')].filter((a) => a.closest(HOSTS) === host);
   function setLive(host, on) {
     avasOf(host).forEach((a) => {
@@ -223,7 +223,7 @@ window.UFC = window.UFC || {};
   }
 
   // Волна от точки нажатия на кнопках, вкладках и фильтрах
-  const RIPPLE = '.btn, .chip, .poll-btn, .pick, .seg span, .sc-tabs button, .smap-tabs button, .lang button, .rk-div, .rv-chip, .sync-btn, .sync-gear';
+  const RIPPLE = '.btn, .chip, .poll-btn, .pick, .seg span, .smap-tabs button, .lang button, .rk-div, .rv-chip, .sync-btn, .sync-gear';
   function ripple(e, center) {
     const b = e.target.closest && e.target.closest(RIPPLE);
     if (!b || b.disabled || !b.isConnected) return;
@@ -335,58 +335,18 @@ window.UFC = window.UFC || {};
 
   /* =====================================================================
      4) ЗАПИСКИ СУДЕЙ ПО РАУНДАМ
-        • прошедший бой: итоговые записки официальные; разбивка по раундам
-          берётся из данных (rounds) или РЕКОНСТРУИРУЕТСЯ по итоговому счёту;
-        • предстоящий бой / сравнение: СИМУЛЯЦИЯ по прогнозу модели;
-        • «Media vs Judges» — смоделированная оценка медиа/фанатов (SIM).
+        • прошедший бой: только настоящая разбивка по раундам (judges.js —
+          mmadecisions.com, или judgeRounds в данных). Если её нет, таблицу
+          не строим: итоговые записки показывает панель «Решение судей»;
+        • предстоящий бой / сравнение: симуляция по прогнозу модели.
      ===================================================================== */
-  // Разложить итог (sa:sb, n раундов) на раунды. order — порядок «силы» раундов стороны A.
-  function splitCard(sa, sb, n, order) {
-    const hi = Math.max(sa, sb), lo = Math.min(sa, sb), aHi = sa >= sb;
-    const k = hi - 9 * n;                 // раундов, где «старшая» сторона получила 10
-    const e = 10 * n - k - lo;            // из них 10-8
-    if (k < 0 || k > n || e < 0 || e > k) return null;
-    const rounds = Array.from({ length: n }, () => null);
-    const pref = aHi ? order : order.slice().reverse();
-    pref.slice(0, k).forEach((ri, j) => { rounds[ri] = j < e ? [10, 8] : [10, 9]; });
-    rounds.forEach((r, i) => { if (!r) rounds[i] = [9, 10]; });
-    return aHi ? rounds : rounds.map(([x, y]) => [y, x]);
-  }
-
-  function roundOrder(seed, n, lateBias) {
-    const rnd = rng(seed);
-    return Array.from({ length: n }, (_, i) => ({ i, s: rnd() + (lateBias || 0) * (i / Math.max(1, n - 1)) }))
-      .sort((x, y) => y.s - x.s).map((x) => x.i);
-  }
-
-  function mediaFor(judgeRounds, seed) {
-    const rnd = rng(seed + ':media');
-    const n = judgeRounds[0].length;
-    return Array.from({ length: n }, (_, i) => {
-      const redVotes = judgeRounds.filter((j) => j[i][0] > j[i][1]).length;
-      const base = [18, 42, 58, 82][redVotes] ?? 50;
-      return Math.round(clamp(base + (rnd() - 0.5) * 18, 6, 94)); // % медиа/фанатов за красный угол
-    });
-  }
-
-  /* Прошедший бой → данные таблицы */
-  vis.cardsFromResult = (fight, a, b) => {
+  /* Прошедший бой → данные таблицы (только точная разбивка из данных) */
+  vis.cardsFromResult = (fight) => {
     const r = fight.result;
-    if (!r || !r.cards) return null;
-    if (!r.judgeRounds && r.cardsFor && r.cardsFor.includes('?')) return null; // сторона неизвестна — не реконструируем
-    const n = fight.rounds;
-    const winnerIsA = r.winner ? r.winner === a.id : true;
-    // Сильные раунды стороны A: у кого кардио лучше, тот чаще забирает поздние раунды
-    const lateBias = clamp((a.r.cardio - b.r.cardio) / 10, -1, 1) * 0.6;
-    const order = roundOrder(fight.a + fight.b + 'R', n, lateBias);
-    const judges = r.cards.map((c, i) => {
-      if (r.judgeRounds && r.judgeRounds[i]) return r.judgeRounds[i]; // точная разбивка из данных
-      const [x, y] = c.split('-').map(Number);           // x — очки победителя (или угла A при ничьей)
-      const [sa, sb] = winnerIsA ? [x, y] : [y, x];
-      return splitCard(sa, sb, n, order) || null;
-    });
-    if (judges.some((j) => !j)) return null;
-    return { n, judges, exact: !!r.judgeRounds, kind: 'past', source: r.judgeRoundsSource, names: r.judgeNames, src: r.judgeSrc, deduction: r.deduction };
+    if (!r || !r.cards || !r.judgeRounds) return null;
+    const judges = r.cards.map((c, i) => r.judgeRounds[i] || null);
+    if (!judges.length || judges.some((j) => !j)) return null;
+    return { n: judges[0].length, judges, kind: 'past', source: r.judgeRoundsSource, names: r.judgeNames, src: r.judgeSrc, deduction: r.deduction };
   };
 
   /* Предстоящий бой / сравнение → симуляция по прогнозу */
@@ -409,50 +369,41 @@ window.UFC = window.UFC || {};
     return { n, judges, kind: 'sim', decPct: res.method.dec };
   };
 
-  vis.scorecards = ({ a, b, data, seed }) => {
+  vis.scorecards = ({ a, b, data }) => {
     if (!data) return '';
     const { esc, tr, surname, avatar } = C;
     const n = data.n;
-    const media = mediaFor(data.judges, seed);
     const tot = (j) => j.reduce((s, [x, y]) => [s[0] + x, s[1] + y], [0, 0]);
-    const disputed = Array.from({ length: n }, (_, i) => {
-      const reds = data.judges.filter((j) => j[i][0] > j[i][1]).length;
-      const blues = data.judges.filter((j) => j[i][0] < j[i][1]).length;
-      const judgesRed = reds > blues, judgesBlue = blues > reds;
-      const mediaRed = media[i] >= 50;
-      return { split: reds > 0 && blues > 0, media: (judgesRed && !mediaRed) || (judgesBlue && mediaRed) };
-    });
+    // Спорный раунд — судьи отдали его разным бойцам
+    const disputed = Array.from({ length: n }, (_, i) =>
+      data.judges.some((j) => j[i][0] > j[i][1]) && data.judges.some((j) => j[i][0] < j[i][1]));
     const official = data.source === 'official';
-    const label = { past: official ? tr('Официальные записки по раундам', 'Official round-by-round cards') : data.exact ? tr('Разбивка по раундам — по данным отчётов', 'Round-by-round split — from published reports') : tr('Итоговые записки официальные; разбивка по раундам реконструирована по итоговому счёту', 'Final cards are official; the round-by-round split is reconstructed from the totals'),
-      sim: tr(`Симуляция модели: так могли бы выглядеть записки, если бой дойдёт до решения (≈${data.decPct}% по модели)`, `Model simulation: what the cards could look like if it goes the distance (≈${data.decPct}% per the model)`) }[data.kind];
-    const cell = ([x, y], i) => `<td class="sc-c ${x > y ? 'sc-r' : x < y ? 'sc-b' : 'sc-e'} ${x === 8 || y === 8 ? 'sc-8' : ''} ${disputed[i].split ? 'sc-disp' : ''}">${x}-${y}</td>`;
+    const label = data.kind === 'sim'
+      ? tr(`Симуляция модели: так могли бы выглядеть записки, если бой дойдёт до решения (≈${data.decPct}% по модели)`, `Model simulation: what the cards could look like if it goes the distance (≈${data.decPct}% per the model)`)
+      : official ? tr('Официальные записки по раундам', 'Official round-by-round cards') : tr('Разбивка по раундам — по данным отчётов', 'Round-by-round split — from published reports');
+    const judgesNote = data.names ? ''
+      : data.kind === 'sim'
+        ? ' ' + tr('Судьи A, B, C — условные: бой ещё не прошёл.', 'Judges A, B and C are hypothetical: the fight hasn\'t happened yet.')
+        : ' ' + tr('Судьи обозначены A/B/C: имена для этого боя не внесены.', 'Judges are labelled A/B/C: names for this fight aren\'t entered.');
+    const cell = ([x, y], i) => `<td class="sc-c ${x > y ? 'sc-r' : x < y ? 'sc-b' : 'sc-e'} ${x === 8 || y === 8 ? 'sc-8' : ''} ${disputed[i] ? 'sc-disp' : ''}">${x}-${y}</td>`;
     const rowsJ = data.judges.map((j, ji) => {
       const [ta, tb] = tot(j);
       const nm = data.names && data.names[ji] && UFC.latinName(data.names[ji]);
       return `<tr style="--i:${ji}"><th${nm ? ' class="sc-judge"' : ''}>${nm ? esc(nm) :`${tr('Судья', 'Judge')} ${'ABC'[ji]}`}</th>${j.map(cell).join('')}<td class="sc-t ${ta > tb ? 'sc-r' : ta < tb ? 'sc-b' : 'sc-e'}">${ta}-${tb}</td></tr>`;
     }).join('');
-    const rowM = `<tr class="sc-media"><th>${tr('Медиа / фанаты', 'Media / fans')} <span class="sim">SIM</span></th>${media.map((m, i) => `<td class="sc-c ${disputed[i].media ? 'sc-flag' : ''}"><span class="sc-mbar"><i style="width:${m}%"></i></span><small>${m}% · ${100 - m}%</small></td>`).join('')}<td class="sc-t muted">—</td></tr>`;
-    const nDisp = disputed.filter((d) => d.split || d.media).length;
-    return `<div class="sc" data-tab="judges">
+    const nDisp = disputed.filter(Boolean).length;
+    return `<div class="sc">
       <div class="sc-head">
         <span class="sc-f red">${avatar(a, 'a', 'sm')}<b>${esc(surname(a))}</b></span>
-        <div class="sc-tabs" role="tablist">
-          <button type="button" data-sc-tab="judges" class="on">${tr('Судьи', 'Judges')}</button>
-          <button type="button" data-sc-tab="media">${tr('Медиа vs судьи', 'Media vs judges')}</button>
-        </div>
         <span class="sc-f blue"><b>${esc(surname(b))}</b>${avatar(b, 'b', 'sm')}</span>
       </div>
       <div class="sc-scroll"><table class="sc-table">
-        <thead><tr><th></th>${Array.from({ length: n }, (_, i) => `<th class="${disputed[i].split || disputed[i].media ? 'sc-hd' : ''}">R${i + 1}${disputed[i].split || disputed[i].media ? ' ⚑' : ''}</th>`).join('')}<th>${tr('Итог', 'Total')}</th></tr></thead>
-        <tbody>${rowsJ}${rowM}</tbody>
+        <thead><tr><th></th>${Array.from({ length: n }, (_, i) => `<th class="${disputed[i] ? 'sc-hd' : ''}">R${i + 1}${disputed[i] ? ' ⚑' : ''}</th>`).join('')}<th>${tr('Итог', 'Total')}</th></tr></thead>
+        <tbody>${rowsJ}</tbody>
       </table></div>
-      <p class="sc-note">${nDisp ? `⚑ ${tr(`Спорных раундов: ${nDisp} — судьи разошлись между собой или с медиа.`, `Disputed rounds: ${nDisp} — judges split or disagreed with the media.`)}` : tr('Спорных раундов нет — единогласная картина.', 'No disputed rounds — a unanimous picture.')}</p>
+      <p class="sc-note">${nDisp ? `⚑ ${tr(`Спорных раундов: ${nDisp} — судьи разошлись между собой.`, `Disputed rounds: ${nDisp} — the judges split on them.`)}` : tr('Спорных раундов нет — единогласная картина.', 'No disputed rounds — a unanimous picture.')}</p>
       ${data.deduction ? `<p class="sc-note">⚠ ${esc(C.L(data.deduction))}</p>` : ''}
-      <p class="muted small">${label}${official && data.src ? ` (<a href="${esc(data.src)}" target="_blank" rel="noopener">mmadecisions.com</a>)` : ''}. ${data.names
-        ? tr('Строка медиа — модельная оценка (SIM).', 'The media row is a model estimate (SIM).')
-        : data.kind === 'sim'
-          ? tr('Судьи A/B/C условные: бой ещё не прошёл. Строка медиа — модельная оценка (SIM).', 'Judges A/B/C are placeholders: the fight hasn\'t happened. The media row is a model estimate (SIM).')
-          : tr('Судьи обозначены A/B/C: имена для этого боя не внесены. Строка медиа — модельная оценка (SIM).', 'Judges are labelled A/B/C: names for this fight aren\'t entered. The media row is a model estimate (SIM).')}</p>
+      <p class="muted small">${label}${official && data.src ? ` (<a href="${esc(data.src)}" target="_blank" rel="noopener">mmadecisions.com</a>)` : ''}.${judgesNote}</p>
     </div>`;
   };
 
@@ -549,14 +500,8 @@ window.UFC = window.UFC || {};
     </div>`;
   };
 
-  /* Делегированные обработчики: вкладки записок и зоны карты ударов */
+  /* Делегированный обработчик: зоны карты ударов */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-sc-tab]');
-    if (t) {
-      const box = t.closest('.sc'); box.dataset.tab = t.dataset.scTab;
-      box.querySelectorAll('[data-sc-tab]').forEach((x) => x.classList.toggle('on', x === t));
-      return;
-    }
     const z = e.target.closest('.smap [data-zone]');
     if (z) setZone(z);
   });

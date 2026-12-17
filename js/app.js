@@ -1,7 +1,7 @@
 /* =====================================================================
    UFC Predictor — интерфейс
    Хэш-роутинг без фреймворков:
-     #/                     — главная: доска матчапов + Octagon Buzz
+     #/                     — главная: ближайшие карды, результаты, доска матчапов
      #/roster               — ростер с поиском и фильтрами
      #/fighter/<id>         — профиль бойца
      #/vs/<a>/<b>/<rounds>  — сравнение и прогноз
@@ -12,7 +12,7 @@
 (UFC.dataReady || Promise.resolve()).then(function () {
   // бойцы, которых добавил скрипт обновления (src/data/fighters-auto.json)
   if (UFC._addAutoFighters) UFC._addAutoFighters(UFC.AUTO_FIGHTERS);
-  const { FIGHTERS, DIVISIONS, STYLES, STANCES, FLAGS, NOTE_CATS, AXES, MATCHUPS, POSTS, AUTHORS, BUZZ_TAGS, BUZZ_ROLES, engine, tr, L } = UFC;
+  const { FIGHTERS, DIVISIONS, STYLES, STANCES, FLAGS, NOTE_CATS, AXES, MATCHUPS, engine, tr, L } = UFC;
   const byId = Object.fromEntries(FIGHTERS.map((f) => [f.id, f]));
   const divById = Object.fromEntries(DIVISIONS.map((d) => [d.id, d]));
   const app = document.getElementById('app');
@@ -184,47 +184,6 @@
     if (tile && !tile.disabled) { const cb = picker.opts.onPick; closePicker(); cb(tile.dataset.pickId); }
   }
 
-  /* ================= OCTAGON BUZZ ================= */
-  function postCard(p, compact) {
-    const au = AUTHORS[p.author];
-    if (!au) return '';
-    const f = au.fighter && byId[au.fighter];
-    // Автор-боец — по имени из ростера (RU — кириллица); менеджер — au.ru; инсайдеры — бренды, латиницей
-    const auName = f ? nm(f) : tr(au.ru || au.name, au.name);
-    const ava = f ? avatar(f, 'n', 'sm') : `<span class="ava ava-sm ava-${au.role}" aria-hidden="true"><b>${initials(auName)}</b></span>`;
-    const tag = BUZZ_TAGS[p.tag];
-    const about = (p.about || []).filter((id) => byId[id] && id !== au.fighter).slice(0, 2)
-      .map((id) => `<a href="#/fighter/${id}" class="post-about">${esc(surname(byId[id]))}</a>`).join('');
-    return `<article class="post ${compact ? 'post-compact' : ''}">
-      <header class="post-head">
-        ${ava}
-        <div class="post-who">
-          <span class="post-name">${esc(auName)}<svg class="verified" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#0b0c0e" stroke-width="2"/></svg></span>
-          <span class="post-handle">${esc(au.handle)} · ${esc(UFC.getLang() === 'en' ? p.ago.replace('ч', 'h').replace('д', 'd') : p.ago)}</span>
-        </div>
-        <span class="role role-${au.role}">${BUZZ_ROLES[au.role]}</span>
-      </header>
-      <p class="post-text">${esc(tr(p.ru || p.text, p.text))}</p>
-      <footer class="post-foot">
-        <span class="tag ${tag.cls}">${tag.label}</span>
-        ${about}
-        <span class="sim" title="${tr('Смоделированный пост для демо — не реальная публикация', 'Simulated post for the demo — not a real publication')}">SIM</span>
-      </footer>
-    </article>`;
-  }
-
-  function postsFor({ fighter, pair, matchup, limit }) {
-    const score = (p) => {
-      let s = 0;
-      if (matchup && p.matchup === matchup) s += 10;
-      if (pair) s += pair.filter((id) => (p.about || []).includes(id)).length * 3;
-      if (fighter && (p.about || []).includes(fighter)) s += 3;
-      if (fighter && AUTHORS[p.author] && AUTHORS[p.author].fighter === fighter) s += 2;
-      return s;
-    };
-    return POSTS.map((p) => ({ p, s: score(p) })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s).slice(0, limit || 4).map((x) => x.p);
-  }
-
   /* ================= КОМПОНЕНТЫ ПРОГНОЗА ================= */
   function probBar(res, big) {
     return `<div class="prob ${big ? 'prob-big' : ''}">
@@ -345,7 +304,6 @@
     if (!a || !b) return '';
     const res = engine.predict(a, b, { rounds: m.rounds });
     const mt = UFC.matchupText(m);
-    const post = postsFor({ pair: [m.a, m.b], matchup: m.id, limit: 1 })[0];
     return `<article class="mcard mcard-${m.kind}">
       <a class="mcard-link" href="${vsHref(m.a, m.b, m.rounds)}" aria-label="${esc(nm(a))} vs ${esc(nm(b))}"></a>
       <header class="mcard-head"><span class="kind">${m.kind === 'booked' ? tr('Подписан', 'Booked') : m.kind === 'title' ? tr('Титул', 'Title') : m.kind === 'dream' ? tr('Мечта', 'Dream') : tr('Претендент', 'Contender')}</span><span>${esc(mt.label)}</span><span class="rounds">${m.rounds}×5</span></header>
@@ -357,7 +315,6 @@
       ${probBar(res)}
       <p class="mcard-angle">${esc(mt.angle)}</p>
       ${res.keyFactor ? `<p class="mcard-key"><span>${tr('Фактор', 'Factor')}</span>${res.keyFactor.title} → ${esc(surname(res.fav))}</p>` : ''}
-      ${post ? postCard(post, true) : ''}
     </article>`;
   }
 
@@ -532,22 +489,7 @@
     if (isPending(ev)) return `<span class="ev-badge ev-pending" title="${tr('Дата турнира прошла — итоги ещё не внесены в базу', 'The event date has passed — results are not in the database yet')}">${tr('Итоги ожидаются', 'Results pending')}</span>`;
     return ev.confirmed
       ? `<span class="ev-badge ev-up">${tr('Скоро', 'Upcoming')}</span>`
-      : `<span class="ev-badge ev-demo" title="${tr('Демо-кард: замените реальными данными в js/data/events.js', 'Demo card: replace with real data in js/data/events.js')}">${tr('Демо · не анонсирован', 'Demo · not announced')}</span>`;
-  }
-
-  function quoteCard(q, f) {
-    const who = byId[q.who];
-    if (!who) return '';
-    const corner = q.who === f.a ? 'a' : 'b';
-    return `<figure class="quote quote-${corner}">
-      <figcaption>
-        ${avatar(who, corner, 'sm')}
-        <span><b>${esc(nm(who))}</b><small>${q.phase === 'pre' ? tr('До боя', 'Pre-fight') : tr('После боя', 'Post-fight')}</small></span>
-        ${q.pick ? `<span class="pick-badge">${tr('Прогноз', 'Pick')}: ${esc(L(q.pick))}</span>` : ''}
-      </figcaption>
-      <blockquote>${esc(tr(q.ru || q.text, q.text))}</blockquote>
-      <span class="sim" title="${tr('Смоделированная цитата для демо', 'Simulated quote for the demo')}">SIM</span>
-    </figure>`;
+      : `<span class="ev-badge ev-tba" title="${tr('UFC ещё не объявил этот турнир официально', 'The UFC has not officially announced this event yet')}">${tr('Не анонсирован', 'Not announced')}</span>`;
   }
 
   function resultLine(f) {
@@ -577,7 +519,6 @@
   function headlineFight(ev, f) {
     const a = byId[f.a], b = byId[f.b];
     const res = predictFight(f);
-    const quotes = (f.quotes || []).filter((q) => q.phase === 'pre');
     return `<article class="hl hl-${f.slot}">
       <header class="hl-head"><span class="slot-tag slot-${f.slot}">${slotLabel(f.slot)}</span>${f.title ? '<span class="belt">Title</span>' : ''}${snBadge(f, true)}<span class="rounds">${f.rounds}×5</span></header>
       <a class="hl-fighters" href="${fightHref(ev, f)}">
@@ -592,7 +533,6 @@
         ${outcomeLine(res, 'hl-method')}
       </div>
       ${UFC.community.poll(fightKey(ev, f), res, { compact: f.slot !== 'main' })}
-      ${quotes.length ? `<div class="quotes">${quotes.map((q) => quoteCard(q, f)).join('')}</div>` : ''}
       <a class="hl-more" href="${vsHref(f.a, f.b, f.rounds)}">${tr('Полный разбор', 'Full breakdown')} →</a>
     </article>`;
   }
@@ -717,11 +657,11 @@
   }
 
   /* ================= VIEW: бой ================= */
-  /* Записки по раундам (прошедший бой) */
-  function roundCardsPanel(ev, f, a, b) {
-    const d = UFC.vis.cardsFromResult(f, a, b);
+  /* Записки по раундам (прошедший бой) — только если разбивка по раундам есть в данных */
+  function roundCardsPanel(f, a, b) {
+    const d = UFC.vis.cardsFromResult(f);
     if (!d) return '';
-    return `<section class="panel"><h2 class="panel-title">${tr('Записки по раундам', 'Round-by-round scorecards')}</h2>${UFC.vis.scorecards({ a, b, data: d, seed: ev.id + ':' + f.idx })}</section>`;
+    return `<section class="panel"><h2 class="panel-title">${tr('Записки по раундам', 'Round-by-round scorecards')}</h2>${UFC.vis.scorecards({ a, b, data: d })}</section>`;
   }
   /* Карта попаданий: реальные значимые удары, если внесены; у прошедшего боя без статистики —
      только доли по зонам (оценка по стилю), без выдуманных чисел; у предстоящего — проекция по SLpM */
@@ -753,8 +693,6 @@
     if (!f) { app.innerHTML = `<div class="empty"><b>${tr('Бой не найден.', 'Fight not found.')}</b> <a href="#/events">${tr('Все карды', 'All cards')} →</a></div>`; return; }
     const a = byId[f.a], b = byId[f.b], r = f.result;
     const res = predictFight(f);
-    const pre = (f.quotes || []).filter((q) => q.phase === 'pre');
-    const post = (f.quotes || []).filter((q) => q.phase === 'post');
     const check = modelCheck(f);
     const side = (id) => (id === a.id ? 'a' : 'b');
 
@@ -826,21 +764,18 @@
             : `<p class="muted">${(r.draw ? tr('Ничья — проверить прогноз нельзя.', 'Draw — nothing to check.') : r.nc ? tr('Бой признан несостоявшимся — проверить прогноз нельзя.', 'No contest — nothing to check.') : tr('До этого боя сайт прогноз не публиковал, поэтому в точность модели бой не входит.', 'The site did not publish a pick before this fight, so it does not count towards model accuracy.'))}</p>`}
         </section>
       </div>
-      ${roundCardsPanel(ev, f, a, b)}
+      ${roundCardsPanel(f, a, b)}
       <section class="panel"><h2 class="panel-title">${tr('Карта попаданий', 'Strike target map')}</h2>${strikeMapFor(f, a, b, r)}</section>
-      <section class="panel"><h2 class="panel-title">${tr('Оценки и отзывы фанатов', 'Fan fight rating & reviews')}</h2>${UFC.community.rating(fightKey(ev, f), f)}</section>
-      ${post.length ? `<section class="panel"><h2 class="panel-title">${tr('Вердикты после боя', 'Post-fight verdicts')}</h2><div class="quotes">${post.map((q) => quoteCard(q, f)).join('')}</div></section>` : ''}
+      <section class="panel"><h2 class="panel-title">${tr('Оценки и отзывы фанатов', 'Fan fight rating & reviews')}</h2>${UFC.community.rating(fightKey(ev, f))}</section>
       ` : `
       <section class="verdict">
         ${probBar(res, true)}
         <div class="verdict-grid">${keyFactorBlock(res)}${methodBlock(res)}</div>
         ${UFC.community.poll(fightKey(ev, f), res)}
       </section>
-      ${pre.length ? `<section class="panel"><h2 class="panel-title">${tr('Слово бойцам', 'Fighters\' words')}</h2><div class="quotes">${pre.map((q) => quoteCard(q, f)).join('')}</div></section>` : ''}
-      <section class="panel"><h2 class="panel-title">${tr('Симуляция записок судей', 'Simulated scorecards')}</h2>${UFC.vis.scorecards({ a, b, data: UFC.vis.cardsFromSim(res, f.rounds, ev.id + ':' + f.idx), seed: ev.id + ':' + f.idx })}</section>
+      <section class="panel"><h2 class="panel-title">${tr('Симуляция записок судей', 'Simulated scorecards')}</h2>${UFC.vis.scorecards({ a, b, data: UFC.vis.cardsFromSim(res, f.rounds, ev.id + ':' + f.idx) })}</section>
       <section class="panel"><h2 class="panel-title">${tr('Карта попаданий — проекция', 'Strike target map — projection')}</h2>${strikeMapFor(f, a, b, null)}</section>
       `}
-      ${r && pre.length ? `<section class="panel"><h2 class="panel-title">${tr('Что говорили до боя', 'What they said before')}</h2><div class="quotes">${pre.map((q) => quoteCard(q, f)).join('')}</div></section>` : ''}
       <a class="btn btn-wide mt" href="${vsHref(f.a, f.b, f.rounds)}">${tr('Полный разбор матчапа: радар, факторы, скаутинг', 'Full matchup breakdown: radar, factors, scouting')} →</a>`;
   }
 
@@ -848,7 +783,6 @@
   const filters = { q: '', div: 'all', style: 'all', stance: 'all' };
   const pick = { a: null, b: null };                       // выбор в ростере (R/B)
   const builder = { a: 'ilia-topuria', b: 'islam-makhachev', r: 5 }; // «Собрать бой» на главной
-  let buzzTag = 'all';
 
   /* ================= ШАПКА / ПОДВАЛ ================= */
   function renderChrome(route) {
@@ -863,8 +797,8 @@
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === UFC.getLang())));
     UFC.sync.renderBadge();
     document.getElementById('disclaimer').textContent = L(UFC.META.disclaimer);
-    document.getElementById('foot-note').textContent = tr('Независимый хакатон-проект, не связан с UFC. Посты в Octagon Buzz смоделированы (SIM).',
-      'Independent hackathon project, not affiliated with the UFC. Octagon Buzz posts are simulated (SIM).');
+    document.getElementById('foot-note').textContent = tr('Независимый хакатон-проект, не связан с UFC.',
+      'Independent hackathon project, not affiliated with the UFC.');
     renderRails();
   }
 
@@ -989,18 +923,8 @@
       <section class="block">
         <div class="block-head"><h2>${tr('Доска матчапов', 'Matchup board')}</h2><p class="sub">${tr('Титульные бои, претенденты и dream fights — открывайте для полного разбора', 'Title fights, contenders and dream fights — open any card for the full breakdown')}</p></div>
         <div class="mgrid">${MATCHUPS.map(matchupCard).join('')}</div>
-      </section>
-
-      <section class="block" id="buzz">
-        <div class="block-head"><h2>Octagon Buzz <span class="live">Social Pulse</span></h2>
-          <div class="chips" id="buzz-tags">${[['all', tr('Все', 'All')], ...Object.entries(BUZZ_TAGS).map(([k, v]) => [k, v.label])].map(([k, l]) => `<button class="chip ${buzzTag === k ? 'on' : ''}" data-tag="${k}">${l}</button>`).join('')}</div>
-        </div>
-        <p class="sim-note">${tr('Посты смоделированы для демо в характере персонажей и помечены <b>SIM</b> — это не реальные публикации.',
-          'Posts are simulated in character for the demo and marked <b>SIM</b> — they are not real publications.')}</p>
-        <div class="feed" id="feed"></div>
       </section>`;
 
-    renderFeed();
     const form = document.getElementById('builder');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1015,23 +939,12 @@
         document.getElementById('builder-slots').innerHTML = slot('a', byId[builder.a]) + slot('b', byId[builder.b]);
       } });
     });
-    document.getElementById('buzz-tags').addEventListener('click', (e) => {
-      const t = e.target.closest('[data-tag]'); if (!t) return;
-      buzzTag = t.dataset.tag;
-      document.querySelectorAll('#buzz-tags .chip').forEach((c) => c.classList.toggle('on', c === t));
-      renderFeed();
-    });
   }
 
   function roundsSeg(r) {
     return `<div class="seg" role="radiogroup" aria-label="${tr('Раунды', 'Rounds')}">
       <label><input type="radio" name="r" value="3" ${r === 3 ? 'checked' : ''}><span>${tr('3 раунда', '3 rounds')}</span></label>
       <label><input type="radio" name="r" value="5" ${r === 5 ? 'checked' : ''}><span>${tr('5 раундов', '5 rounds')}</span></label></div>`;
-  }
-
-  function renderFeed() {
-    const list = POSTS.filter((p) => buzzTag === 'all' || p.tag === buzzTag);
-    document.getElementById('feed').innerHTML = list.map((p) => postCard(p)).join('');
   }
 
   /* ================= VIEW: ростер ================= */
@@ -1214,7 +1127,6 @@
     const f = byId[id];
     if (!f) { app.innerHTML = `<div class="empty"><b>${tr('Боец не найден.', 'Fighter not found.')}</b> <a href="#/roster">${tr('В ростер', 'To roster')} →</a></div>`; return; }
     const rivals = sortRoster(FIGHTERS.filter((x) => x.div === f.div && x.id !== f.id));
-    const posts = postsFor({ fighter: f.id, limit: 4 });
     const div = divById[f.div];
 
     app.innerHTML = `
@@ -1258,7 +1170,7 @@
             ${f.est ? `<p class="muted small">${tr('Статистики UFC ещё нет — модель использует средние значения UFC.', 'No UFC stats yet — the model uses UFC averages.')}</p>` : ''}
           </div>
 
-          <div class="panel">
+          <div class="panel panel-rivals">
             <h2 class="panel-title">${tr('Матчапы в дивизионе', 'Divisional matchups')}</h2>
             <ul class="rivals">${rivals.map((r) => {
               const res = engine.predict(f, r, { rounds: f.rank === 'C' || r.rank === 'C' ? 5 : 3 });
@@ -1268,11 +1180,6 @@
                 <span class="rv-k">${res.keyFactor ? res.keyFactor.title : '—'}</span></a></li>`;
             }).join('')}</ul>
             <button type="button" class="btn btn-wide mt" id="cmp">${tr('Сравнить с любым бойцом', 'Compare with any fighter')} →</button>
-          </div>
-
-          <div class="panel panel-buzz">
-            <h2 class="panel-title">Octagon Buzz</h2>
-            ${posts.length ? posts.map((p) => postCard(p)).join('') : `<p class="muted">${tr('Пока тихо — никто не вызывал.', 'Quiet so far — no callouts yet.')}</p>`}
           </div>
         </div>
       </section>`;
@@ -1310,7 +1217,6 @@
     const res = same ? null : engine.predict(a, b, { rounds });
     const matchup = MATCHUPS.find((m) => (m.a === a.id && m.b === b.id) || (m.a === b.id && m.b === a.id));
     const mt = matchup && UFC.matchupText(matchup);
-    const posts = postsFor({ pair: [a.id, b.id], matchup: matchup && matchup.id, limit: 4 });
 
     app.innerHTML = `
       <section class="vs-top">
@@ -1350,7 +1256,7 @@
       </div>
 
       <div class="vs-grid">
-        <section class="panel"><h2 class="panel-title">${tr('Симуляция записок судей', 'Simulated scorecards')}</h2>${UFC.vis.scorecards({ a, b, data: UFC.vis.cardsFromSim(res, rounds, a.id + ':' + b.id + ':' + rounds), seed: a.id + b.id + rounds })}</section>
+        <section class="panel"><h2 class="panel-title">${tr('Симуляция записок судей', 'Simulated scorecards')}</h2>${UFC.vis.scorecards({ a, b, data: UFC.vis.cardsFromSim(res, rounds, a.id + ':' + b.id + ':' + rounds) })}</section>
         <section class="panel"><h2 class="panel-title">${tr('Карта попаданий — проекция', 'Strike target map — projection')}</h2>${strikeMapFor({ rounds }, a, b, null)}</section>
       </div>
 
@@ -1363,11 +1269,6 @@
       <section class="panel">
         <h2 class="panel-title">${tr('Скаутский разбор', 'Scouting breakdown')}</h2>
         ${scoutingBlock(res)}
-      </section>
-
-      <section class="panel panel-buzz">
-        <h2 class="panel-title">Octagon Buzz</h2>
-        ${posts.length ? `<div class="feed feed-2">${posts.map((p) => postCard(p)).join('')}</div>` : `<p class="muted">${tr('Вокруг этого матчапа пока тихо.', 'Quiet around this matchup so far.')}</p>`}
       </section>`}`;
 
     const form = document.getElementById('vsform');
@@ -1421,7 +1322,7 @@
 
   UFC.vis.init({ esc, tr, L, byId, surname, avatar });
   UFC.vis.watch();
-  UFC.community.init({ esc, tr, L, byId, surname });
+  UFC.community.init({ esc, tr, L, surname });
   UFC.sync.init({ esc, tr, L, onUpdate: () => { keepScroll = true; route(); } });
   window.addEventListener('hashchange', route);
   route();

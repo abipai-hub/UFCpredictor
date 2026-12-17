@@ -104,8 +104,6 @@ p { margin: 0; }
 .ava-sm { width: 36px; height: 36px; } .ava-sm b { font-size: 15px; } .ava-sm i { display: none; }
 .ava-lg { width: 64px; height: 64px; } .ava-lg b { font-size: 26px; }
 .ava-xl { width: 92px; height: 92px; } .ava-xl b { font-size: 38px; } .ava-xl i { font-size: 10px; left: 7px; bottom: 6px; }
-.ava-manager { --c1: #6b4f12; --c2: #2a1f07; }
-.ava-insider { --c1: #2b4a46; --c2: #0f1c1a; }
 
 /* ---------- blocks ---------- */
 .block { margin-top: 36px; }
@@ -115,8 +113,6 @@ p { margin: 0; }
 .block-head .more { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 13px; }
 .block-head .more:hover { color: var(--text); }
 .block-head .chips { margin-left: auto; }
-.live { font: 700 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--red-2); border: 1px solid #5a2a28; padding: 3px 6px 3px 16px; border-radius: 3px; position: relative; vertical-align: 5px; margin-left: 6px; }
-.live::before { content: ''; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--red-2); animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { opacity: .2; } }
 
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin-top: 16px; }
@@ -170,7 +166,6 @@ select option, select optgroup { background: var(--bg-2); color: var(--text); }
 .mcard { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
 .mcard:hover { border-color: var(--line-2); transform: translateY(-2px); }
 .mcard-link { position: absolute; inset: 0; z-index: 1; }
-.mcard .post a, .mcard .post { position: relative; z-index: 2; }
 .mcard-head { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
 .kind { font: 700 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-radius: 3px; background: var(--red); color: #fff; }
 .mcard-dream .kind { background: var(--st-sub); }
@@ -196,36 +191,6 @@ select option, select optgroup { background: var(--bg-2); color: var(--text); }
 .prob-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); opacity: .5; }
 .prob-big .prob-labels { font-size: 52px; }
 .prob-big .prob-track { height: 14px; }
-
-/* ---------- posts ---------- */
-.feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-.feed-2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.post { background: #0f1013; border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
-.post-compact { padding: 10px 12px; gap: 7px; background: var(--bg-2); }
-.post-compact .post-text { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.post-head { display: flex; align-items: center; gap: 10px; }
-.post-head .ava { clip-path: circle(50%); }
-.post-who { min-width: 0; display: flex; flex-direction: column; }
-.post-name { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-.verified { width: 15px; height: 15px; fill: #1d9bf0; flex: none; }
-.post-handle { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.role { margin-left: auto; font: 700 10px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 3px; flex: none; }
-.role-fighter { color: var(--red-2); background: var(--red-bg); }
-.role-manager { color: var(--gold); background: rgba(242, 193, 74, .12); }
-.role-insider { color: var(--st-counter); background: rgba(53, 208, 181, .12); }
-.post-text { font-size: 14.5px; line-height: 1.45; color: #e8eaed; }
-.post-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.tag { font: 700 10.5px/1 var(--f-body); padding: 4px 8px; border-radius: 999px; }
-.tag-trash { background: rgba(232, 50, 43, .16); color: #ff8a82; }
-.tag-callout { background: rgba(255, 194, 61, .14); color: var(--st-pressure); }
-.tag-camp { background: rgba(53, 194, 122, .14); color: var(--good); }
-.tag-intel { background: rgba(63, 162, 255, .14); color: var(--st-wrestler); }
-.post-about { font-size: 11.5px; color: #1d9bf0; font-weight: 600; }
-.post-about::before { content: '#'; }
-.post-about:hover { text-decoration: underline; }
-.sim { margin-left: auto; font: 700 9.5px/1 var(--f-mono); color: var(--dim); border: 1px dashed var(--line-2); padding: 3px 5px; border-radius: 3px; cursor: help; }
-.sim-note { font-size: 12px; color: var(--muted); margin: -4px 0 12px; }
-.sim-note b { font-family: var(--f-mono); color: var(--text); }
 
 /* ---------- roster ---------- */
 .toolbar { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
@@ -301,12 +266,16 @@ select option, select optgroup { background: var(--bg-2); color: var(--text); }
 .tiles dt { font-size: 10px; color: var(--dim); line-height: 1.25; min-height: 25px; }
 .tiles dd { margin: 4px 0 0; font: 700 17px/1 var(--f-mono); }
 .rivals { list-style: none; margin: 0; padding: 0; }
+.p-grid .panel-rivals { grid-column: 1 / -1; }
+@media (min-width: 861px) {
+  .panel-rivals .rivals { columns: 2; column-gap: 28px; }
+  .panel-rivals .rivals li { break-inside: avoid; }
+}
 .rivals a { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .rivals a:hover .rv-name { color: var(--red-2); }
 .rv-name { font-weight: 600; display: flex; gap: 8px; align-items: center; }
 .rv-p { font: 800 22px/1 var(--f-display); grid-row: span 2; align-self: center; }
 .rv-k { font-size: 11.5px; color: var(--muted); }
-.panel-buzz .post + .post { margin-top: 10px; }
 
 /* ---------- versus ---------- */
 .vs-top { margin-top: 22px; }
@@ -484,7 +453,7 @@ body.no-scroll { overflow: hidden; }
 .event-head p { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
 .ev-badge { flex: none; font: 700 10px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 7px; border-radius: 3px; white-space: nowrap; }
 .ev-up { background: var(--red); color: #fff; }
-.ev-demo { border: 1px dashed var(--warn); color: var(--warn); cursor: help; }
+.ev-tba { border: 1px dashed var(--warn); color: var(--warn); cursor: help; }
 .ev-past { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line-2); }
 
 .hl-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; align-items: start; }
@@ -514,7 +483,6 @@ body.no-scroll { overflow: hidden; }
 .hl-method b { color: var(--text); }
 .hl-more { align-self: flex-start; font-weight: 600; font-size: 12.5px; color: var(--red-2); }
 .hl-more:hover { text-decoration: underline; }
-.hl-co .quotes { grid-template-columns: 1fr; }
 /* Компактный Main Event (~в 1.5 раза меньше): портреты, вероятность, опрос, цитаты и плашка замены — плотнее */
 .hlf .ava { width: 40px; height: 40px; } .hlf .ava b { font-size: 16px; }
 .hl-main .hlf .ava { width: 44px; height: 44px; } .hl-main .hlf .ava b { font-size: 18px; }
@@ -530,30 +498,8 @@ body.no-scroll { overflow: hidden; }
 .out-w { margin-left: 6px; color: var(--muted); }
 .poll-q { margin: 0 0 9px; font: 700 13px/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .poll-btn small { margin-left: 5px; font: 600 9.5px/1 var(--f-mono); letter-spacing: .06em; color: var(--muted); vertical-align: 1px; }
-.poll-nums .sim { margin-left: 6px; vertical-align: 1px; }
 .poll-nums .pu-t { margin-left: auto; text-align: right; } /* при переносе на узком экране остаётся справа, у своего цвета */
-.hl .quote .ava { width: 28px; height: 28px; } .hl .quote .ava b { font-size: 12px; } .hl .quote .ava i { display: none; }
-.hl .quotes { gap: 8px; }
-.hl .quote { padding: 8px 10px; }
-.hl .quote blockquote { margin-top: 5px; font-size: 12.5px; line-height: 1.4; }
-.hl .quote figcaption { gap: 5px 8px; }
-.hl .quote figcaption b { font-size: 12.5px; }
-.hl .quote figcaption small { display: none; } /* в карточке карда все цитаты — до боя */
-.hl .pick-badge { font-size: 9.5px; padding: 2px 5px; }
-.hl .quote .sim { top: 8px; right: 8px; }
 
-.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.quote { position: relative; margin: 0; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 4px; }
-.quote-b { border-left-color: var(--blue); }
-.quote figcaption { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding-right: 34px; }
-.quote figcaption > span:nth-child(2) { display: flex; flex-direction: column; }
-.quote figcaption b { font-size: 13.5px; }
-.quote figcaption small { font-size: 11px; color: var(--muted); }
-.pick-badge { font: 700 10.5px/1.2 var(--f-mono); color: var(--gold); background: rgba(242, 193, 74, .1); border: 1px solid #5a4a1f; padding: 4px 6px; border-radius: 3px; }
-.quote blockquote { margin: 9px 0 0; font-size: 14px; line-height: 1.45; color: #e8eaed; }
-.quote blockquote::before { content: '“'; color: var(--dim); }
-.quote blockquote::after { content: '”'; color: var(--dim); }
-.quote .sim { position: absolute; top: 12px; right: 12px; }
 
 .flist { margin-top: 14px; }
 .flist-title { font: 700 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
@@ -663,7 +609,7 @@ body.no-scroll { overflow: hidden; }
   .block-head h2 { font-size: 24px; }
   .block-head .chips { margin-left: 0; }
   .champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mgrid, .feed, .feed-2, .fgrid, .scout { grid-template-columns: minmax(0, 1fr); }
+  .mgrid, .fgrid, .scout { grid-template-columns: minmax(0, 1fr); }
   .mf b { font-size: 19px; }
   .mcard-fighters .ava { width: 38px; height: 38px; } .mcard-fighters .ava b { font-size: 15px; } .mcard-fighters .ava i { display: none; }
   .hero-nums li { padding-right: 14px; margin-right: 14px; }
@@ -700,7 +646,6 @@ body.no-scroll { overflow: hidden; }
   .picker-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; scroll-padding: 0 14px; }
   .picker-chips::-webkit-scrollbar { display: none; }
   .slot-cta { display: none; }
-  .quotes { grid-template-columns: 1fr; }
   .pgrid { grid-template-columns: minmax(0, 1fr); }
   /* Main / co-main на мобильном: бойцы в одну строку, как в карточках карда — карточка заметно ниже */
   .hl-fighters { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
@@ -795,13 +740,10 @@ body.no-scroll { overflow: hidden; }
 .fd-w { background: var(--good); } .fd-l { background: #e24a43; } .fd-d, .fd-nc { background: var(--dim); }
 
 /* ---------- записки по раундам ---------- */
-.sc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 10px; }
+.sc-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 10px; }
 .sc-f { display: flex; align-items: center; gap: 8px; min-width: 0; font: 800 18px/1 var(--f-display); text-transform: uppercase; }
 .sc-f b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-f.blue { justify-content: flex-end; }
-.sc-tabs { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
-.sc-tabs button { font: 700 11px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: none; border: 0; padding: 7px 10px; border-radius: 4px; cursor: pointer; transition: background .2s, color .2s; }
-.sc-tabs button.on { background: var(--line-2); color: var(--text); }
 .sc-scroll { overflow-x: auto; }
 .sc-table { width: 100%; border-collapse: separate; border-spacing: 3px; font: 600 13px/1 var(--f-mono); }
 .sc-table th { font: 700 10.5px/1 var(--f-mono); color: var(--dim); text-transform: uppercase; letter-spacing: .05em; padding: 6px 4px; text-align: center; white-space: nowrap; }
@@ -816,13 +758,6 @@ body.no-scroll { overflow: hidden; }
 .sc-8 { box-shadow: inset 0 0 0 1px var(--gold); font-weight: 800; }
 .sc-t { font-weight: 800; font-size: 14px; }
 .sc-disp { outline: 1px dashed rgba(255, 154, 77, .7); outline-offset: -2px; }
-.sc-media { display: none; }
-.sc[data-tab="media"] .sc-media { display: table-row; }
-.sc[data-tab="media"] tbody tr:not(.sc-media) .sc-c { opacity: .75; }
-.sc-media small { display: block; margin-top: 5px; font-size: 10px; color: var(--muted); }
-.sc-mbar { display: block; height: 6px; border-radius: 3px; background: var(--blue); overflow: hidden; }
-.sc-mbar i { display: block; height: 100%; background: var(--red); }
-.sc-flag { box-shadow: inset 0 0 0 1px #ff9a4d; }
 .sc-note { margin: 8px 0 4px; font-size: 13px; color: #ffbd8a; }
 
 /* ---------- карта ударов ---------- */
@@ -907,8 +842,6 @@ body.no-scroll { overflow: hidden; }
   .rk-list .rk-row .rk-bar { display: none; }
 }
 @media (max-width: 640px) {
-  .sc-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .sc-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .sc-f { font-size: 14px; }
   .rk-champ { grid-template-columns: auto 1fr; gap: 12px; padding: 12px; }
   .rk-champ-pow { display: none; }
@@ -1157,6 +1090,7 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 .rv-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rv-err { color: var(--red-2) !important; }
 .rv-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.rv-empty { margin: 0 0 10px; padding: 16px 12px; border: 1px dashed var(--line-2); border-radius: 8px; text-align: center; color: var(--muted); font-size: 13.5px; }
 .rv { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); animation: rk-in .4s ease both; animation-delay: calc(var(--i) * 60ms); }
 .rv-mine { border-color: rgba(242, 193, 74, .45); }
 .rv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
@@ -1165,14 +1099,7 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 .rv-tag { font-size: 11px; padding: 3px 7px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--muted); }
 .rv-tag-robbery { color: #ff8a80; border-color: rgba(255, 138, 128, .4); }
 .rv-tag-ko, .rv-tag-fotn { color: var(--gold); border-color: rgba(242, 193, 74, .4); }
-.like { margin-top: 2px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font: 700 12px var(--f-mono); cursor: pointer; transition: all .2s; }
-.like .heart { filter: grayscale(1); opacity: .6; transition: filter .2s, opacity .2s; display: inline-block; }
-.like:hover { color: var(--text); }
-.like.on { color: #ff6b81; border-color: rgba(255, 107, 129, .5); background: rgba(255, 107, 129, .08); }
-.like.on .heart { filter: none; opacity: 1; }
-.like.burst .heart { animation: heart-burst .45s ease; }
 @keyframes star-pop { 50% { transform: scale(1.12); } }
-@keyframes heart-burst { 30% { transform: scale(1.5); } 60% { transform: scale(.9); } }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @media (max-width: 640px) { .rate-avg > b { font-size: 32px; } .star-input { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) {
@@ -1321,12 +1248,12 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 .ava-n.has-img.is-live::after { transform: scaleX(1); }
 
 /* ---------- кнопки, вкладки, фильтры ---------- */
-.btn, .chip, .poll-btn, .pick, .seg span, .sc-tabs button, .smap-tabs button, .lang button, .rk-div, .rv-chip, .sync-btn, .sync-gear { position: relative; overflow: hidden; }
+.btn, .chip, .poll-btn, .pick, .seg span, .smap-tabs button, .lang button, .rk-div, .rv-chip, .sync-btn, .sync-gear { position: relative; overflow: hidden; }
 .btn { transition: background-color .16s, border-color .16s, color .16s, transform .16s var(--ease-out), box-shadow .2s; }
 .chip, .rv-chip { transition: color .16s, border-color .16s, background-color .16s, transform .16s var(--ease-out), box-shadow .2s; }
 .pick { transition: color .15s, border-color .15s, background-color .15s, transform .15s var(--ease-out), box-shadow .2s; }
 .seg span { transition: background-color .16s, color .16s, transform .16s var(--ease-out); }
-.lang button, .sc-tabs button, .smap-tabs button { transition: background-color .16s, color .16s, border-color .16s, transform .16s var(--ease-out); }
+.lang button, .smap-tabs button { transition: background-color .16s, color .16s, border-color .16s, transform .16s var(--ease-out); }
 .rk-div { transition: border-color .2s, color .2s, background-color .2s, transform .2s var(--ease-out), box-shadow .2s; }
 .nav a { position: relative; transition: color .16s; }
 .nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -2px; height: 2px; background: var(--red); transform: scaleX(0); transition: transform .22s var(--ease-out); pointer-events: none; }
@@ -1346,7 +1273,6 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
   .pick-a:hover { box-shadow: 0 4px 12px rgba(232, 50, 43, .45); }
   .pick-b:hover { box-shadow: 0 4px 12px rgba(44, 123, 242, .45); }
   .seg label:hover input:not(:checked) + span { background: var(--panel-2); color: var(--text); }
-  .sc-tabs button:hover:not(.on) { color: var(--text); background: rgba(255, 255, 255, .06); }
   .smap-tabs button:hover:not(.on) { color: var(--text); border-color: var(--dim); }
   .lang button:hover:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .07); }
   .rk-div:hover { box-shadow: 0 8px 18px rgba(0, 0, 0, .35); }
@@ -1360,7 +1286,7 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 }
 /* отклик на нажатие — быстрее наведения */
 .btn:active { transform: translateY(1px) scale(.98); box-shadow: none; transition-duration: .08s; }
-.chip:active, .rv-chip:active, .seg label:active span, .sc-tabs button:active, .smap-tabs button:active, .lang button:active { transform: scale(.95); transition-duration: .08s; }
+.chip:active, .rv-chip:active, .seg label:active span, .smap-tabs button:active, .lang button:active { transform: scale(.95); transition-duration: .08s; }
 .pick:active { transform: scale(.9); transition-duration: .08s; }
 .rk-div:active { transform: translateY(0) scale(.96); transition-duration: .08s; }
 .swap:active, .picker-x:active, .tray-x:active { transform: scale(.9); transition-duration: .08s; }
@@ -1373,7 +1299,7 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 /* ---------- проценты, шкалы, коэффициенты ---------- */
 .prob-labels > span:not(.prob-conf), .fc-p i, .frow-p i, .rv-p, .meth b, .bar b, .edge-v { display: inline-block; transition: transform .2s var(--ease-out), color .2s, text-shadow .2s; }
 .prob-a, .prob-b { transition: width .6s, filter .2s; }
-.fc-bar span, .meth-bar i, .bar-track i, .edge-bars span, .factor-axis span, .rk-bar i, .sc-mbar i { transition: filter .2s; }
+.fc-bar span, .meth-bar i, .bar-track i, .edge-bars span, .factor-axis span, .rk-bar i { transition: filter .2s; }
 .meth, .bar { transition: color .16s; }
 .edge, .tiles div, .smap-legend li { transition: background-color .16s; }
 .factor-pp { transition: color .16s; }
@@ -1399,7 +1325,7 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 }
 
 /* ---------- карточки боёв и бойцов ---------- */
-.mcard, .tale-f, .quote, .post, .judge, .ptile, .slot-body, .scout-item, .keyfactor { transition: transform .2s var(--ease-out), border-color .2s, background-color .2s, box-shadow .2s; }
+.mcard, .tale-f, .judge, .ptile, .slot-body, .scout-item, .keyfactor { transition: transform .2s var(--ease-out), border-color .2s, background-color .2s, box-shadow .2s; }
 .rk-champ { transition: transform .2s var(--ease-out), box-shadow .2s; }
 .frow { transition: background-color .16s, box-shadow .16s; }
 .hl-fighters, .fc-fighters { transition: transform .16s var(--ease-out); }
@@ -1410,8 +1336,6 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
   .mcard:hover::before { transform: scaleX(1); }
   .tale-f:hover { transform: translateY(-2px); background-color: var(--panel-2); box-shadow: 0 12px 26px rgba(0, 0, 0, .35); }
   .tale-f.won:hover { box-shadow: inset 0 0 0 1px var(--good), 0 12px 26px rgba(0, 0, 0, .35); }
-  .quote:hover { transform: translateY(-1px); background-color: var(--panel-2); }
-  .post:hover { transform: translateY(-2px); border-color: var(--line-2); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
   .judge:hover { transform: translateY(-2px); border-color: var(--line-2); }
   .ptile:hover:not([disabled]) { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
   .slot:hover .slot-body { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
@@ -1425,19 +1349,19 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
 .frow:active { background: var(--panel); }
 
 /* ---------- бейджи с подсказками ---------- */
-.lore, .streak, .qbadge, .sim, .approx { transition: filter .16s, border-color .16s; }
-@media (hover: hover) { .lore:hover, .streak:hover, .qbadge:hover, .sim:hover, .approx:hover { filter: brightness(1.2); } }
+.lore, .streak, .qbadge, .approx { transition: filter .16s, border-color .16s; }
+@media (hover: hover) { .lore:hover, .streak:hover, .qbadge:hover, .approx:hover { filter: brightness(1.2); } }
 
 @media (prefers-reduced-motion: reduce) {
   .ava.is-live, .ava.is-press, .ava.is-live b, .ava.is-live .ava-sil { transform: none; }
   .ava.has-img.is-live::before { transform: translateX(-130%); }
   .rip { display: none; }
   .btn:hover, .btn:active, .chip:hover, .chip:active, .rv-chip:hover, .rv-chip:active, .pick:hover, .pick:active,
-  .seg label:active span, .sc-tabs button:active, .smap-tabs button:active, .lang button:active, .rk-div:hover, .rk-div:active,
+  .seg label:active span, .smap-tabs button:active, .lang button:active, .rk-div:hover, .rk-div:active,
   .swap:hover, .swap:active, .picker-x:hover, .tray-x:hover, .back:hover, .hl-more:hover, .fc-more:hover, .block-head .more:hover,
   .prob:hover .prob-labels .red, .prob:hover .prob-labels .blue, .fc:hover .fc-p i, .frow:hover .frow-p i, .rivals a:hover .rv-p,
   .meth:hover b, .bar:hover b, .edge:hover .edge-v.win-a, .edge:hover .edge-v.win-b,
-  .hl:hover, .tale-f:hover, .quote:hover, .post:hover, .judge:hover, .ptile:hover, .slot:hover .slot-body,
+  .hl:hover, .tale-f:hover, .judge:hover, .ptile:hover, .slot:hover .slot-body,
   .fcard:active, .mcard:active, .rcard:active, .champ:active, .tale-f:active, .rk-champ:active, .ptile:active, .hud-card:active,
   .slot:active .slot-body, .hl-fighters:active, .fc-fighters:active { transform: none; }
   .mcard::before { transition: none; }
