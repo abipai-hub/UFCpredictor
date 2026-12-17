@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -476,6 +476,28 @@
             "pct": 65,
             "method": "dec"
           }
+        },
+        {
+          "slot": "prelim",
+          "a": "modestas-bukauskas",
+          "b": "jimmy-crute",
+          "rounds": 3,
+          "pre": {
+            "fav": "modestas-bukauskas",
+            "pct": 53,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "nina-milosevic",
+          "b": "josiane-nunes",
+          "rounds": 3,
+          "pre": {
+            "fav": "nina-milosevic",
+            "pct": 71,
+            "method": "dec"
+          }
         }
       ]
     },
@@ -564,6 +586,17 @@
           "rounds": 3,
           "pre": {
             "fav": "ryan-loder",
+            "pct": 54,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "manon-fiorot",
+          "b": "wang-cong",
+          "rounds": 3,
+          "pre": {
+            "fav": "wang-cong",
             "pct": 54,
             "method": "dec"
           }

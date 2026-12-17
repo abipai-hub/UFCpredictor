@@ -38,6 +38,101 @@
         "ufc": "2266"
       },
       "added": "2026-12-15"
+    },
+    {
+      "id": "modestas-bukauskas",
+      "name": "Modestas Bukauskas",
+      "ru": "Модестас Букаускас",
+      "ruAuto": true,
+      "nick": "The Baltic Gladiator",
+      "div": "LHW",
+      "country": "LTU",
+      "dob": "1994-02-10",
+      "rec": "21-7-0",
+      "h": 75,
+      "reach": 76,
+      "stance": "Switch",
+      "sources": {
+        "espn": "4279621",
+        "ufc": "3437"
+      },
+      "added": "2026-12-16"
+    },
+    {
+      "id": "jimmy-crute",
+      "name": "Jimmy Crute",
+      "ru": "Джимми Крют",
+      "ruAuto": true,
+      "nick": "",
+      "div": "LHW",
+      "country": "AUS",
+      "dob": "1996-03-04",
+      "rec": "14-4-2",
+      "h": 74,
+      "reach": 74,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "4354420",
+        "ufc": "3133"
+      },
+      "added": "2026-12-16"
+    },
+    {
+      "id": "josiane-nunes",
+      "name": "Josiane Nunes",
+      "ru": "Джосиейн Нунес",
+      "ruAuto": true,
+      "nick": "Josi",
+      "div": "WBW",
+      "country": "BRA",
+      "dob": "1993-12-23",
+      "rec": "10-4-0",
+      "h": 62,
+      "reach": 67,
+      "stance": "Southpaw",
+      "sources": {
+        "espn": "4801267",
+        "ufc": "3631"
+      },
+      "added": "2026-12-16"
+    },
+    {
+      "id": "manon-fiorot",
+      "name": "Manon Fiorot",
+      "ru": "Манон Фиорот",
+      "ruAuto": true,
+      "nick": "The Beast",
+      "div": "WFLW",
+      "country": "FRA",
+      "dob": "1990-02-17",
+      "rec": "13-3-0",
+      "h": 67,
+      "reach": 65,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "4608674",
+        "ufc": "3628"
+      },
+      "added": "2026-12-16"
+    },
+    {
+      "id": "wang-cong",
+      "name": "Wang Cong",
+      "ru": "Уанг Конг",
+      "ruAuto": true,
+      "nick": "The Joker",
+      "div": "WFLW",
+      "country": "CHN",
+      "dob": "1992-05-15",
+      "rec": "10-2-0",
+      "h": 66,
+      "reach": 65.5,
+      "stance": "Southpaw",
+      "sources": {
+        "espn": "4215200",
+        "ufc": "4177"
+      },
+      "added": "2026-12-16"
     }
   ]
 }
