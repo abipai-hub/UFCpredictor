@@ -23,8 +23,9 @@
        бой, пропавший из обоих, переносится в cancelled (не удаляется молча);
      • нового бойца скрипт заводит в src/data/fighters-auto.json, только если
        рекорд и стойка совпали в ESPN и UFC; рост, размах и дата рождения
-       пишутся при совпадении, иначе остаются пустыми; русское имя — по словарю
-       ростера и транслитерации, с пометкой ruAuto (проверьте вручную);
+       пишутся при совпадении, иначе остаются пустыми; русское имя — сверенная
+       форма из данных сайта (UFC.RU_NAMES), иначе по словарю ростера
+       и транслитерации, с пометкой ruAuto (проверьте вручную);
      • прогноз сайта (pre) фиксируется у предстоящих боёв до начала турнира
        и потом не меняется — точность модели считается только по нему.
    Отчёт печатается в консоль и в $GITHUB_STEP_SUMMARY.
@@ -39,9 +40,9 @@ const ROOT = path.resolve(__dirname, '..');
 const FIGHTS_FILE = path.join(ROOT, 'src', 'data', 'fights.json');
 const AUTO_FILE = path.join(ROOT, 'src', 'data', 'fighters-auto.json');
 const FEED_FILE = path.join(ROOT, 'data', 'live-feed.json');
-/* Скрипты сайта, нужные движку прогнозов (порядок как в index.html) */
+/* Скрипты сайта, нужные движку прогнозов, и словари русских имён (порядок как в index.html) */
 const SITE_SCRIPTS = ['js/data/config.js', 'js/data/fighters.js', 'js/data/i18n-en.js', 'js/data/fighters-ranked.js',
-  'js/data/fighters-cards.js', 'js/data/dob.js', 'js/data/names-ru.js', 'js/i18n.js', 'js/engine.js'];
+  'js/data/fighters-cards.js', 'js/data/dob.js', 'js/data/rankings-official.js', 'js/data/names-ru.js', 'js/i18n.js', 'js/engine.js'];
 
 const DRY_RUN = !!process.env.DRY_RUN && process.env.DRY_RUN !== '0' && process.env.DRY_RUN !== 'false';
 const HORIZON_DAYS = Number(process.env.HORIZON_DAYS) || 70;
@@ -129,8 +130,10 @@ function makeRoster(fighters) {
   };
 }
 
-/* Русское имя: слова, уже переведённые в ростере (Крис, Сильва…), иначе — транслитерация */
-function makeRuNamer(fighters) {
+/* Русское имя: сверенная форма из данных сайта (UFC.RU_NAMES — рейтинги ufc.com, судьи),
+   иначе слова, уже переведённые в ростере (Крис, Сильва…), иначе — транслитерация */
+function makeRuNamer(fighters, known) {
+  const verified = new Map(Object.entries(known || {}).map(([en, ru]) => [normName(en), ru]));
   const dict = new Map();
   fighters.forEach((f) => {
     const en = String(f.name).split(/\s+/), ru = String(f.ru || '').split(/\s+/);
@@ -141,7 +144,9 @@ function makeRuNamer(fighters) {
     if (/^(ii|iii|iv)$/i.test(w)) return w.toUpperCase();
     return w.split('-').map((part) => dict.get(normName(part)) || translitWord(part)).join('-');
   };
-  return (name) => String(name).trim().split(/\s+/).map(word).filter(Boolean).join(' ');
+  const ruName = (name) => String(name).trim().split(/\s+/).map(word).filter(Boolean).join(' ');
+  ruName.verified = (name) => verified.get(normName(name)) || null;
+  return ruName;
 }
 function translitWord(word) {
   let s = fold(word).toLowerCase().replace(/[^a-z']/g, '');
@@ -391,7 +396,7 @@ async function main() {
 
   let site = loadSite(auto.fighters, feed);
   const roster = makeRoster(site.FIGHTERS);
-  const ruName = makeRuNamer(site.FIGHTERS);
+  const ruName = makeRuNamer(site.FIGHTERS, site.RU_NAMES);
   const nameOf = (id) => { const f = site.FIGHTERS.find((x) => x.id === id); return f ? f.name : id; };
   const newFighters = [];
   const touch = () => { data.updatedAt = today; };
@@ -460,8 +465,9 @@ async function main() {
       const name = ufcF.name || ea.displayName || espnF.name;
       let newId = slugify(name);
       while (roster.has(newId) || newFighters.some((x) => x.id === newId)) newId += '-2';
+      const ruKnown = ruName.verified(name) || ruName.verified(espnF.name);
       const f = {
-        id: newId, name, ru: ruName(name), ruAuto: true, nick: ufcF.nick || ea.nickname || '', div,
+        id: newId, name, ru: ruKnown || ruName(name), ...(ruKnown ? {} : { ruAuto: true }), nick: ufcF.nick || ea.nickname || '', div,
         country: (ea.citizenshipCountry && ea.citizenshipCountry.abbreviation) || '',
         dob: dobE && dobE === ufcF.dob ? dobE : null, rec: espnF.record,
         h: near(ea.height, ufcF.h) ? ufcF.h : null, reach: near(ea.reach, ufcF.reach) ? ufcF.reach : null, stance,
@@ -479,7 +485,7 @@ async function main() {
     site.FIGHTERS.push({ id: f.id, name: f.name, ru: f.ru });
     roster.add(f);
     const gaps = [f.h == null && 'рост', f.reach == null && 'размах', f.dob == null && 'дата рождения'].filter(Boolean);
-    report.fighters.push(`${f.name} → ${f.ru} (${f.div}, ${f.rec}${gaps.length ? '; не совпали и оставлены пустыми: ' + gaps.join(', ') : ''})`);
+    report.fighters.push(`${f.name} → ${f.ru}${f.ruAuto ? ' [транслитерация — проверьте]' : ''} (${f.div}, ${f.rec}${gaps.length ? '; не совпали и оставлены пустыми: ' + gaps.join(', ') : ''})`);
   }
   /* Сверка итога одного боя по двум источникам */
   async function verifiedResult(ev, f, pair, espnEventId) {
