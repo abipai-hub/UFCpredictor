@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -289,6 +289,17 @@
           "pre": {
             "fav": "melissa-mullins",
             "pct": 57,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "damian-piwowarczyk",
+          "b": "felipe-franco",
+          "rounds": 3,
+          "pre": {
+            "fav": "damian-piwowarczyk",
+            "pct": 51,
             "method": "dec"
           }
         }
@@ -646,6 +657,83 @@
           "pre": {
             "fav": "charles-jourdain",
             "pct": 57,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "caio-borralho",
+          "b": "gregory-rodrigues",
+          "rounds": 3,
+          "pre": {
+            "fav": "caio-borralho",
+            "pct": 83,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "anthony-wint",
+          "b": "allen-frye-jr",
+          "rounds": 3,
+          "pre": {
+            "fav": "allen-frye-jr",
+            "pct": 51,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "maycee-barber",
+          "b": "carli-judice",
+          "rounds": 3,
+          "pre": {
+            "fav": "maycee-barber",
+            "pct": 64,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "ryan-gandra",
+          "b": "brunno-ferreira",
+          "rounds": 3,
+          "pre": {
+            "fav": "ryan-gandra",
+            "pct": 51,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "luis-hernandez",
+          "b": "mickey-gall",
+          "rounds": 3,
+          "pre": {
+            "fav": "luis-hernandez",
+            "pct": 51,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "billy-quarantillo",
+          "b": "adam-livingston",
+          "rounds": 3,
+          "pre": {
+            "fav": "adam-livingston",
+            "pct": 57,
+            "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "mike-davis",
+          "b": "richie-miranda",
+          "rounds": 3,
+          "pre": {
+            "fav": "richie-miranda",
+            "pct": 52,
             "method": "dec"
           }
         }

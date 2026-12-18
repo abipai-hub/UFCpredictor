@@ -126,6 +126,252 @@
         "ufc": "4177"
       },
       "added": "2026-12-16"
+    },
+    {
+      "id": "damian-piwowarczyk",
+      "name": "Damian Piwowarczyk",
+      "ru": "Дамиан Пиуоуаркзик",
+      "ruAuto": true,
+      "nick": "Damsyn",
+      "div": "LHW",
+      "country": "POL",
+      "dob": "1997-09-14",
+      "rec": "12-4-0",
+      "h": 78,
+      "reach": null,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "5122908",
+        "ufc": "4572"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "felipe-franco",
+      "name": "Felipe Franco",
+      "ru": "Фелипе Франко",
+      "ruAuto": true,
+      "nick": "Negao",
+      "div": "LHW",
+      "country": "BRA",
+      "dob": "2001-01-22",
+      "rec": "11-3-0",
+      "h": 73,
+      "reach": 77,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "5292014",
+        "ufc": "4390"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "anthony-wint",
+      "name": "Anthony Wint",
+      "ru": "Энтони Уинт",
+      "ruAuto": true,
+      "nick": "Bow Down",
+      "div": "HW",
+      "country": "USA",
+      "dob": "1995-09-14",
+      "rec": "9-0-0",
+      "h": 71,
+      "reach": 78,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "3128853",
+        "ufc": "4567"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "allen-frye-jr",
+      "name": "Allen Frye Jr.",
+      "ru": "Аллен Фре",
+      "ruAuto": true,
+      "nick": "AJ",
+      "div": "HW",
+      "country": "USA",
+      "dob": "1998-04-15",
+      "rec": "7-1-0",
+      "h": 77,
+      "reach": 80.5,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "5327626",
+        "ufc": "4490"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "carli-judice",
+      "name": "Carli Judice",
+      "ru": "Карли Джудис",
+      "nick": "Crispy",
+      "div": "WFLW",
+      "country": "USA",
+      "dob": "1999-03-02",
+      "rec": "7-2-0",
+      "h": 67,
+      "reach": 68,
+      "stance": "Southpaw",
+      "sources": {
+        "espn": "5172179",
+        "ufc": "4155"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "ryan-gandra",
+      "name": "Ryan Gandra",
+      "ru": "Райан Гандра",
+      "ruAuto": true,
+      "nick": "Problema",
+      "div": "MW",
+      "country": "BRA",
+      "dob": "1995-05-08",
+      "rec": "11-1-0",
+      "h": 73,
+      "reach": 74.5,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "5291085",
+        "ufc": "4385"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "brunno-ferreira",
+      "name": "Brunno Ferreira",
+      "ru": "Брунно Феррейра",
+      "ruAuto": true,
+      "nick": "The Hulk",
+      "div": "MW",
+      "country": "BRA",
+      "dob": "1992-11-04",
+      "rec": "15-5-0",
+      "h": 70,
+      "reach": 72,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "5077131",
+        "ufc": "3890"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "luis-hernandez",
+      "name": "Luis Hernandez",
+      "ru": "Луис Эрнандес",
+      "ruAuto": true,
+      "nick": "The Stache",
+      "div": "MW",
+      "country": "USA",
+      "dob": "1996-08-22",
+      "rec": "9-0-0",
+      "h": 69,
+      "reach": 73.5,
+      "stance": "Southpaw",
+      "sources": {
+        "espn": "5369427",
+        "ufc": "4583"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "mickey-gall",
+      "name": "Mickey Gall",
+      "ru": "Микей Галл",
+      "ruAuto": true,
+      "nick": "",
+      "div": "MW",
+      "country": "USA",
+      "dob": "1992-01-22",
+      "rec": "7-8-0",
+      "h": 74,
+      "reach": 74,
+      "stance": "Switch",
+      "sources": {
+        "espn": "3960470",
+        "ufc": "2750"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "billy-quarantillo",
+      "name": "Billy Quarantillo",
+      "ru": "Билли Кварантилло",
+      "ruAuto": true,
+      "nick": "",
+      "div": "LW",
+      "country": "USA",
+      "dob": "1988-12-08",
+      "rec": "18-8-0",
+      "h": 70,
+      "reach": 70,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "3900088",
+        "ufc": "3351"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "adam-livingston",
+      "name": "Adam Livingston",
+      "ru": "Адам Ливингстон",
+      "ruAuto": true,
+      "nick": "Bomb",
+      "div": "LW",
+      "country": "USA",
+      "dob": "2001-08-15",
+      "rec": "8-1-0",
+      "h": 73,
+      "reach": 72.5,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "5307815",
+        "ufc": "4459"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "mike-davis",
+      "name": "Mike Davis",
+      "ru": "Майк Давис",
+      "ruAuto": true,
+      "nick": "Beast Boy",
+      "div": "LW",
+      "country": "USA",
+      "dob": "1992-10-07",
+      "rec": "12-4-0",
+      "h": 72,
+      "reach": 72.5,
+      "stance": "Orthodox",
+      "sources": {
+        "espn": "4339145",
+        "ufc": "3135"
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "richie-miranda",
+      "name": "Richie Miranda",
+      "ru": "Ричиэ Миранда",
+      "ruAuto": true,
+      "nick": "El Machete",
+      "div": "LW",
+      "country": "USA",
+      "dob": "1994-08-12",
+      "rec": "13-2-0",
+      "h": null,
+      "reach": null,
+      "stance": "Southpaw",
+      "sources": {
+        "espn": "5092208",
+        "ufc": "4627"
+      },
+      "added": "2026-12-17"
     }
   ]
 }
