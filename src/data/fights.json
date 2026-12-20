@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-19",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -451,7 +451,7 @@
           "rounds": 3,
           "pre": {
             "fav": "robert-whittaker",
-            "pct": 83,
+            "pct": 82,
             "method": "dec"
           }
         },
