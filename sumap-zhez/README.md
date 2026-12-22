@@ -32,7 +32,7 @@ src/
     appeal.ts           текст обращения RU / KZ
     photo.ts            сжатие фото
     storage.ts          localStorage
-  components/           карта, карточка, форма, статистика, квиз, жалоба
+  components/           карта (MapView, MapToolbar, Sheet, MapPanel), карточка, форма, статистика, квиз, жалоба
 ```
 
 ## Как считается индекс чистоты

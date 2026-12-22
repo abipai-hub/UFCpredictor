@@ -24,11 +24,16 @@ export interface Report {
   demo?: boolean
 }
 
+export interface Point {
+  lat: number
+  lng: number
+}
+
 export interface Draft {
   districtId: string
   address: string
   problem: ProblemId | ''
   comment: string
   photo?: string
-  point?: { lat: number; lng: number }
+  point?: Point
 }

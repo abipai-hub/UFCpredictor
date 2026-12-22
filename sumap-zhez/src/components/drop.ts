@@ -10,3 +10,7 @@ const SIGN: Record<Status, string> = {
 /** Перевёрнутая капля: острый конец показывает точку на карте. Знак дублирует цвет. */
 export const dropSvg = (status: Status) =>
   `<svg viewBox="0 0 32 42" aria-hidden="true"><g transform="rotate(180 16 21)"><path d="M16 1.500c7 9.500 13.500 15.500 13.500 24a13.500 13.500 0 0 1-27 0c0-8.500 6.500-14.500 13.500-24z" fill="${STATUS_COLOR[status]}" stroke="#fff" stroke-width="2"/></g><g transform="translate(0 -5)">${SIGN[status]}</g></svg>`
+
+/** Тёмная капля: место, которое человек выбирает сам. */
+export const spotSvg =
+  '<svg viewBox="0 0 32 42" aria-hidden="true"><path transform="rotate(180 16 21)" d="M16 1.500c7 9.500 13.500 15.500 13.500 24a13.500 13.500 0 0 1-27 0c0-8.500 6.500-14.500 13.500-24z" fill="#0B2545" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#3CCFC0"/></svg>'

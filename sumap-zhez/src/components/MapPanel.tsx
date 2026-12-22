@@ -1,25 +1,15 @@
 import { useState } from 'react'
 import { districtById } from '../data/districts'
-import { problemById, statusOf } from '../data/problems'
+import { problemById } from '../data/problems'
 import { formatWhen, type Dict } from '../i18n'
-import type { Lang, Report, Status } from '../types'
-import { DistrictSelect } from './DistrictSelect'
+import type { Lang, Report } from '../types'
 import { Glass } from './Glass'
 import { Icon } from './Icon'
-
-const STATUSES: Status[] = ['bad', 'warn', 'ok']
-const DOT: Record<Status, string> = { bad: 'bg-bad', warn: 'bg-warn', ok: 'bg-ok' }
 
 interface Props {
   t: Dict
   lang: Lang
-  /** Отчёты района до фильтра по статусу, чтобы счётчики не обнулялись. */
-  inDistrict: Report[]
   visible: Report[]
-  hidden: Status[]
-  onToggle: (s: Status) => void
-  districtId: string
-  onDistrict: (id: string) => void
   onSelect: (id: string) => void
   onAppeal: () => void
   showDemo: boolean
@@ -33,28 +23,7 @@ export function MapPanel(p: Props) {
   const shown = all ? sorted : sorted.slice(0, 20)
 
   return (
-    <div className="space-y-5 p-5 lg:p-6">
-      <DistrictSelect lang={lang} label={t.district} hideLabel empty={t.wholeCity} value={p.districtId} onChange={p.onDistrict} />
-
-      <div role="group" aria-label={t.statusFilter} className="flex flex-wrap gap-2">
-        {STATUSES.map((s) => {
-          const on = !p.hidden.includes(s)
-          return (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={on}
-              onClick={() => p.onToggle(s)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? 'border-line bg-white hover:bg-mist' : 'border-transparent bg-mist text-ink-2 line-through'}`}
-            >
-              <span className={`size-3 rounded-full ${DOT[s]} ${on ? '' : 'opacity-40'}`} />
-              {t.status[s]}
-              <span className="font-bold tabular-nums">{p.inDistrict.filter((r) => statusOf(r.problem) === s).length}</span>
-            </button>
-          )
-        })}
-      </div>
-
+    <div className="space-y-5 px-5 pt-1 pb-6">
       <button type="button" onClick={p.onAppeal} className="btn btn-quiet w-full">
         <Icon name="doc" />
         {t.makeAppeal}

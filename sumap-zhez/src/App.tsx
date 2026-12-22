@@ -3,9 +3,11 @@ import { AppealDialog } from './components/AppealDialog'
 import { FilterTab } from './components/FilterTab'
 import { Icon } from './components/Icon'
 import { MapPanel } from './components/MapPanel'
+import { MapToolbar } from './components/MapToolbar'
 import { MapView } from './components/MapView'
 import { ReportCard } from './components/ReportCard'
 import { ReportForm } from './components/ReportForm'
+import { Sheet, SNAP_HEIGHT, type Snap } from './components/Sheet'
 import { StatsTab } from './components/StatsTab'
 import { DEMO_REPORTS } from './data/demo'
 import { districtById, nearestDistrictId } from './data/districts'
@@ -13,7 +15,7 @@ import { statusOf } from './data/problems'
 import { DICT } from './i18n'
 import { isComplaint, lastWeek, rankDistricts, worstDistrict } from './lib/stats'
 import { load, save } from './lib/storage'
-import type { Draft, Lang, Report, Status, Tab } from './types'
+import type { Draft, Lang, Point, Report, Status, Tab } from './types'
 
 const TABS: Tab[] = ['map', 'stats', 'filter']
 const EMPTY_DRAFT: Draft = { districtId: '', address: '', problem: '', comment: '' }
@@ -29,6 +31,8 @@ export function App() {
   const [districtId, setDistrictId] = useState('')
   const [hidden, setHidden] = useState<Status[]>([])
   const [selectedId, setSelectedId] = useState<string>()
+  const [spot, setSpot] = useState<Point>()
+  const [snap, setSnap] = useState<Snap>('peek')
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT)
   const [mode, setMode] = useState<'idle' | 'form' | 'pick'>('idle')
   const [appealFor, setAppealFor] = useState<string>()
@@ -72,6 +76,7 @@ export function App() {
   const go = (next: Tab) => {
     setTab(next)
     setSelectedId(undefined)
+    setSpot(undefined)
     if (location.hash !== `#${next}`) history.pushState(null, '', `#${next}`)
     window.scrollTo(0, 0)
   }
@@ -79,13 +84,20 @@ export function App() {
   const openForm = (inDistrictId = districtId) => {
     setAppealFor(undefined)
     setSelectedId(undefined)
-    setDraft((d) => ({ ...d, districtId: d.districtId || inDistrictId }))
+    // Точка, отмеченная на карте, важнее того, что осталось в черновике
+    if (spot && tab === 'map') setDraft((d) => ({ ...d, point: spot, districtId: nearestDistrictId(spot.lat, spot.lng) }))
+    else setDraft((d) => ({ ...d, districtId: d.districtId || inDistrictId }))
     setMode('form')
+  }
+
+  const select = (id?: string) => {
+    setSelectedId(id)
+    if (id) setSpot(undefined)
   }
 
   const startPicking = () => {
     if (tab !== 'map') go('map')
-    window.scrollTo(0, 0)
+    setSpot(undefined)
     setMode('pick')
   }
 
@@ -120,6 +132,7 @@ export function App() {
     setDraft(EMPTY_DRAFT)
     setMode('idle')
     setHidden([])
+    setSnap('peek')
     if (districtId && districtId !== report.districtId) setDistrictId('')
     go('map')
     setSelectedId(report.id)
@@ -144,8 +157,8 @@ export function App() {
 
   const headline = (
     <>
-      <h1 className="text-2xl leading-tight font-bold tracking-tight text-balance lg:text-3xl">{t.headline(week.filter(isComplaint).length)}</h1>
-      {worst && <p className="mt-1 text-ink-2 lg:text-lg">{t.worstNow(districtById(worst.id).name[lang])}</p>}
+      <h1 className="text-xl leading-tight font-bold tracking-tight lg:text-2xl">{t.headline(week.filter(isComplaint).length)}</h1>
+      {worst && <p className="mt-0.5 text-ink-2">{t.worstNow(districtById(worst.id).name[lang])}</p>}
     </>
   )
 
@@ -160,9 +173,12 @@ export function App() {
     </nav>
   )
 
+  const onMap = tab === 'map'
+  const picking = mode === 'pick'
+
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh">
-      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-6 bg-navy px-4 text-white lg:h-16 lg:px-6">
+    <div className={`flex flex-col ${onMap ? 'h-dvh overflow-hidden' : 'min-h-dvh lg:h-dvh'}`}>
+      <header className={`sticky top-0 z-30 h-14 shrink-0 items-center gap-6 bg-navy px-4 text-white lg:flex lg:h-16 lg:px-6 ${onMap ? 'hidden' : 'flex'}`}>
         <p className="flex items-center gap-2.5 text-lg font-bold whitespace-nowrap">
           <svg viewBox="0 0 20 26" className="h-6" aria-hidden="true">
             <path d="M10 1c5 7 9 11 9 16a9 9 0 0 1-18 0C1 12 5 8 10 1z" fill="#3CCFC0" />
@@ -177,89 +193,104 @@ export function App() {
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => openForm()} className={`btn hidden min-h-10 bg-aqua text-navy hover:bg-white ${tab === 'map' ? '' : 'lg:inline-flex'}`}>
-          {t.report}
-        </button>
       </header>
 
-      <main className={`flex-1 pb-36 lg:min-h-0 lg:pb-0 ${tab === 'map' ? 'lg:grid lg:grid-cols-[25rem_1fr]' : 'lg:overflow-y-auto'}`}>
-        {tab === 'map' && (
-          <>
-            <div className="p-5 pb-4 lg:hidden">{headline}</div>
-            <div className={`relative lg:order-2 lg:h-auto ${mode === 'pick' ? 'max-lg:fixed max-lg:inset-0 max-lg:z-50' : 'h-[52dvh]'}`}>
-              <MapView
-                t={t}
-                lang={lang}
-                reports={visible}
-                districtId={districtId}
-                selected={selected}
-                onSelect={setSelectedId}
-                picking={mode === 'pick'}
-                pickStart={draft.point ?? toPoint(districtById(draft.districtId).center)}
-                onPick={(point) => {
-                  setDraft((d) => ({ ...d, point, districtId: d.districtId || nearestDistrictId(point.lat, point.lng) }))
-                  setMode('form')
-                }}
-                onPickCancel={() => setMode('form')}
-              />
-              {selected && mode === 'idle' && (
-                <div className="z-40 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 lg:absolute lg:top-5 lg:right-5 lg:max-h-[calc(100%-2.5rem)] lg:w-96">
-                  <ReportCard
-                    key={selected.id}
+      <main className={onMap ? 'relative min-h-0 flex-1' : 'flex-1 pb-36 lg:min-h-0 lg:overflow-y-auto lg:pb-24'}>
+        {onMap && (
+          <div
+            className={picking ? 'fixed inset-0 z-50 lg:top-16' : 'absolute inset-0 max-lg:bottom-(--tabs)'}
+            style={{ ['--sheet' as string]: picking ? '0px' : SNAP_HEIGHT.peek }}
+          >
+            <MapView
+              t={t}
+              lang={lang}
+              reports={visible}
+              districtId={districtId}
+              selected={selected}
+              onSelect={select}
+              spot={spot}
+              onSpot={(point) => {
+                setSpot(point)
+                setSnap('peek')
+              }}
+              onLocateFail={() => setToast(t.locateFail)}
+              picking={picking}
+              pickStart={draft.point ?? toPoint(districtById(draft.districtId).center)}
+              onPick={(point) => {
+                setDraft((d) => ({ ...d, point, districtId: d.districtId || nearestDistrictId(point.lat, point.lng) }))
+                setMode('form')
+              }}
+              onPickCancel={() => setMode('form')}
+            />
+            {!picking && (
+              <>
+                <MapToolbar
+                  t={t}
+                  lang={lang}
+                  onLang={setLang}
+                  inDistrict={inDistrict}
+                  hidden={hidden}
+                  onToggle={(s) => setHidden((h) => (h.includes(s) ? h.filter((x) => x !== s) : [...h, s]))}
+                  districtId={districtId}
+                  onDistrict={(id) => {
+                    setDistrictId(id)
+                    setSelectedId(undefined)
+                    setSpot(undefined)
+                    setSnap('peek')
+                  }}
+                />
+                <Sheet snap={snap} onSnap={setSnap} openLabel={t.sheetOpen} closeLabel={t.sheetClose} header={headline} invisible={!!selected}>
+                  <MapPanel
                     t={t}
                     lang={lang}
-                    report={selected}
-                    own={own.some((r) => r.id === selected.id)}
-                    confirmed={confirmed.includes(selected.id)}
-                    onConfirm={() => toggleConfirm(selected.id)}
-                    onRemove={() => remove(selected.id)}
-                    onAppeal={() => openAppeal(selected.districtId)}
-                    onClose={() => setSelectedId(undefined)}
+                    visible={visible}
+                    onSelect={select}
+                    onAppeal={() => openAppeal()}
+                    showDemo={showDemo}
+                    onShowDemo={setShowDemo}
                   />
-                </div>
-              )}
-            </div>
-            <aside className="lg:order-1 lg:min-h-0 lg:overflow-y-auto">
-              <div className="hidden px-6 pt-7 lg:block">
-                {headline}
-                <button type="button" onClick={() => openForm()} className="btn btn-primary mt-5 w-full">
+                </Sheet>
+                {selected && (
+                  <div className="absolute z-20 flex flex-col max-lg:inset-x-0 max-lg:bottom-0 max-lg:max-h-[72%] lg:top-20 lg:left-4 lg:max-h-[calc(100%-6rem)] lg:w-96">
+                    <ReportCard
+                      key={selected.id}
+                      t={t}
+                      lang={lang}
+                      report={selected}
+                      own={own.some((r) => r.id === selected.id)}
+                      confirmed={confirmed.includes(selected.id)}
+                      onConfirm={() => toggleConfirm(selected.id)}
+                      onRemove={() => remove(selected.id)}
+                      onAppeal={() => openAppeal(selected.districtId)}
+                      onClose={() => setSelectedId(undefined)}
+                    />
+                  </div>
+                )}
+                {/* Под большим пальцем, сразу над шторкой. Когда открыт список или карточка, на телефоне не мешает. */}
+                <button
+                  type="button"
+                  onClick={() => openForm()}
+                  className={`btn btn-primary absolute right-3 bottom-[calc(var(--sheet)+1.75rem)] z-10 min-h-14 rounded-full shadow-float lg:right-4 lg:bottom-9 ${selected || snap !== 'peek' ? 'max-lg:hidden' : ''}`}
+                >
                   <Icon name="plus" />
-                  {t.report}
+                  {spot ? t.reportHere : t.report}
                 </button>
-              </div>
-              <MapPanel
-                t={t}
-                lang={lang}
-                inDistrict={inDistrict}
-                visible={visible}
-                hidden={hidden}
-                onToggle={(s) => setHidden((h) => (h.includes(s) ? h.filter((x) => x !== s) : [...h, s]))}
-                districtId={districtId}
-                onDistrict={(id) => {
-                  setDistrictId(id)
-                  setSelectedId(undefined)
-                }}
-                onSelect={setSelectedId}
-                onAppeal={() => openAppeal()}
-                showDemo={showDemo}
-                onShowDemo={setShowDemo}
-              />
-            </aside>
-          </>
+              </>
+            )}
+          </div>
         )}
         {tab === 'stats' && <StatsTab t={t} lang={lang} reports={reports} onAppeal={openAppeal} />}
         {tab === 'filter' && <FilterTab t={t} lang={lang} reports={reports} />}
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-        <div className={tab === 'filter' ? 'hidden' : 'px-4 pt-3'}>
-          <button type="button" onClick={() => openForm()} className="btn btn-primary w-full">
-            <Icon name="plus" />
-            {t.report}
-          </button>
-        </div>
-        {nav('grid grid-cols-3', (_, on) => `flex min-h-15 flex-col items-center justify-center gap-0.5 text-xs ${on ? 'font-bold text-navy' : 'font-medium text-ink-2'}`, true)}
-      </div>
+      {tab === 'stats' && (
+        <button type="button" onClick={() => openForm()} className="btn btn-primary fixed right-3 bottom-[calc(var(--tabs)+0.75rem)] z-20 min-h-14 rounded-full shadow-float lg:right-6 lg:bottom-6">
+          <Icon name="plus" />
+          {t.report}
+        </button>
+      )}
+
+      {nav('fixed inset-x-0 bottom-0 z-20 grid h-(--tabs) grid-cols-3 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden', (_, on) => `flex flex-col items-center justify-center gap-0.5 text-xs ${on ? 'font-bold text-navy' : 'font-medium text-ink-2'}`, true)}
 
       {mode === 'form' && (
         <ReportForm
@@ -276,7 +307,7 @@ export function App() {
         <AppealDialog t={t} lang={lang} reports={reports} initialDistrict={appealFor} onHideDemo={() => setShowDemo(false)} onReport={openForm} onClose={() => setAppealFor(undefined)} />
       )}
 
-      <div role="status" className="pointer-events-none fixed inset-x-4 top-18 z-50 flex justify-center">
+      <div role="status" className="pointer-events-none fixed inset-x-4 top-30 z-50 lg:top-20 flex justify-center">
         {toast && <p className="rounded-xl bg-navy px-5 py-3 text-center font-medium text-white shadow-lg">{toast}</p>}
       </div>
     </div>

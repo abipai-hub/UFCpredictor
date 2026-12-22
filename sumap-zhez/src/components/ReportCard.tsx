@@ -33,7 +33,7 @@ export function ReportCard({ t, lang, report, own, confirmed, onConfirm, onRemov
   }, [])
 
   return (
-    <article className="max-h-[75dvh] overflow-y-auto rounded-t-3xl bg-white shadow-[0_-8px_32px_rgb(11_37_69/.22)] lg:max-h-full lg:rounded-3xl lg:shadow-[0_12px_36px_rgb(11_37_69/.22)]">
+    <article className="max-h-full overflow-y-auto rounded-t-3xl bg-white shadow-float lg:rounded-2xl">
       <div className={`flex items-center gap-4 px-5 py-4 ${TINT[problem.status]}`}>
         <Glass problem={report.problem} className="h-20 shrink-0" />
         <div className="min-w-0 flex-1">
