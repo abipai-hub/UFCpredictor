@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Golos Text Variable', system-ui, sans-serif;
+  --color-navy: #0b2545;
+  --color-navy-700: #1b3d66;
+  --color-ink-2: #4a6078;
+  --color-line: #d5e0e8;
+  --color-mist: #eff5f8;
+  --color-bad: #e5533d;
+  --color-bad-ink: #b8341f;
+  --color-bad-soft: #fdece8;
+  --color-warn: #e9a820;
+  --color-warn-soft: #fdf4dc;
+  --color-ok: #0fa596;
+  --color-ok-ink: #08756a;
+  --color-ok-soft: #dff5f2;
+  --color-aqua: #3ccfc0;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-aqua);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(11 37 69 / 0.55);
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply bg-navy text-white hover:bg-navy-700;
+}
+@utility btn-quiet {
+  @apply bg-mist text-navy hover:bg-line;
+}
+@utility field {
+  @apply min-h-12 w-full rounded-xl border border-[#8fa5b7] bg-white px-3.5 text-base text-navy placeholder:text-ink-2;
+}
+
+/* Карта: подложка приглушена, чтобы цвета статусов читались первыми. */
+.leaflet-container {
+  font-family: inherit;
+  background: #e3ecf1;
+}
+.leaflet-tile-pane {
+  filter: saturate(0.45) contrast(0.92) brightness(1.04);
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  color: var(--color-navy);
+}
+.leaflet-touch .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+.drop-marker {
+  background: none;
+  border: 0;
+}
+.drop-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.18s ease-out;
+  filter: drop-shadow(0 2px 2px rgb(11 37 69 / 0.3));
+}
+.drop-marker:hover svg {
+  transform: scale(1.1);
+}
+.drop-marker.is-selected svg {
+  transform: scale(1.35);
+}
+.drop-marker:focus-visible {
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
