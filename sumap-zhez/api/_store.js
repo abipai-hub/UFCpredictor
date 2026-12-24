@@ -48,6 +48,7 @@ function parseReport(body) {
   if (!PROBLEMS.includes(problem)) throw bad()
   if (typeof districtId !== 'string' || !/^[a-z0-9]{1,20}$/.test(districtId)) throw bad()
   // Жезказган, Сатпаев, Жезды и окрестности
+  if (typeof lat !== 'number' || typeof lng !== 'number') throw bad()
   if (!(lat > 47.3 && lat < 48.4 && lng > 66.6 && lng < 68.4)) throw bad()
   return {
     problem,
