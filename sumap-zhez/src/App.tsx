@@ -14,7 +14,9 @@ import { districtById, nearestDistrictId } from './data/districts'
 import { statusOf } from './data/problems'
 import { DICT } from './i18n'
 import { isComplaint, lastWeek, rankDistricts, worstDistrict } from './lib/stats'
+import { ApiError, deleteReport, sendConfirm, sendReport } from './lib/api'
 import { load, save } from './lib/storage'
+import { useSharedReports } from './lib/useSharedReports'
 import type { Draft, Lang, Point, Report, Status, Tab } from './types'
 
 const TABS: Tab[] = ['map', 'stats', 'filter']
@@ -22,12 +24,34 @@ const EMPTY_DRAFT: Draft = { districtId: '', address: '', problem: '', comment: 
 
 const tabFromHash = (): Tab => TABS.find((tab) => `#${tab}` === location.hash) ?? 'map'
 
+/** Ссылка вида /?admin=КЛЮЧ включает на этом устройстве удаление чужих отчётов. */
+function readAdminKey(): boolean {
+  const url = new URL(location.href)
+  const key = url.searchParams.get('admin')
+  if (key !== null) {
+    save('admin', key)
+    url.searchParams.delete('admin')
+    history.replaceState(null, '', url)
+  }
+  return Boolean(load('admin', ''))
+}
+
+const errorCode = (error: unknown) => (error instanceof ApiError ? error.code : 'server')
+
 export function App() {
   const [lang, setLang] = useState<Lang>(() => (load<Lang>('lang', 'ru') === 'kz' ? 'kz' : 'ru'))
   const [tab, setTab] = useState<Tab>(tabFromHash)
-  const [own, setOwn] = useState<Report[]>(() => load('reports', []))
+  const shared = useSharedReports()
+  // Отчёты, созданные до появления общей базы: без спроса их не публикуем
+  const [local, setLocal] = useState<Report[]>(() => load('reports', []))
+  const [mine, setMine] = useState<string[]>(() => load('mine', []))
+  const [isAdmin] = useState(readAdminKey)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const [confirmed, setConfirmed] = useState<string[]>(() => load('confirmed', []))
-  const [showDemo, setShowDemo] = useState<boolean>(() => load('demo', true))
+  const [demoChoice, setDemoChoice] = useState<boolean | null>(() => load('demo-choice', null))
+  // Пока человек не решил сам: демо видно, только если настоящих отчётов ещё нет
+  const showDemo = demoChoice ?? (shared.reports.length === 0 && shared.state !== 'loading')
   const [districtId, setDistrictId] = useState('')
   const [hidden, setHidden] = useState<Status[]>([])
   const [selectedId, setSelectedId] = useState<string>()
@@ -44,7 +68,11 @@ export function App() {
     document.title = `SuMap Zhez. ${t.tagline}`
     save('lang', lang)
   }, [lang, t])
-  useEffect(() => void save('demo', showDemo), [showDemo])
+
+  const setShowDemo = (on: boolean) => {
+    save('demo-choice', on)
+    setDemoChoice(on)
+  }
   useEffect(() => {
     const onHash = () => {
       setTab(tabFromHash())
@@ -61,10 +89,12 @@ export function App() {
 
   const reports = useMemo(
     () =>
-      [...own, ...(showDemo ? DEMO_REPORTS : [])].map((r) =>
-        confirmed.includes(r.id) ? { ...r, confirmations: r.confirmations + 1 } : r,
-      ),
-    [own, showDemo, confirmed],
+      [
+        ...shared.reports,
+        ...local,
+        ...(showDemo ? DEMO_REPORTS : []).map((r) => (confirmed.includes(r.id) ? { ...r, confirmations: r.confirmations + 1 } : r)),
+      ],
+    [shared.reports, local, showDemo, confirmed],
   )
   const inDistrict = useMemo(() => reports.filter((r) => !districtId || r.districtId === districtId), [reports, districtId])
   const visible = useMemo(() => inDistrict.filter((r) => !hidden.includes(statusOf(r.problem))), [inDistrict, hidden])
@@ -84,6 +114,7 @@ export function App() {
   const openForm = (inDistrictId = districtId) => {
     setAppealFor(undefined)
     setSelectedId(undefined)
+    setSendError('')
     // Точка, отмеченная на карте, важнее того, что осталось в черновике
     if (spot && tab === 'map') setDraft((d) => ({ ...d, point: spot, districtId: nearestDistrictId(spot.lat, spot.lng) }))
     else setDraft((d) => ({ ...d, districtId: d.districtId || inDistrictId }))
@@ -101,55 +132,86 @@ export function App() {
     setMode('pick')
   }
 
-  const submit = () => {
-    if (!draft.problem) return
+  const submit = async () => {
+    if (!draft.problem || sending) return
     const center = districtById(draft.districtId).center
     // Небольшой разброс, чтобы метки без точной точки не ложились друг на друга
     const jitter = () => (Math.random() - 0.5) * 0.003
     const point = draft.point ?? (center && { lat: center[0] + jitter(), lng: center[1] + jitter() })
     if (!point) return
 
-    const report: Report = {
-      id: `own-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      districtId: draft.districtId,
-      address: draft.address.trim(),
-      ...point,
-      approximate: !draft.point,
-      problem: draft.problem,
-      comment: draft.comment.trim(),
-      photo: draft.photo,
-      createdAt: Date.now(),
-      confirmations: 0,
+    setSending(true)
+    setSendError('')
+    try {
+      const { id, reports: next } = await sendReport({
+        districtId: draft.districtId,
+        address: draft.address.trim(),
+        ...point,
+        approximate: !draft.point,
+        problem: draft.problem,
+        comment: draft.comment.trim(),
+        photo: draft.photo,
+      })
+      if (id) {
+        const ids = [id, ...mine]
+        save('mine', ids)
+        setMine(ids)
+      }
+      shared.apply(next)
+      setToast(t.sent)
+      setDraft(EMPTY_DRAFT)
+      setMode('idle')
+      setHidden([])
+      setSnap('peek')
+      if (districtId && districtId !== draft.districtId) setDistrictId('')
+      go('map')
+      setSelectedId(id)
+    } catch (error) {
+      // Черновик остаётся в форме, заново вводить ничего не нужно
+      setSendError(t.apiError[errorCode(error)])
+    } finally {
+      setSending(false)
     }
-    let next = [report, ...own]
-    let message = t.sent
-    if (!save('reports', next)) {
-      next = [{ ...report, photo: undefined }, ...own]
-      message = save('reports', next) ? t.sentNoPhoto : t.notSaved
-    }
-    setOwn(next)
-    setToast(message)
-    setDraft(EMPTY_DRAFT)
-    setMode('idle')
-    setHidden([])
-    setSnap('peek')
-    if (districtId && districtId !== report.districtId) setDistrictId('')
-    go('map')
-    setSelectedId(report.id)
   }
 
-  const remove = (id: string) => {
-    const next = own.filter((r) => r.id !== id)
-    save('reports', next)
-    setOwn(next)
+  const remove = async (id: string) => {
+    if (local.some((r) => r.id === id)) {
+      const next = local.filter((r) => r.id !== id)
+      save('reports', next)
+      setLocal(next)
+    } else {
+      try {
+        shared.apply(await deleteReport(id))
+      } catch (error) {
+        setToast(t.apiError[errorCode(error)])
+        if (errorCode(error) === 'gone') void shared.refresh()
+        return
+      }
+    }
     setSelectedId(undefined)
     setToast(t.removed)
   }
 
-  const toggleConfirm = (id: string) => {
-    const next = confirmed.includes(id) ? confirmed.filter((x) => x !== id) : [...confirmed, id]
-    save('confirmed', next)
-    setConfirmed(next)
+  const toggleConfirm = async (id: string) => {
+    const on = !confirmed.includes(id)
+    const mark = (value: boolean) =>
+      setConfirmed((list) => {
+        const next = value ? [...list.filter((x) => x !== id), id] : list.filter((x) => x !== id)
+        save('confirmed', next)
+        return next
+      })
+    mark(on)
+    if (!shared.reports.some((r) => r.id === id)) return
+    // Счётчик меняем сразу, а если сервер откажет, вернём как было
+    const before = shared.reports
+    shared.apply(before.map((r) => (r.id === id ? { ...r, confirmations: r.confirmations + (on ? 1 : -1) } : r)))
+    try {
+      shared.apply(await sendConfirm(id, on))
+    } catch (error) {
+      mark(!on)
+      shared.apply(before)
+      setToast(t.apiError[errorCode(error)])
+    }
   }
 
   // Без выбранного района жалобу логичнее начать с самого проблемного
@@ -246,6 +308,8 @@ export function App() {
                     visible={visible}
                     onSelect={select}
                     onAppeal={() => openAppeal()}
+                    failed={shared.state === 'failed'}
+                    onRetry={shared.refresh}
                     showDemo={showDemo}
                     onShowDemo={setShowDemo}
                   />
@@ -257,7 +321,9 @@ export function App() {
                       t={t}
                       lang={lang}
                       report={selected}
-                      own={own.some((r) => r.id === selected.id)}
+                      own={mine.includes(selected.id) || local.some((r) => r.id === selected.id)}
+                      canModerate={isAdmin && !selected.demo}
+                      onlyHere={local.some((r) => r.id === selected.id)}
                       confirmed={confirmed.includes(selected.id)}
                       onConfirm={() => toggleConfirm(selected.id)}
                       onRemove={() => remove(selected.id)}
@@ -300,6 +366,8 @@ export function App() {
           onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))}
           onPickPoint={startPicking}
           onSubmit={submit}
+          sending={sending}
+          sendError={sendError}
           onClose={() => setMode('idle')}
         />
       )}

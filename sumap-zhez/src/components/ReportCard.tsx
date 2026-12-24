@@ -13,6 +13,10 @@ interface Props {
   lang: Lang
   report: Report
   own: boolean
+  /** Владелец сайта может убрать любой отчёт. */
+  canModerate: boolean
+  /** Старый отчёт, который остался только в этом браузере. */
+  onlyHere: boolean
   confirmed: boolean
   onConfirm: () => void
   onRemove: () => void
@@ -20,7 +24,7 @@ interface Props {
   onClose: () => void
 }
 
-export function ReportCard({ t, lang, report, own, confirmed, onConfirm, onRemove, onAppeal, onClose }: Props) {
+export function ReportCard({ t, lang, report, own, canModerate, onlyHere, confirmed, onConfirm, onRemove, onAppeal, onClose }: Props) {
   const [sure, setSure] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const problem = problemById(report.problem)
@@ -51,6 +55,7 @@ export function ReportCard({ t, lang, report, own, confirmed, onConfirm, onRemov
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-2">
           <time dateTime={new Date(report.createdAt).toISOString()}>{formatWhen(report.createdAt, lang)}</time>
           {report.demo && <span className="rounded-md bg-mist px-2 py-0.5 font-medium">{t.demoTag}</span>}
+          {onlyHere && <span className="rounded-md bg-mist px-2 py-0.5 font-medium">{t.onlyHere}</span>}
           {report.approximate && <span className="rounded-md bg-mist px-2 py-0.5 font-medium">{t.approx}</span>}
         </p>
         {report.comment && <p className="leading-relaxed break-words">{report.comment}</p>}
@@ -68,6 +73,11 @@ export function ReportCard({ t, lang, report, own, confirmed, onConfirm, onRemov
             {confirmed && <Icon name="check" />}
             {confirmed ? t.confirmed : problem.id === 'ok' ? t.confirmOk : t.confirm}
             {!confirmed && <span className="rounded-md bg-white/15 px-1.5 text-sm">+1</span>}
+          </button>
+        )}
+        {canModerate && !own && (
+          <button type="button" onClick={() => (sure ? onRemove() : setSure(true))} className="btn w-full bg-bad-soft text-bad-ink">
+            {sure ? t.removeSure : t.remove}
           </button>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2">

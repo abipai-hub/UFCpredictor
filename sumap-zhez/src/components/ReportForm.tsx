@@ -15,10 +15,12 @@ interface Props {
   onChange: (patch: Partial<Draft>) => void
   onPickPoint: () => void
   onSubmit: () => void
+  sending: boolean
+  sendError: string
   onClose: () => void
 }
 
-export function ReportForm({ t, lang, draft, onChange, onPickPoint, onSubmit, onClose }: Props) {
+export function ReportForm({ t, lang, draft, onChange, onPickPoint, onSubmit, sending, sendError, onClose }: Props) {
   const [tried, setTried] = useState(false)
   const [photoBad, setPhotoBad] = useState(false)
   const form = useRef<HTMLFormElement>(null)
@@ -27,6 +29,7 @@ export function ReportForm({ t, lang, draft, onChange, onPickPoint, onSubmit, on
   const placeError = !draft.districtId ? t.errDistrict : draft.districtId === 'other' && !draft.point ? t.errPoint : ''
 
   const submit = () => {
+    if (sending) return
     if (!problemError && !placeError) return onSubmit()
     setTried(true)
     form.current?.querySelector<HTMLElement>(problemError ? 'input[type=radio]' : 'select')?.focus()
@@ -115,8 +118,9 @@ export function ReportForm({ t, lang, draft, onChange, onPickPoint, onSubmit, on
           </div>
         </div>
         <footer className="border-t border-line px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7">
-          <button type="submit" className="btn btn-primary w-full">{t.formSend}</button>
-          <p className="mt-2 text-center text-sm text-ink-2">{t.formLocal}</p>
+          <p role="alert" className="mb-2 font-medium text-bad-ink empty:hidden">{sendError}</p>
+          <button type="submit" aria-disabled={sending} className={`btn btn-primary w-full ${sending ? 'opacity-60' : ''}`}>{sending ? t.formSending : t.formSend}</button>
+          <p className="mt-2 text-center text-sm text-ink-2">{t.formPublic}</p>
         </footer>
       </form>
     </Modal>

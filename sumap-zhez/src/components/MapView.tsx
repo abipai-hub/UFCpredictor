@@ -118,7 +118,7 @@ export function MapView(props: Props) {
       paddingBottomRight: [pad.right, pad.bottom + 16],
       maxZoom: 15,
     })
-  }, [districtId])
+  }, [districtId, reports.length > 0])
 
   useEffect(() => {
     const group = layer.current!

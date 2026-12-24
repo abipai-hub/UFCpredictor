@@ -12,6 +12,8 @@ interface Props {
   visible: Report[]
   onSelect: (id: string) => void
   onAppeal: () => void
+  failed: boolean
+  onRetry: () => void
   showDemo: boolean
   onShowDemo: (v: boolean) => void
 }
@@ -24,6 +26,12 @@ export function MapPanel(p: Props) {
 
   return (
     <div className="space-y-5 px-5 pt-1 pb-6">
+      {p.failed && (
+        <p role="status" className="rounded-xl bg-warn-soft px-4 py-3">
+          {t.sharedFailed}{' '}
+          <button type="button" className="min-h-6 font-semibold underline underline-offset-4" onClick={p.onRetry}>{t.retry}</button>
+        </p>
+      )}
       <button type="button" onClick={p.onAppeal} className="btn btn-quiet w-full">
         <Icon name="doc" />
         {t.makeAppeal}
