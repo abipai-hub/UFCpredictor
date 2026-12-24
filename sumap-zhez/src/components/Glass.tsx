@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { ProblemId } from '../types'
 
 const WATER: Record<ProblemId, { top: number; fill: string; deep: string }> = {
@@ -13,20 +14,22 @@ const WATER: Record<ProblemId, { top: number; fill: string; deep: string }> = {
 /** Проба воды: стакан показывает, что именно течёт из крана. */
 export function Glass({ problem, className = '' }: { problem: ProblemId; className?: string }) {
   const { top, fill, deep } = WATER[problem]
+  // id свои у каждого стакана: ссылка на такой же id в закрытой форме оставляет стакан пустым
+  const id = useId()
   return (
     <svg viewBox="0 0 48 60" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id={`water-${problem}`} x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`water-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={fill} />
           <stop offset="1" stopColor={deep} />
         </linearGradient>
-        <clipPath id={`glass-${problem}`}>
+        <clipPath id={`glass-${id}`}>
           <path d="M7 6h34l-4 48a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" />
         </clipPath>
       </defs>
-      <g clipPath={`url(#glass-${problem})`}>
+      <g clipPath={`url(#glass-${id})`}>
         <rect width="48" height="60" fill="#F7FBFC" />
-        <rect y={top} width="48" height="60" fill={`url(#water-${problem})`} />
+        <rect y={top} width="48" height="60" fill={`url(#water-${id})`} />
         {problem === 'rust' && (
           <g fill="#7A3416">
             <circle cx="17" cy="29" r="1.6" />
