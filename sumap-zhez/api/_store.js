@@ -1,16 +1,14 @@
-import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
+import { LOCK_CREATE, prepare, transaction } from './_db.js'
 
 /**
- * Вся база: один JSON-документ. Запись условная (по ETag): если документ
- * успели изменить, читаем его заново и повторяем. Бэкенд передаётся снаружи,
- * поэтому перейти на Postgres можно, не трогая правила ниже.
+ * Правила общей базы: проверка данных, лимиты и права.
+ * Отчёты и голоса лежат в Postgres, фото в отдельном хранилище.
  *
- * backend: { read(): {doc, etag} | null, write(doc, etag?): boolean, putPhoto(id, bytes), delPhoto(id) }
+ * photos: { put(id, bytes), remove(id) }
  */
 const PROBLEMS = ['rust', 'smell', 'turbid', 'pressure', 'outage', 'accident', 'ok']
-const HOUR = 3_600_000
-const DAY = 24 * HOUR
-const LIMITS = { reportsPerHour: 10, reportsPerDay: 25, votesPerHour: 60, allReportsPerDay: 300, votesPerIp: 5, stored: 3000 }
+const LIMITS = { reportsPerHour: 10, reportsPerDay: 25, votesPerHour: 60, allReportsPerDay: 300, votesPerIp: 5 }
 const PHOTO_MAX = 700_000
 
 export class ApiError extends Error {
@@ -22,6 +20,7 @@ export class ApiError extends Error {
 }
 
 const bad = () => new ApiError(400, 'bad')
+const gone = () => new ApiError(404, 'gone')
 const text = (v, max) => {
   if (v === undefined || v === null) return ''
   if (typeof v !== 'string') throw bad()
@@ -29,6 +28,11 @@ const text = (v, max) => {
 }
 const deviceOf = (v) => {
   if (typeof v !== 'string' || !/^[a-f0-9]{32}$/.test(v)) throw bad()
+  return v
+}
+
+const idOf = (v) => {
+  if (typeof v !== 'string' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(v)) throw gone()
   return v
 }
 
@@ -61,20 +65,29 @@ function parseReport(body) {
   }
 }
 
-const emptyDoc = () => ({ version: 1, salt: randomBytes(24).toString('hex'), reports: [], hits: [] })
-const hash = (doc, kind, value) => createHmac('sha256', doc.salt).update(`${kind}:${value}`).digest('base64url').slice(0, 22)
+const hash = (salt, kind, value) => createHmac('sha256', salt).update(`${kind}:${value}`).digest('base64url').slice(0, 22)
 
-/** Наружу не уходят ни хеши устройств, ни хеши адресов. */
-const publicList = (doc) =>
-  doc.reports
-    .filter((r) => r.createdAt > Date.now() - 90 * DAY)
-    .map(({ owner: _owner, votes, photo, ...r }) => ({
-      ...r,
-      confirmations: votes.length,
-      ...(photo ? { photo: `/api/photo?id=${r.id}` } : {}),
+async function checkReportLimit(db, who) {
+  const { rows } = await db.query(
+    `select count(*)::int as everyone,
+            (count(*) filter (where who = $1))::int as day,
+            (count(*) filter (where who = $1 and at > now() - interval '1 hour'))::int as hour
+     from hits where kind = 'report' and at > now() - interval '1 day'`,
+    [who],
+  )
+  const { everyone, day, hour } = rows[0]
+  if (hour >= LIMITS.reportsPerHour || day >= LIMITS.reportsPerDay || everyone >= LIMITS.allReportsPerDay) throw new ApiError(429, 'rate')
+}
+
+export function createStore({ pool, photos, adminKey, loadOld }) {
+  // Если база не ответила при запуске, следующий запрос попробует ещё раз
+  let preparing
+  const ready = () =>
+    (preparing ??= prepare(pool, loadOld).catch((error) => {
+      preparing = undefined
+      throw error
     }))
 
-export function createStore(backend, { adminKey } = {}) {
   const isAdmin = (key) => {
     if (!adminKey || typeof key !== 'string') return false
     const a = createHmac('sha256', 'admin').update(key).digest()
@@ -82,95 +95,107 @@ export function createStore(backend, { adminKey } = {}) {
     return timingSafeEqual(a, b)
   }
 
-  async function update(change) {
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const current = await backend.read()
-      const doc = current?.doc ?? emptyDoc()
-      doc.hits = doc.hits.filter((h) => h.t > Date.now() - DAY)
-      const result = change(doc)
-      if (await backend.write(doc, current?.etag)) return { doc, result }
-      await new Promise((r) => setTimeout(r, 40 + Math.random() * 120 * (attempt + 1)))
-    }
-    throw new ApiError(503, 'busy')
+  /** Наружу не уходят ни хеши устройств, ни хеши адресов. */
+  async function list() {
+    await ready()
+    const { rows } = await pool.query(
+      `select r.*, count(v.voter)::int as confirmations
+       from reports r left join votes v on v.report_id = r.id
+       where r.created_at > now() - interval '90 days'
+       group by r.id order by r.created_at desc limit 3000`,
+    )
+    return rows.map((r) => ({
+      id: r.id,
+      problem: r.problem,
+      districtId: r.district_id,
+      lat: r.lat,
+      lng: r.lng,
+      approximate: r.approximate,
+      address: r.address,
+      comment: r.comment,
+      createdAt: r.created_at.getTime(),
+      confirmations: r.confirmations,
+      ...(r.has_photo ? { photo: `/api/photo?id=${r.id}` } : {}),
+    }))
   }
 
   return {
-    async list() {
-      const current = await backend.read()
-      return current ? publicList(current.doc) : []
-    },
+    list,
 
     async create(body, ip) {
       const fields = parseReport(body)
       const device = deviceOf(body.device)
       const bytes = parsePhoto(body.photo)
+      const salt = await ready()
+      const who = hash(salt, 'ip', ip)
       const id = randomUUID()
 
-      // Лимит проверяем до загрузки фото, чтобы спам не занимал место
-      const check = (doc) => {
-        const who = hash(doc, 'ip', ip)
-        const mine = doc.hits.filter((h) => h.kind === 'report' && h.who === who)
-        if (
-          mine.length >= LIMITS.reportsPerDay ||
-          mine.filter((h) => h.t > Date.now() - HOUR).length >= LIMITS.reportsPerHour ||
-          doc.hits.filter((h) => h.kind === 'report').length >= LIMITS.allReportsPerDay
-        )
-          throw new ApiError(429, 'rate')
-        return who
-      }
       if (bytes) {
-        const current = await backend.read()
-        if (current) check(current.doc)
-        await backend.putPhoto(id, bytes)
+        // Лимит проверяем до загрузки фото, чтобы спам не занимал место
+        await checkReportLimit(pool, who)
+        await photos.put(id, bytes)
       }
       try {
-        const { doc } = await update((d) => {
-          const who = check(d)
-          d.hits.push({ kind: 'report', who, t: Date.now() })
-          d.reports.unshift({ id, ...fields, createdAt: Date.now(), photo: Boolean(bytes), owner: hash(d, 'device', device), votes: [] })
-          d.reports.length = Math.min(d.reports.length, LIMITS.stored)
+        await transaction(pool, async (db) => {
+          // Без очереди два одновременных запроса обошли бы лимит
+          await db.query('select pg_advisory_xact_lock($1)', [LOCK_CREATE])
+          await checkReportLimit(db, who)
+          await db.query("delete from hits where at < now() - interval '1 day'")
+          await db.query("insert into hits (kind, who) values ('report', $1)", [who])
+          await db.query(
+            `insert into reports (id, problem, district_id, lat, lng, approximate, address, comment, has_photo, owner)
+             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+            [id, fields.problem, fields.districtId, fields.lat, fields.lng, fields.approximate, fields.address, fields.comment, Boolean(bytes), hash(salt, 'device', device)],
+          )
         })
-        return { id, reports: publicList(doc) }
       } catch (error) {
-        if (bytes) await backend.delPhoto(id).catch(() => {})
+        if (bytes) await photos.remove(id).catch((e) => console.error('photo cleanup', e))
         throw error
       }
+      return { id, reports: await list() }
     },
 
     async confirm(body, ip) {
       const device = deviceOf(body?.device)
-      const { doc } = await update((d) => {
-        const report = d.reports.find((r) => r.id === body.id)
-        if (!report) throw new ApiError(404, 'gone')
-        const voter = hash(d, 'device', device)
+      const id = idOf(body.id)
+      const salt = await ready()
+      const voter = hash(salt, 'device', device)
+      const who = hash(salt, 'ip', ip)
+      await transaction(pool, async (db) => {
+        // Голоса с одного адреса считаем по очереди, чтобы лимит нельзя было обойти
+        await db.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', [who])
+        const report = (await db.query('select owner from reports where id = $1 for share', [id])).rows[0]
+        if (!report) throw gone()
         if (report.owner === voter) throw bad()
-        const who = hash(d, 'ip', ip)
-        const has = report.votes.some((v) => v.voter === voter)
-        if (body.on === true && !has) {
-          const recent = d.hits.filter((h) => h.kind === 'vote' && h.who === who && h.t > Date.now() - HOUR)
-          if (recent.length >= LIMITS.votesPerHour || report.votes.filter((v) => v.who === who).length >= LIMITS.votesPerIp)
-            throw new ApiError(429, 'rate')
-          d.hits.push({ kind: 'vote', who, t: Date.now() })
-          report.votes.push({ voter, who })
-        } else if (body.on !== true && has) {
-          report.votes = report.votes.filter((v) => v.voter !== voter)
+        if (body.on !== true) {
+          await db.query('delete from votes where report_id = $1 and voter = $2', [id, voter])
+          return
         }
+        const { rows } = await db.query(
+          `select exists (select 1 from votes where report_id = $1 and voter = $2) as already,
+                  (select count(*) from votes where report_id = $1 and who = $3)::int as same_ip,
+                  (select count(*) from hits where kind = 'vote' and who = $3 and at > now() - interval '1 hour')::int as hour`,
+          [id, voter, who],
+        )
+        if (rows[0].already) return
+        if (rows[0].hour >= LIMITS.votesPerHour || rows[0].same_ip >= LIMITS.votesPerIp) throw new ApiError(429, 'rate')
+        await db.query("insert into hits (kind, who) values ('vote', $1)", [who])
+        await db.query('insert into votes (report_id, voter, who) values ($1, $2, $3) on conflict do nothing', [id, voter, who])
       })
-      return { reports: publicList(doc) }
+      return { reports: await list() }
     },
 
     async remove(body, key) {
       const admin = isAdmin(key)
       const device = admin ? undefined : deviceOf(body?.device)
-      const { doc, result } = await update((d) => {
-        const report = d.reports.find((r) => r.id === body.id)
-        if (!report) throw new ApiError(404, 'gone')
-        if (!admin && report.owner !== hash(d, 'device', device)) throw new ApiError(403, 'forbidden')
-        d.reports = d.reports.filter((r) => r !== report)
-        return report
-      })
-      if (result.photo) await backend.delPhoto(result.id).catch((e) => console.error('photo delete', e))
-      return { reports: publicList(doc) }
+      const id = idOf(body?.id)
+      const salt = await ready()
+      const report = (await pool.query('select owner, has_photo from reports where id = $1', [id])).rows[0]
+      if (!report) throw gone()
+      if (!admin && report.owner !== hash(salt, 'device', device)) throw new ApiError(403, 'forbidden')
+      await pool.query('delete from reports where id = $1', [id])
+      if (report.has_photo) await photos.remove(id).catch((e) => console.error('photo delete', e))
+      return { reports: await list() }
     },
   }
 }

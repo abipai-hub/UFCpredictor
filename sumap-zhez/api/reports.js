@@ -1,9 +1,15 @@
 import { dangerouslyDeleteByTag } from '@vercel/functions'
-import { blobBackend } from './_blob.js'
+import { blobPhotos, loadOldReports } from './_blob.js'
+import { connect } from './_db.js'
 import { ApiError, createStore } from './_store.js'
 
 const TAG = 'reports'
-const store = createStore(blobBackend, { adminKey: process.env.ADMIN_KEY })
+const store = createStore({
+  pool: connect(process.env.DATABASE_URL),
+  photos: blobPhotos,
+  adminKey: process.env.ADMIN_KEY,
+  loadOld: loadOldReports,
+})
 
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } })
 const ipOf = (request) => request.headers.get('x-real-ip') ?? 'unknown'
@@ -30,8 +36,8 @@ const mutate = (action, tags = []) =>
 export const GET = () =>
   answer(async () =>
     json({ reports: await store.list() }, 200, {
-      // Хранилище читаем не чаще раза в 5 минут, пока никто ничего не записал
-      'Vercel-CDN-Cache-Control': 'public, max-age=300',
+      // Пока никто ничего не записал, базу читаем раз в 15 минут: в перерывах она спит и не тратит лимит
+      'Vercel-CDN-Cache-Control': 'public, max-age=900',
       'Vercel-Cache-Tag': TAG,
     }),
   )
