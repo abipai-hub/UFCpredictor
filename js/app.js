@@ -5,6 +5,7 @@
      #/roster               — ростер с поиском и фильтрами
      #/fighter/<id>         — профиль бойца
      #/vs/<a>/<b>/<rounds>  — сравнение и прогноз
+     #/raf/...              — раздел RAF (вольная борьба), см. js/raf.js
    Выбор бойца везде идёт через модальный пикер (openPicker),
    язык переключается кнопками RU / EN в шапке.
    ===================================================================== */
@@ -785,21 +786,25 @@
   const builder = { a: 'ilia-topuria', b: 'islam-makhachev', r: 5 }; // «Собрать бой» на главной
 
   /* ================= ШАПКА / ПОДВАЛ ================= */
-  function renderChrome(route) {
+  function renderChrome(route, args) {
     const nav = document.getElementById('nav');
-    nav.innerHTML = [
+    const raf = route === 'raf';   // раздел RAF (js/raf.js): своё меню и HUD
+    nav.innerHTML = raf ? UFC.raf.nav((args || [])[0]) : [
       ['home', '#/', tr('Главная', 'Home')],
       ['events', '#/events', tr('Карды', 'Cards')],
       ['roster', '#/roster', tr('Ростер', 'Roster')],
       ['rankings', '#/rankings', tr('Рейтинги', 'Rankings')],
       ['vs', '#/vs/ilia-topuria/arman-tsarukyan/5', tr('Сравнение', 'Compare')]
     ].map(([r, href, label]) => `<a href="${href}" class="${r === route ? 'on' : ''}">${label}</a>`).join('');
+    document.querySelectorAll('[data-league]').forEach((a) => {
+      if ((a.dataset.league === 'raf') === raf) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === UFC.getLang())));
     UFC.sync.renderBadge();
     document.getElementById('disclaimer').textContent = L(UFC.META.disclaimer);
-    document.getElementById('foot-note').textContent = tr('Независимый хакатон-проект, не связан с UFC.',
-      'Independent hackathon project, not affiliated with the UFC.');
-    renderRails();
+    document.getElementById('foot-note').textContent = tr('Независимый хакатон-проект, не связан с UFC и RAF.',
+      'Independent hackathon project, not affiliated with the UFC or RAF.');
+    renderRails(raf);
   }
 
   /* ================= БОКОВЫЕ ЗОНЫ: HUD красного и синего углов =================
@@ -819,9 +824,10 @@
   const shortDate = (iso) => (iso ? new Date(iso + 'T12:00:00').toLocaleDateString(UFC.getLang() === 'en' ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'short' }) : 'TBA');
   const daysTo = (iso) => Math.round((new Date(iso + 'T12:00:00') - new Date(todayISO() + 'T12:00:00')) / 864e5);
 
-  function renderRails() {
+  function renderRails(raf) {
     const red = document.getElementById('hud-red'), blue = document.getElementById('hud-blue');
     if (!red || !blue) return;
+    if (raf) { UFC.raf.rails(red, blue); return; }
     const acc = modelAccuracy();
     const pct = acc.total ? Math.round((acc.hit / acc.total) * 100) : 0;
     const bouts = EVENTS.reduce((s, e) => s + e.fights.length, 0);
@@ -1293,7 +1299,7 @@
   let keepScroll = false;
   function currentRoute() {
     const [page, ...args] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-    const known = ['roster', 'fighter', 'vs', 'events', 'event', 'fight', 'rankings'];
+    const known = ['roster', 'fighter', 'vs', 'events', 'event', 'fight', 'rankings', 'raf'];
     return { page: known.includes(page) ? page : 'home', args };
   }
 
@@ -1302,8 +1308,9 @@
   function route() {
     const { page, args } = currentRoute();
     closePicker();
-    renderChrome(NAV_OF[page] || page);
-    if (page === 'roster') viewRoster();
+    renderChrome(NAV_OF[page] || page, args);
+    if (page === 'raf') UFC.raf.view(args);
+    else if (page === 'roster') viewRoster();
     else if (page === 'rankings') viewRankings(args[0]);
     else if (page === 'events') viewEvents();
     else if (page === 'event') viewEvent(args[0]);
@@ -1323,6 +1330,7 @@
   UFC.vis.init({ esc, tr, L, byId, surname, avatar });
   UFC.vis.watch();
   UFC.community.init({ esc, tr, L, surname });
+  UFC.raf.init({ esc, tr, L, app, avatar, HUD_ICO, shortDate, daysTo, onReady: () => renderRails(true) });
   UFC.sync.init({ esc, tr, L, onUpdate: () => { keepScroll = true; route(); } });
   window.addEventListener('hashchange', route);
   route();

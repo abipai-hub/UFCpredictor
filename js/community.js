@@ -49,10 +49,12 @@ window.UFC = window.UFC || {};
   /* =====================================================================
      1) ГОЛОСОВАНИЕ «А ТЫ ЗА КОГО?»
      ===================================================================== */
+  // opts.plain — без прогноза модели (раздел RAF): просто два имени, без «фаворита» и «апсета»
   cm.poll = (key, res, opts = {}) => {
     const render = () => {
       const { esc, tr, surname } = C;
-      const fav = res.fav, pct = Math.round(Math.max(res.winA, res.winB));
+      const plain = !!opts.plain;
+      const fav = plain ? res.a : res.fav, pct = Math.round(Math.max(res.winA, res.winB));
       const dog = fav === res.a ? res.b : res.a;
       const mine = db.votes[key] || null;
       // Только реальные голоса: до первого голоса — 0 и 50/50
@@ -62,8 +64,8 @@ window.UFC = window.UFC || {};
       return `<div class="poll ${mine ? 'voted' : ''} ${opts.compact ? 'poll-compact' : ''}" data-cm="${esc(key)}">
         <p class="poll-q">${tr('А ты за кого?', 'Who you got?')}</p>
         <div class="poll-btns">
-          <button type="button" class="poll-btn poll-agree ${mine === 'agree' ? 'on' : ''}" data-poll-vote="agree" data-key="${esc(key)}" aria-pressed="${mine === 'agree'}" title="${tr('Фаворит модели', 'Model favourite')} · ${pct}%">${esc(surname(fav))}</button>
-          <button type="button" class="poll-btn poll-upset ${mine === 'upset' ? 'on' : ''}" data-poll-vote="upset" data-key="${esc(key)}" aria-pressed="${mine === 'upset'}" title="${tr('Апсет', 'Upset')}">${esc(surname(dog))} <small>${tr('апсет', 'upset')}</small></button>
+          <button type="button" class="poll-btn poll-agree ${mine === 'agree' ? 'on' : ''}" data-poll-vote="agree" data-key="${esc(key)}" aria-pressed="${mine === 'agree'}"${plain ? '' : ` title="${tr('Фаворит модели', 'Model favourite')} · ${pct}%"`}>${esc(surname(fav))}</button>
+          <button type="button" class="poll-btn poll-upset ${mine === 'upset' ? 'on' : ''}" data-poll-vote="upset" data-key="${esc(key)}" aria-pressed="${mine === 'upset'}"${plain ? '' : ` title="${tr('Апсет', 'Upset')}"`}>${esc(surname(dog))}${plain ? '' : ` <small>${tr('апсет', 'upset')}</small>`}</button>
         </div>
         <div class="poll-res" ${mine ? '' : 'aria-hidden="true"'}>
           <div class="poll-bar"><i class="pa" style="width:${pA}%"></i><i class="pu" style="width:${pU}%"></i></div>

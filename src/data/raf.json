@@ -1,0 +1,5412 @@
+{
+  "champions": [
+    {
+      "def": 0,
+      "div": "HW",
+      "ev": "raf16",
+      "id": "geno-petriashvili",
+      "since": "2026-12-19",
+      "title": "RAF Heavyweight Championship"
+    },
+    {
+      "def": 5,
+      "div": "LHW",
+      "ev": "raf07",
+      "id": "kyle-snyder",
+      "since": "2026-03-28",
+      "title": "RAF Light Heavyweight Championship"
+    },
+    {
+      "def": 1,
+      "div": "LHWX",
+      "ev": "raf-abu-dhabi",
+      "id": "khamzat-chimaev",
+      "since": "2026-11-14",
+      "title": "RAF Light Heavyweight Crossover Championship"
+    },
+    {
+      "def": 6,
+      "div": "CRW",
+      "ev": "raf01",
+      "id": "kyle-dake",
+      "since": "2025-08-30",
+      "title": "RAF Cruiserweight Championship"
+    },
+    {
+      "def": 1,
+      "div": "CRWX",
+      "ev": "raf11",
+      "id": "colby-covington",
+      "since": "2026-07-18",
+      "title": "RAF Cruiserweight Crossover Championship"
+    },
+    {
+      "def": 1,
+      "div": "MW",
+      "ev": "raf12",
+      "id": "jason-nolf",
+      "since": "2026-08-22",
+      "title": "RAF Middleweight Championship"
+    },
+    {
+      "def": 1,
+      "div": "MWX",
+      "ev": "raf14",
+      "id": "arman-tsarukyan",
+      "since": "2026-10-23",
+      "title": "RAF Middleweight Crossover Championship"
+    },
+    {
+      "def": 0,
+      "div": "WW",
+      "ev": "raf15",
+      "id": "michael-caliendo",
+      "since": "2026-11-28",
+      "title": "RAF Welterweight Championship"
+    },
+    {
+      "def": 1,
+      "div": "LW",
+      "ev": "raf14",
+      "id": "ridge-lovett",
+      "since": "2026-10-23",
+      "title": "RAF Lightweight Championship"
+    },
+    {
+      "def": 1,
+      "div": "LWX",
+      "ev": "raf12",
+      "id": "henry-cejudo",
+      "since": "2026-08-22",
+      "title": "RAF Lightweight Crossover Championship"
+    },
+    {
+      "def": 2,
+      "div": "FW",
+      "ev": "raf09",
+      "id": "real-woods",
+      "since": "2026-05-30",
+      "title": "RAF Featherweight Championship"
+    },
+    {
+      "def": 1,
+      "div": "FWX",
+      "ev": "raf13",
+      "id": "cayden-henschel",
+      "since": "2026-09-18",
+      "title": "RAF Featherweight Crossover Championship"
+    },
+    {
+      "def": 0,
+      "div": "BW",
+      "ev": "raf13",
+      "id": "arsen-harutyunyan",
+      "since": "2026-09-18",
+      "title": "RAF Bantamweight Championship"
+    },
+    {
+      "def": 6,
+      "div": "WMW",
+      "ev": "raf03",
+      "id": "kennedy-blades",
+      "since": "2025-11-29",
+      "title": "RAF Women's Middleweight Championship"
+    },
+    {
+      "div": "WBW",
+      "id": "helen-maroulis",
+      "title": "RAF Women's Bantamweight Championship"
+    },
+    {
+      "def": 2,
+      "div": "WSW",
+      "ev": "raf10",
+      "id": "lucia-yepez",
+      "since": "2026-06-13",
+      "title": "RAF Women's Strawweight Championship"
+    }
+  ],
+  "events": [
+    {
+      "bouts": [
+        {
+          "a": "bo-nickal",
+          "b": "jacob-cardenas",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              4
+            ],
+            "w": "a"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "wyatt-hendrickson",
+          "b": "mostafa-elders",
+          "div": "HW",
+          "res": {
+            "m": "tf",
+            "w": "a"
+          },
+          "title": "RAF Heavyweight Championship"
+        },
+        {
+          "a": "kyle-dake",
+          "b": "dean-hamiti",
+          "div": "CRW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "real-woods",
+          "b": "darrion-caldwell",
+          "div": "FW",
+          "res": {
+            "w": "a"
+          },
+          "title": "RAF Featherweight Championship"
+        },
+        {
+          "a": "sarah-hildebrandt",
+          "b": "zeltzin-hernandez-guerra",
+          "div": "WSW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Strawweight Championship"
+        },
+        {
+          "a": "evan-wick",
+          "b": "jason-nolf",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              8
+            ],
+            "w": "a"
+          },
+          "title": "RAF Middleweight Championship"
+        },
+        {
+          "a": "lance-palmer",
+          "b": "austin-gomez",
+          "div": "LW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "yianni-diakomihalis",
+          "b": "bajrang-punia",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              1
+            ],
+            "w": "a"
+          },
+          "title": "RAF Lightweight Championship"
+        },
+        {
+          "a": "nathan-tomasello",
+          "b": "matt-ramos",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              4,
+              3
+            ],
+            "w": "a"
+          },
+          "title": "RAF Bantamweight Championship"
+        },
+        {
+          "a": "alejandra-rivera",
+          "b": "holly-holm",
+          "div": "WMW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              7
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2025-08-30",
+      "head": "Hendrickson vs. Elders",
+      "id": "raf01",
+      "loc": "Cleveland, Ohio, U.S.",
+      "name": "RAF 01",
+      "num": 1,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf01",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_01"
+      },
+      "venue": "Wolstein Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "kyle-dake",
+          "b": "boris-makoev",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              1
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "helen-maroulis",
+          "b": "samantha-stewart",
+          "div": "WFLW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Flyweight Championship"
+        },
+        {
+          "a": "nathan-tomasello",
+          "b": "matt-ramos",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              3
+            ],
+            "w": "a"
+          },
+          "title": "RAF Bantamweight Championship"
+        },
+        {
+          "a": "david-carr",
+          "b": "amr-reda",
+          "div": "WW",
+          "res": {
+            "m": "tf",
+            "s": [
+              18,
+              6
+            ],
+            "w": "a"
+          },
+          "title": "RAF Welterweight Championship"
+        },
+        {
+          "a": "pat-downey",
+          "b": "jake-varner",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "w": "b"
+          }
+        },
+        {
+          "a": "carter-starocci",
+          "b": "nate-jackson",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              2
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "mugzy",
+          "b": "cayden-henschel",
+          "div": "OPEN",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              1
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "mason-parris",
+          "b": "alexandr-romanov",
+          "div": "HW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "james-green",
+          "b": "tajmuraz-salkazanov",
+          "div": "WW",
+          "res": {
+            "m": "dec",
+            "s": [
+              4,
+              4
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "austin-desanto",
+          "b": "nico-megaludis",
+          "div": "BW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2025-10-25",
+      "head": "Dake vs. Makoev",
+      "id": "raf02",
+      "loc": "State College, Pennsylvania, U.S.",
+      "name": "RAF 02",
+      "num": 2,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf02",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_02"
+      },
+      "venue": "Bryce Jordan Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "chad-mendes",
+          "b": "michael-chandler",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              4,
+              1
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "alejandra-rivera",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "akhmed-tazhudinov",
+          "b": "anthony-cassioppi",
+          "div": "HW",
+          "res": {
+            "w": "a"
+          }
+        },
+        {
+          "a": "spencer-lee",
+          "b": "andrii-yatsenko",
+          "div": "BW",
+          "res": {
+            "w": "b"
+          }
+        },
+        {
+          "a": "austin-oconnor",
+          "b": "austin-gomez",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              1
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "real-woods",
+          "b": "jordan-oliver",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              2,
+              2
+            ],
+            "w": "b"
+          },
+          "title": "RAF Featherweight Championship"
+        },
+        {
+          "a": "clay-guida",
+          "b": "cayden-henschel",
+          "div": "WW",
+          "lbs": 160,
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "joaquin-buckley",
+          "b": "pat-downey",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "s": [
+              12,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "bella-mir",
+          "b": "alexis-gomez",
+          "div": "WMW",
+          "res": {
+            "s": [
+              7,
+              3
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "bo-bassett",
+          "b": "darrion-caldwell",
+          "div": "FW",
+          "res": {
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2025-11-29",
+      "head": "Mendes vs. Chandler",
+      "id": "raf03",
+      "loc": "Chicago, Illinois, U.S.",
+      "name": "RAF 03",
+      "num": 3,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf03",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_03"
+      },
+      "venue": "Wintrust Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "wyatt-hendrickson",
+          "b": "mason-parris",
+          "div": "HW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              2
+            ],
+            "w": "a"
+          },
+          "title": "RAF Heavyweight Championship"
+        },
+        {
+          "a": "pat-downey",
+          "b": "yoel-romero",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "w": "b"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "david-carr",
+          "b": "belal-muhammad",
+          "div": "CATCH",
+          "lbs": 185,
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "alara-boyd",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "mahamedkhabib-kadzimahamadeau",
+          "b": "dustin-plott",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              7
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "evan-wick",
+          "b": "dean-hamiti",
+          "div": "MW",
+          "res": {
+            "w": "b"
+          },
+          "title": "RAF Middleweight Championship"
+        },
+        {
+          "a": "zahid-valencia",
+          "b": "parker-keckeisen",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              2
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "jacob-cardenas",
+          "b": "trent-hidlay",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              3
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "jason-nolf",
+          "b": "andy-varela",
+          "div": "WW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2025-12-20",
+      "head": "Hendrickson vs. Parris",
+      "id": "raf04",
+      "loc": "Fishers, Indiana, U.S.",
+      "name": "RAF 04",
+      "num": 4,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf04",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_04"
+      },
+      "venue": "Fishers Event Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "colby-covington",
+          "b": "luke-rockhold",
+          "div": "CRW",
+          "res": {
+            "m": "tf",
+            "s": [
+              12,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "yoel-romero",
+          "b": "stephen-buchanan",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "kyle-dake",
+          "b": "mahamedkhabib-kadzimahamadeau",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              7
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "jordan-oliver",
+          "b": "real-woods",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              3,
+              3
+            ],
+            "w": "a"
+          },
+          "title": "RAF Featherweight Championship"
+        },
+        {
+          "a": "nathan-tomasello",
+          "b": "austin-desanto",
+          "div": "BW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              1
+            ],
+            "w": "b"
+          },
+          "title": "RAF Bantamweight Championship"
+        },
+        {
+          "a": "pat-lugo",
+          "b": "johnni-dijulius",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "mugzy",
+          "b": "georgio-poullas",
+          "div": "OPEN",
+          "res": {
+            "m": "tf",
+            "w": "b"
+          }
+        },
+        {
+          "a": "zahid-valencia",
+          "b": "nate-jackson",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              4,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "lance-palmer",
+          "b": "arman-tsarukyan",
+          "div": "LW",
+          "lbs": 170,
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "bo-bassett",
+          "b": "cayden-henschel",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "s": [
+              14,
+              4
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "mostafa-elders",
+          "b": "steve-mocco",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              1
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-01-10",
+      "head": "Covington vs. Rockhold",
+      "id": "raf05",
+      "loc": "Miami, Florida, U.S.",
+      "name": "RAF 05",
+      "num": 5,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf05",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_05"
+      },
+      "venue": "Amerant Bank Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "henry-cejudo",
+          "b": "urijah-faber",
+          "div": "LW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "arman-tsarukyan",
+          "b": "georgio-poullas",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "w": "a"
+          }
+        },
+        {
+          "a": "david-carr",
+          "b": "bubba-jenkins",
+          "div": "WW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              2
+            ],
+            "w": "a"
+          },
+          "title": "RAF Welterweight Championship"
+        },
+        {
+          "a": "andrew-alirez",
+          "b": "bryce-meredith",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "stephen-buchanan",
+          "b": "givi-matcharashvili",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              3,
+              3
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "lucia-yepez",
+          "b": "everest-leydecker",
+          "div": "WLW",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "tajmuraz-salkazanov",
+          "b": "keegan-otoole",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "mahamedkhabib-kadzimahamadeau",
+          "b": "evan-wick",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              2
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "zahid-valencia",
+          "b": "mahmoud-sebie",
+          "div": "CRW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "aljamain-sterling",
+          "b": "benson-henderson",
+          "div": "MW",
+          "lbs": 170,
+          "res": {
+            "w": "a"
+          }
+        },
+        {
+          "a": "jordan-oliver",
+          "b": "beau-bartlett",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "clay-guida",
+          "b": "mugzy",
+          "div": "WW",
+          "res": {
+            "m": "tf",
+            "w": "b"
+          }
+        }
+      ],
+      "date": "2026-02-28",
+      "head": "Cejudo vs. Faber",
+      "id": "raf06",
+      "loc": "Tempe, Arizona, U.S.",
+      "name": "RAF 06",
+      "num": 6,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf06",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_06"
+      },
+      "venue": "Mullett Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "arman-tsarukyan",
+          "b": "georgio-poullas",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "colby-covington",
+          "b": "dillon-danis",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              14,
+              4
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kyle-dake",
+          "b": "parker-keckeisen",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              1
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "akhmed-tazhudinov",
+          "b": "kyle-snyder",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              3,
+              3
+            ],
+            "w": "b"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "milana-dudieva",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "wyatt-hendrickson",
+          "b": "trent-hillger",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              2
+            ],
+            "w": "a"
+          },
+          "title": "RAF Heavyweight Championship"
+        },
+        {
+          "a": "bo-bassett",
+          "b": "vladimer-khinchegashvili",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "khidir-saipudinov",
+          "b": "aeoden-sinclair",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              4
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "david-mistulov",
+          "b": "jason-nolf",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "pat-downey",
+          "b": "trent-hidlay",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "s": [
+              12,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "johnni-dijulius",
+          "b": "conor-beebe",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              6
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-03-28",
+      "head": "Tsarukyan vs. Poullas",
+      "id": "raf07",
+      "loc": "Tampa, Florida, U.S.",
+      "name": "RAF 07",
+      "num": 7,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf07",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_07"
+      },
+      "venue": "Yuengling Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "arman-tsarukyan",
+          "b": "urijah-faber",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              1
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kyle-snyder",
+          "b": "rizabek-aitmukhan",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              12,
+              6
+            ],
+            "w": "a"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "zahid-valencia",
+          "b": "aeoden-sinclair",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "anthony-cassioppi",
+          "b": "shamil-sharipov",
+          "div": "HW",
+          "res": {
+            "w": "b"
+          }
+        },
+        {
+          "a": "helen-maroulis",
+          "b": "alexis-janiak",
+          "div": "WBW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Bantamweight Championship"
+        },
+        {
+          "a": "real-woods",
+          "b": "anthony-ashnault",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "jason-nolf",
+          "b": "joey-blaze",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "vladimer-khinchegashvili",
+          "b": "johnni-dijulius",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "lance-palmer",
+          "b": "cayden-henschel",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              3,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "jordan-oliver",
+          "b": "mike-vanbrill",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "darian-cruz",
+          "b": "lucas-byrd",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              2,
+              2
+            ],
+            "w": "b"
+          }
+        }
+      ],
+      "date": "2026-04-18",
+      "head": "Tsarukyan vs. Faber",
+      "id": "raf08",
+      "loc": "Philadelphia, Pennsylvania, U.S.",
+      "name": "RAF 08",
+      "num": 8,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf08",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_08"
+      },
+      "venue": "Liacouras Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "gable-steveson",
+          "b": "alexandr-romanov",
+          "div": "HW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "main"
+        },
+        {
+          "a": "colby-covington",
+          "b": "chris-weidman",
+          "div": "CATCH",
+          "lbs": 200,
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              4
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "kyle-snyder",
+          "b": "givi-matcharashvili",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "merab-dvalishvili",
+          "b": "frankie-edgar",
+          "div": "LW",
+          "res": {
+            "m": "tf",
+            "s": [
+              12,
+              1
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "real-woods",
+          "b": "ibragim-ilyasov",
+          "div": "FW",
+          "res": {
+            "w": "a"
+          },
+          "title": "RAF Featherweight Championship"
+        },
+        {
+          "a": "jason-nolf",
+          "b": "christopher-minto",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "w": "a"
+          }
+        },
+        {
+          "a": "parker-keckeisen",
+          "b": "georgios-kougioumtsidis",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "zain-retherford",
+          "b": "antrell-taylor",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "bajrang-punia",
+          "b": "ridge-lovett",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              13,
+              8
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "lucia-yepez",
+          "b": "cameron-guerin",
+          "div": "CATCH",
+          "lbs": 120,
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "arman-tsarukyan",
+          "b": "mugzy",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              16,
+              5
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-05-30",
+      "head": "Steveson vs. Romanov",
+      "id": "raf09",
+      "loc": "Dallas, Texas, U.S.",
+      "name": "RAF 09",
+      "num": 9,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf09",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_09"
+      },
+      "venue": "College Park Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "khamzat-chimaev",
+          "b": "dillon-danis",
+          "div": "CATCH",
+          "lbs": 205,
+          "res": {
+            "w": "a"
+          },
+          "slot": "main"
+        },
+        {
+          "a": "arman-tsarukyan",
+          "b": "tony-ferguson",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "lance-palmer",
+          "b": "aaron-pico",
+          "div": "LW",
+          "res": {
+            "m": "tf",
+            "s": [
+              12,
+              1
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "lucia-yepez",
+          "b": "kendra-ryan",
+          "div": "WSW",
+          "res": {
+            "m": "tf",
+            "w": "a"
+          },
+          "title": "RAF Women's Strawweight Championship"
+        },
+        {
+          "a": "austin-desanto",
+          "b": "reineri-ortega",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "w": "a"
+          },
+          "title": "RAF Bantamweight Championship"
+        },
+        {
+          "a": "hayden-zillmer",
+          "b": "rizabek-aitmukhan",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              4
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "sebastian-rivera",
+          "b": "haji-aliyev",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "keegan-otoole",
+          "b": "bekzod-abdurakhmonov",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              6
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "andrew-alirez",
+          "b": "jaydin-eierman",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "shamil-sharipov",
+          "b": "yonger-bastida",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "arsen-harutyunyan",
+          "b": "caleb-smith",
+          "div": "BW",
+          "res": {
+            "m": "tf",
+            "s": [
+              14,
+              4
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-06-13",
+      "head": "Chimaev vs. Danis",
+      "id": "raf10",
+      "loc": "St. Louis, Missouri, U.S.",
+      "name": "RAF 10",
+      "num": 10,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf10",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_10"
+      },
+      "venue": "Chaifetz Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "kyle-snyder",
+          "b": "abdulrashid-sadulaev",
+          "div": "LHW",
+          "res": {
+            "m": "fall",
+            "p": 3,
+            "w": "a"
+          },
+          "slot": "main",
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "merab-dvalishvili",
+          "b": "henry-cejudo",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              8
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "kyle-dake",
+          "b": "vladimeri-gamkrelidze",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              2,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "vladimer-khinchegashvili",
+          "b": "conor-beebe",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "enazar-akhmataliev",
+          "b": "zain-retherford",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              3,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "zach-elam",
+          "b": "givi-matcharashvili",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              3
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "geno-petriashvili",
+          "b": "jake-varner",
+          "div": "HW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "helen-maroulis",
+          "b": "anhelina-lysak",
+          "div": "WBW",
+          "res": {
+            "m": "fall",
+            "p": 3,
+            "w": "a"
+          },
+          "title": "RAF Women's Bantamweight Championship"
+        },
+        {
+          "a": "jarrett-jacques",
+          "b": "razambek-zhamalov",
+          "div": "CATCH",
+          "res": {
+            "m": "dec",
+            "s": [
+              3,
+              2
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "anastasia-nichita",
+          "b": "sangeeta-phogat",
+          "div": "WBW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              6
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "brock-hardy",
+          "b": "alibeg-alibegov",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "arman-tsarukyan",
+          "b": "kuat-khamitov",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-07-11",
+      "head": "Dvalishvili vs. Cejudo",
+      "id": "raf-georgia",
+      "loc": "Tbilisi, Georgia",
+      "name": "RAF Georgia",
+      "num": 11,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf-georgia",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_Georgia"
+      },
+      "venue": "Tbilisi Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "arman-tsarukyan",
+          "b": "colby-covington",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "w": "b"
+          },
+          "slot": "main",
+          "title": "RAF Cruiserweight Crossover Championship"
+        },
+        {
+          "a": "ben-askren",
+          "b": "belal-muhammad",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "w": "b"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "clay-guida",
+          "b": "frankie-edgar",
+          "div": "CATCH",
+          "lbs": 159,
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              1
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "keegan-otoole",
+          "b": "christopher-minto",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              14,
+              9
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "adeline-gray",
+          "b": "skylar-grote",
+          "div": "WWW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "arsen-harutyunyan",
+          "b": "ben-davino",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "trent-hidlay",
+          "b": "magomedkhan-magomedov",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "aeoden-sinclair",
+          "b": "magomed-ramazanov",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "w": "b"
+          }
+        },
+        {
+          "a": "pat-downey",
+          "b": "zac-braunagel",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "s": [
+              12,
+              2
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "anthony-cassioppi",
+          "b": "mostafa-elders",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "michael-caliendo",
+          "b": "mirzo-khayitov",
+          "div": "WW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "lucia-yepez",
+          "b": "felicity-taylor",
+          "div": "WSW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Strawweight Championship"
+        }
+      ],
+      "date": "2026-07-18",
+      "head": "Tsarukyan vs. Covington",
+      "id": "raf11",
+      "loc": "Milwaukee, Wisconsin, U.S.",
+      "name": "RAF 11",
+      "num": 12,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf11",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_11"
+      },
+      "venue": "UW–Milwaukee Panther Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "merab-dvalishvili",
+          "b": "henry-cejudo",
+          "div": "LW",
+          "res": {
+            "m": "fall",
+            "p": 1,
+            "w": "b"
+          },
+          "slot": "main",
+          "title": "RAF Lightweight Crossover Championship"
+        },
+        {
+          "a": "jordan-burroughs",
+          "b": "sean-brady",
+          "div": "CRW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "gable-steveson",
+          "b": "anthony-cassioppi",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "reese-larramendy",
+          "div": "CATCH",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "bo-nickal",
+          "b": "max-mcenelly",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "w": "b"
+          }
+        },
+        {
+          "a": "evan-wick",
+          "b": "jason-nolf",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "s": [
+              11,
+              1
+            ],
+            "w": "b"
+          },
+          "title": "RAF Middleweight Championship"
+        },
+        {
+          "a": "vladimer-khinchegashvili",
+          "b": "jesse-mendez",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              2
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "david-carr",
+          "b": "tajmuraz-salkazanov",
+          "div": "WW",
+          "res": {
+            "m": "dec",
+            "w": "a"
+          },
+          "title": "RAF Welterweight Championship"
+        },
+        {
+          "a": "johnni-dijulius",
+          "b": "asu-almabayev",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "mahamedkhabib-kadzimahamadeau",
+          "b": "will",
+          "div": "MW",
+          "res": {
+            "m": "inj",
+            "s": [
+              7,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "tyron-woodley",
+          "b": "joaquin-buckley",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              14,
+              8
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "masanosuke-ono",
+          "b": "ben-davino",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              4,
+              0
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-08-22",
+      "head": "Dvalishvili vs. Cejudo 2",
+      "id": "raf12",
+      "loc": "Cleveland, Ohio, U.S.",
+      "name": "RAF 12",
+      "num": 13,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf12",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_12"
+      },
+      "venue": "Rocket Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "khamzat-chimaev",
+          "b": "tyron-woodley",
+          "div": "CATCH",
+          "res": {
+            "m": "fall",
+            "p": 1,
+            "w": "a"
+          },
+          "slot": "main"
+        },
+        {
+          "a": "abdulrashid-sadulaev",
+          "b": "zac-braunagel",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              6
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "zahid-valencia",
+          "b": "kadiev",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "sharaputdin-magomedov",
+          "b": "neiman-gracie",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              3
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kyle-snyder",
+          "b": "akhmed-tazhudinov",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              5
+            ],
+            "w": "a"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "kyle-dake",
+          "b": "mahamedkhabib-kadzimahamadeau",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              6
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "jordan-burroughs",
+          "b": "magomed-kurbanaliev",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "p": 3,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "vusala-parfianovich",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "bo-nickal",
+          "b": "shirvani-muradov",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              8
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "jason-nolf",
+          "b": "ismail-khaniev",
+          "div": "CATCH",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "anatoly-malykhin",
+          "b": "rahmani",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              3
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "raisov",
+          "b": "piraev",
+          "div": "MW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              12,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "vito-arujau",
+          "b": "soslan-ramonov",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "p": 3,
+            "s": [
+              13,
+              3
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-09-05",
+      "head": "Chimaev vs. Woodley",
+      "id": "raf-moscow",
+      "loc": "Moscow, Russia",
+      "name": "RAF Moscow",
+      "num": 14,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf-moscow",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_Moscow"
+      },
+      "venue": "Mytishchi Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "colby-covington",
+          "b": "belal-muhammad",
+          "div": "CRWX",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "main",
+          "title": "RAF Cruiserweight Crossover Championship"
+        },
+        {
+          "a": "khamzat-chimaev",
+          "b": "gilbert-burns",
+          "div": "CATCHX",
+          "res": {
+            "m": "tf",
+            "s": [
+              15,
+              4
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "diana-avsaragova",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              12,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "austin-desanto",
+          "b": "arsen-harutyunyan",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              3
+            ],
+            "w": "b"
+          },
+          "title": "RAF Bantamweight Championship"
+        },
+        {
+          "a": "michael-caliendo",
+          "b": "timur-bizhoev",
+          "div": "WW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              4
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "luke-rockhold",
+          "b": "joe-pyfer",
+          "div": "LHWX",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              14,
+              3
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "jason-nolf",
+          "b": "julian-ramirez",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              6
+            ],
+            "w": "a"
+          },
+          "title": "RAF Middleweight Championship"
+        },
+        {
+          "a": "georgios-kougioumtsidis",
+          "b": "chance-marsteller",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              6
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "bryce-meredith",
+          "b": "movlid-khaybulaev",
+          "div": "WW",
+          "res": {
+            "m": "dec",
+            "s": [
+              17,
+              13
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "johnni-dijulius",
+          "b": "cayden-henschel",
+          "div": "FWX",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              2
+            ],
+            "w": "b"
+          },
+          "title": "RAF Featherweight Crossover Championship"
+        },
+        {
+          "a": "haji-aliyev",
+          "b": "jacori-teemer",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              6
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "cesar-alvan",
+          "b": "jeremiah-moody",
+          "div": "MW",
+          "res": {
+            "m": "fall",
+            "w": "a"
+          }
+        },
+        {
+          "a": "mugzy",
+          "b": "real-tarzann",
+          "div": "CATCHX",
+          "res": {
+            "m": "fall",
+            "p": 2,
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-09-18",
+      "head": "Covington vs Muhammad",
+      "id": "raf13",
+      "loc": "Miami, Florida, U.S.",
+      "name": "RAF 13",
+      "num": 15,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf13",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_13"
+      },
+      "venue": "Watsco Center"
+    },
+    {
+      "bouts": [
+        {
+          "a": "arman-tsarukyan",
+          "b": "dillon-danis",
+          "div": "MWX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "main",
+          "title": "RAF Middleweight Crossover Championship"
+        },
+        {
+          "a": "khamzat-chimaev",
+          "b": "robbie-lawler",
+          "div": "CATCHX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "lucia-yepez",
+          "b": "sarah-hildebrandt",
+          "div": "WSW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              7
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Strawweight Championship"
+        },
+        {
+          "a": "sebastian-rivera",
+          "b": "vito-arujau",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              11
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "jordan-burroughs",
+          "b": "michael-caliendo",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              7,
+              5
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "ridge-lovett",
+          "b": "jordan-oliver",
+          "div": "LW",
+          "res": {
+            "m": "tf",
+            "s": [
+              13,
+              2
+            ],
+            "w": "a"
+          },
+          "title": "RAF Lightweight Championship"
+        },
+        {
+          "a": "yonger-bastida",
+          "b": "zach-elam",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              1
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "mekhi-lewis",
+          "b": "akhmed-gadzhimagomedov",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              4
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "bella-mir",
+          "b": "hope-chase",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "pat-downey",
+          "b": "magomed-magomedkerimov",
+          "div": "CATCHX",
+          "res": {
+            "m": "fall",
+            "p": 2,
+            "w": "a"
+          }
+        },
+        {
+          "a": "brendan-allen",
+          "b": "alexander-shlemenko-c7t0u",
+          "div": "CRWX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "juan-archuleta",
+          "b": "dylan-ragusin",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "b"
+          }
+        }
+      ],
+      "date": "2026-10-23",
+      "head": "Tsarukyan vs. Danis",
+      "id": "raf14",
+      "loc": "Las Vegas, Nevada, U.S.",
+      "name": "RAF 14",
+      "num": 16,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf14",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_14"
+      },
+      "venue": "Fontainebleau Las Vegas"
+    },
+    {
+      "bouts": [
+        {
+          "a": "khamzat-chimaev",
+          "b": "chris-weidman",
+          "div": "LHWX",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "main",
+          "title": "RAF Light Heavyweight Crossover Championship"
+        },
+        {
+          "a": "arman-tsarukyan",
+          "b": "neiman-gracie",
+          "div": "CATCHX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "zabit-magomedsharipov",
+          "b": "giga-chikadze",
+          "div": "CATCHX",
+          "res": {
+            "m": "fall",
+            "p": 2,
+            "w": "a"
+          }
+        },
+        {
+          "a": "abdulrashid-sadulaev",
+          "b": "dauren-kurugliev",
+          "div": "LHW",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              5
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kyle-dake",
+          "b": "arslan-begenjov",
+          "div": "CRW",
+          "res": {
+            "m": "tf",
+            "p": 3,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "urijah-faber",
+          "b": "saba-lazishvili",
+          "div": "CATCHX",
+          "res": {
+            "m": "dec",
+            "s": [
+              12,
+              7
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "jordan-burroughs",
+          "b": "azamat-nurykau",
+          "div": "MW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kyle-snyder",
+          "b": "shamil-erdogan",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "p": 3,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Light Heavyweight Championship"
+        },
+        {
+          "a": "murtaza-talha",
+          "b": "osama-elsaidy",
+          "div": "LHWX",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              4
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "diana-avsaragova",
+          "b": "julianna-pena",
+          "div": "WMWX",
+          "res": {
+            "m": "fall",
+            "p": 1,
+            "w": "a"
+          }
+        },
+        {
+          "a": "merab-dvalishvili",
+          "b": "marlon-moraes",
+          "div": "CATCHX",
+          "res": {
+            "m": "fall",
+            "p": 1,
+            "w": "a"
+          }
+        },
+        {
+          "a": "zahid-valencia",
+          "b": "khidir-saipudinov",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              4,
+              2
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "bella-mir",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        }
+      ],
+      "date": "2026-11-14",
+      "head": "Chimaev vs. Weidman",
+      "id": "raf-abu-dhabi",
+      "loc": "Abu Dhabi, United Arab Emirates",
+      "name": "RAF Abu Dhabi",
+      "num": 17,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf-abu-dhabi",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_Abu_Dhabi"
+      },
+      "venue": "Etihad Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "henry-cejudo",
+          "b": "song-yadong",
+          "div": "LWX",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "main",
+          "title": "RAF Lightweight Crossover Championship"
+        },
+        {
+          "a": "arman-tsarukyan",
+          "b": "anthony-pettis",
+          "div": "MWX",
+          "res": {
+            "w": "a"
+          },
+          "slot": "co",
+          "title": "RAF Middleweight Crossover Championship"
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "alexis-gomez",
+          "div": "WMW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              12,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "real-woods",
+          "b": "sebastian-rivera",
+          "div": "FW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              12,
+              2
+            ],
+            "w": "a"
+          },
+          "title": "RAF Featherweight Championship"
+        },
+        {
+          "a": "anthony-pettis-4d952",
+          "b": "cody-garbrandt",
+          "div": "FWX",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              11,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "roman-bravo-young-20110",
+          "b": "matt-ramos",
+          "div": "BW",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              6
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "chance-marsteller",
+          "b": "akhmed-usmanov",
+          "div": "CRW",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              1
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "clay-guida",
+          "b": "lucas-valente",
+          "div": "LWX",
+          "res": {
+            "m": "dec",
+            "s": [
+              11,
+              5
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "michael-caliendo",
+          "b": "cesar-alvan",
+          "div": "WW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          },
+          "title": "RAF Welterweight Championship"
+        },
+        {
+          "a": "geno-petriashvili",
+          "b": "yonger-bastida",
+          "div": "HW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "haley-augello",
+          "b": "miranda-maverick",
+          "div": "WBWX",
+          "res": {
+            "m": "dec",
+            "s": [
+              10,
+              6
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "cayden-henschel",
+          "b": "conor-beebe",
+          "div": "FWX",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              15,
+              4
+            ],
+            "w": "a"
+          },
+          "title": "RAF Featherweight Crossover Championship"
+        },
+        {
+          "a": "danny-sabatello",
+          "b": "jacob-schultz",
+          "div": "LWX",
+          "res": {
+            "m": "dec",
+            "s": [
+              12,
+              4
+            ],
+            "w": "a"
+          }
+        }
+      ],
+      "date": "2026-11-28",
+      "head": "Cejudo vs. Song",
+      "id": "raf15",
+      "loc": "Chicago, Illinois, U.S.",
+      "name": "RAF 15",
+      "num": 18,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf15",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_15"
+      },
+      "venue": "Now Arena"
+    },
+    {
+      "bouts": [
+        {
+          "a": "khamzat-chimaev",
+          "b": "rashad-evans",
+          "div": "LHWX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "a"
+          },
+          "slot": "main",
+          "title": "RAF Light Heavyweight Crossover Championship"
+        },
+        {
+          "a": "bo-nickal",
+          "b": "yoel-romero",
+          "div": "CATCHX",
+          "res": {
+            "m": "dec",
+            "s": [
+              9,
+              1
+            ],
+            "w": "a"
+          },
+          "slot": "co"
+        },
+        {
+          "a": "merab-dvalishvili",
+          "b": "kenzo-biyong",
+          "div": "LWX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "real-woods",
+          "b": "vito-arujau",
+          "div": "FW",
+          "res": {
+            "m": "dec",
+            "s": [
+              6,
+              2
+            ],
+            "w": "a"
+          },
+          "title": "RAF Featherweight Championship"
+        },
+        {
+          "a": "abdulrashid-sadulaev",
+          "b": "trent-hidlay",
+          "div": "LHW",
+          "res": {
+            "m": "tf",
+            "p": 3,
+            "s": [
+              11,
+              1
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "sean-o-malley",
+          "b": "marlon-moraes",
+          "div": "LWX",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              7
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "zain-retherford",
+          "b": "shamil-mamedov",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              5,
+              4
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "wyatt-hendrickson",
+          "b": "geno-petriashvili",
+          "div": "HW",
+          "res": {
+            "m": "fall",
+            "p": 3,
+            "w": "b"
+          },
+          "title": "RAF Heavyweight Championship"
+        },
+        {
+          "a": "jimmie-rivera",
+          "b": "raul-rosas-jr",
+          "div": "LWX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              10,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "christopher-michael-foca-mejia",
+          "b": "magomed-ramazanov",
+          "div": "CRW",
+          "res": {
+            "m": "tf",
+            "p": 2,
+            "s": [
+              11,
+              0
+            ],
+            "w": "b"
+          }
+        },
+        {
+          "a": "quincy-monday",
+          "b": "david-baev",
+          "div": "WW",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              11,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "jayden-james",
+          "b": "tajmuraz-salkazanov",
+          "div": "CATCH",
+          "res": {
+            "m": "dec",
+            "s": [
+              8,
+              0
+            ],
+            "w": "a"
+          }
+        },
+        {
+          "a": "ridge-lovett",
+          "b": "jacori-teemer",
+          "div": "LW",
+          "res": {
+            "m": "dec",
+            "s": [
+              15,
+              9
+            ],
+            "w": "a"
+          },
+          "title": "RAF Lightweight Championship"
+        },
+        {
+          "a": "aljamain-sterling",
+          "b": "juan-archuleta",
+          "div": "CATCHX",
+          "res": {
+            "m": "tf",
+            "p": 1,
+            "s": [
+              11,
+              0
+            ],
+            "w": "b"
+          }
+        }
+      ],
+      "date": "2026-12-19",
+      "head": "Chimaev vs. Evans",
+      "id": "raf16",
+      "loc": "Uniondale, New York, U.S.",
+      "name": "RAF 16",
+      "num": 19,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf16",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_16"
+      },
+      "venue": "Nassau Coliseum"
+    },
+    {
+      "bouts": [
+        {
+          "a": "arman-tsarukyan",
+          "b": "henry-cejudo",
+          "div": "CATCHX",
+          "lbs": 168,
+          "slot": "main"
+        },
+        {
+          "a": "wyatt-hendrickson",
+          "b": "kyle-snyder",
+          "div": "HW",
+          "slot": "co",
+          "src": "https://www.on3.com/pro/news/kyle-snyder-moves-up-to-heavyweight-will-wrestle-wyatt-hendrickson-at-raf-17/"
+        },
+        {
+          "a": "parker-keckeisen",
+          "b": "levi-haines",
+          "div": "CRW"
+        },
+        {
+          "a": "thomas-gilman",
+          "b": "zelimkhan-abakarov",
+          "div": "BW"
+        },
+        {
+          "a": "kyle-dake",
+          "b": "abubakr-abakarov",
+          "div": "CRW",
+          "title": "RAF Cruiserweight Championship"
+        },
+        {
+          "a": "johnni-dijulius",
+          "b": "darrion-caldwell",
+          "div": "FWX"
+        },
+        {
+          "a": "chris-weidman",
+          "b": "brendan-allen",
+          "div": "CATCHX"
+        },
+        {
+          "a": "lucia-yepez",
+          "b": "victoria-anthony",
+          "div": "WSW",
+          "title": "RAF Women's Strawweight Championship"
+        },
+        {
+          "a": "abdulrashid-sadulaev",
+          "b": "stephen-buchanan",
+          "div": "LHW"
+        },
+        {
+          "a": "umar-nurmagomedov",
+          "b": "farid-basharat",
+          "div": "LWX"
+        },
+        {
+          "a": "austin-oconnor",
+          "b": "pat-lugo",
+          "div": "LW"
+        },
+        {
+          "a": "tommy-mcmillen",
+          "b": "tony-ferguson",
+          "div": "CATCHX"
+        }
+      ],
+      "date": "2027-01-23",
+      "head": "Tsarukyan vs. Cejudo",
+      "id": "raf17",
+      "loc": "Charlotte, North Carolina, U.S.",
+      "name": "RAF 17",
+      "num": 20,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf17",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_17"
+      },
+      "venue": "Bojangles Coliseum"
+    },
+    {
+      "bouts": [
+        {
+          "a": "merab-dvalishvili",
+          "b": "demetrious-johnson",
+          "div": "LWX",
+          "slot": "main"
+        },
+        {
+          "a": "ciryl-gane",
+          "b": "cain-velasquez",
+          "div": "HWX",
+          "slot": "co"
+        },
+        {
+          "a": "julianna-pena",
+          "b": "cris-cyborg",
+          "div": "WCATCHX"
+        },
+        {
+          "a": "kennedy-blades",
+          "b": "aspen-ladd",
+          "div": "WMW",
+          "title": "RAF Women's Middleweight Championship"
+        }
+      ],
+      "date": "2027-02-13",
+      "head": "Dvalishvili vs. Johnson",
+      "id": "raf18",
+      "loc": "Fresno, California, U.S.",
+      "name": "RAF 18",
+      "num": 21,
+      "src": {
+        "off": "https://www.realamericanfreestyle.com/events/raf18",
+        "wiki": "https://en.wikipedia.org/wiki/RAF_18"
+      },
+      "venue": "Save Mart Center"
+    },
+    {
+      "bouts": [],
+      "id": "raf-times-square",
+      "loc": "New York, New York, U.S.",
+      "name": "RAF Times Square",
+      "season": {
+        "en": "Summer 2027",
+        "ru": "Лето 2027"
+      },
+      "src": {
+        "news": "https://www.fightful.com/wrestling/megan-bayne-set-for-2027-jersey-j-cup-raf-coming-to-times-square-more-fight-size/",
+        "off": "https://www.realamericanfreestyle.com/events/raf-times-square"
+      },
+      "venue": "Times Square"
+    }
+  ],
+  "sources": [
+    {
+      "name": "realamericanfreestyle.com",
+      "url": "https://www.realamericanfreestyle.com/"
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Real_American_Freestyle"
+    }
+  ],
+  "updatedAt": "2026-12-28",
+  "version": 1,
+  "wrestlers": {
+    "aaron-pico": {
+      "cc": "USA",
+      "name": "Aaron Pico",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Аарон Пико"
+    },
+    "abdulrashid-sadulaev": {
+      "cc": "RUS",
+      "name": "Abdulrashid Sadulaev",
+      "rec": [
+        3,
+        1
+      ],
+      "ru": "Абдулрашид Садулаев"
+    },
+    "abubakr-abakarov": {
+      "cc": "AZE",
+      "name": "Abubakr Abakarov",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Абубакр Абакаров"
+    },
+    "adeline-gray": {
+      "cc": "USA",
+      "name": "Adeline Gray",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Аделайн Грей"
+    },
+    "aeoden-sinclair": {
+      "cc": "USA",
+      "name": "Aeoden Sinclair",
+      "rec": [
+        1,
+        2
+      ]
+    },
+    "akhmed-gadzhimagomedov": {
+      "cc": "RUS",
+      "name": "Akhmed Gadzhimagomedov",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Ахмед Гаджимагомедов"
+    },
+    "akhmed-tazhudinov": {
+      "cc": "BHR",
+      "name": "Akhmed Tazhudinov",
+      "rec": [
+        1,
+        2
+      ],
+      "ru": "Ахмед Тажудинов"
+    },
+    "akhmed-usmanov": {
+      "cc": "RUS",
+      "name": "Akhmed Usmanov",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Ахмед Усманов"
+    },
+    "alara-boyd": {
+      "cc": "USA",
+      "name": "Alara Boyd",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "alejandra-rivera": {
+      "cc": "MEX",
+      "name": "Alejandra Rivera",
+      "rec": [
+        1,
+        1
+      ],
+      "w": 1
+    },
+    "alexander-shlemenko-c7t0u": {
+      "cc": "RUS",
+      "name": "Alexander Shlemenko",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Александр Шлеменко"
+    },
+    "alexandr-romanov": {
+      "cc": "MDA",
+      "name": "Alexandr Romanov",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Александр Романов"
+    },
+    "alexis-gomez": {
+      "cc": "MEX",
+      "name": "Alexis Gomez",
+      "rec": [
+        1,
+        1
+      ],
+      "w": 1
+    },
+    "alexis-janiak": {
+      "cc": "USA",
+      "name": "Alexis Janiak",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "alibeg-alibegov": {
+      "cc": "BHR",
+      "name": "Alibeg Alibegov",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "aljamain-sterling": {
+      "cc": "USA",
+      "name": "Aljamain Sterling",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Алджамейн Стерлинг"
+    },
+    "amr-reda": {
+      "cc": "EGY",
+      "name": "Amr Reda",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Амр Реда Хуссен"
+    },
+    "anastasia-nichita": {
+      "cc": "MDA",
+      "name": "Anastasia Nichita",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Анастасия Никита",
+      "w": 1
+    },
+    "anatoly-malykhin": {
+      "cc": "RUS",
+      "name": "Anatoly Malykhin",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Анатолий Малыхин"
+    },
+    "andrew-alirez": {
+      "cc": "USA",
+      "name": "Andrew Alirez",
+      "rec": [
+        2,
+        0
+      ]
+    },
+    "andrii-yatsenko": {
+      "cc": "UKR",
+      "name": "Andrii Yatsenko",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Андрей Яценко"
+    },
+    "andy-varela": {
+      "cc": "USA",
+      "name": "Andy Varela",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "anhelina-lysak": {
+      "name": "Anhelina Lysak",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Ангелина Лысак",
+      "w": 1
+    },
+    "anthony-ashnault": {
+      "cc": "USA",
+      "name": "Anthony Ashnault",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "anthony-cassioppi": {
+      "cc": "USA",
+      "name": "Anthony Cassioppi",
+      "rec": [
+        1,
+        3
+      ]
+    },
+    "anthony-pettis": {
+      "cc": "USA",
+      "name": "Anthony Pettis",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Энтони Петтис"
+    },
+    "anthony-pettis-4d952": {
+      "cc": "USA",
+      "name": "Sergio Pettis",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Серхио Петтис"
+    },
+    "antrell-taylor": {
+      "cc": "USA",
+      "name": "Antrell Taylor",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "arman-tsarukyan": {
+      "cc": "ARM",
+      "name": "Arman Tsarukyan",
+      "rec": [
+        10,
+        1
+      ],
+      "ru": "Арман Царукян"
+    },
+    "arsen-harutyunyan": {
+      "cc": "ARM",
+      "name": "Arsen Harutyunyan",
+      "rec": [
+        3,
+        0
+      ],
+      "ru": "Арсен Арутюнян"
+    },
+    "arslan-begenjov": {
+      "cc": "TKM",
+      "name": "Alp Arslan Begenjov",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "aspen-ladd": {
+      "cc": "USA",
+      "name": "Aspen Ladd",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Аспен Лэдд",
+      "w": 1
+    },
+    "asu-almabayev": {
+      "cc": "KAZ",
+      "name": "Asu Almabayev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Асу Абайулы Алмабаев"
+    },
+    "austin-desanto": {
+      "cc": "USA",
+      "name": "Austin Desanto",
+      "rec": [
+        3,
+        1
+      ]
+    },
+    "austin-gomez": {
+      "cc": "MEX",
+      "name": "Austin Gomez",
+      "rec": [
+        2,
+        0
+      ],
+      "ru": "Остин Гомес"
+    },
+    "austin-oconnor": {
+      "cc": "USA",
+      "name": "Austin O'Connor",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "azamat-nurykau": {
+      "cc": "BLR",
+      "name": "Azamat Nurykau",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "bajrang-punia": {
+      "cc": "IND",
+      "name": "Bajrang Punia",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Баджранг Пуния"
+    },
+    "beau-bartlett": {
+      "cc": "USA",
+      "name": "Beau Bartlett",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "bekzod-abdurakhmonov": {
+      "cc": "UZB",
+      "name": "Bekzod Abdurakhmonov",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Бекзод Абдурахмонов"
+    },
+    "belal-muhammad": {
+      "cc": "PSE",
+      "name": "Belal Muhammad",
+      "rec": [
+        1,
+        2
+      ],
+      "ru": "Белал Мухаммад"
+    },
+    "bella-mir": {
+      "cc": "USA",
+      "name": "Bella Mir",
+      "rec": [
+        1,
+        2
+      ],
+      "w": 1
+    },
+    "ben-askren": {
+      "cc": "USA",
+      "name": "Ben Askren",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Бен Аскрен"
+    },
+    "ben-davino": {
+      "cc": "USA",
+      "name": "Ben Davino",
+      "rec": [
+        0,
+        2
+      ]
+    },
+    "benson-henderson": {
+      "cc": "USA",
+      "name": "Benson Henderson",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Бенсон Хендерсон"
+    },
+    "bo-bassett": {
+      "cc": "USA",
+      "name": "Bo Bassett",
+      "rec": [
+        3,
+        0
+      ],
+      "ru": "Бо Бассетт"
+    },
+    "bo-nickal": {
+      "cc": "USA",
+      "name": "Bo Nickal",
+      "rec": [
+        3,
+        1
+      ],
+      "ru": "Бо Никал"
+    },
+    "boris-makoev": {
+      "cc": "SVK",
+      "name": "Boris Makoev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Борис Макоев"
+    },
+    "brendan-allen": {
+      "cc": "USA",
+      "name": "Brendan Allen",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Брендан Аллен"
+    },
+    "brock-hardy": {
+      "cc": "USA",
+      "name": "Brock Hardy",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "bryce-meredith": {
+      "cc": "USA",
+      "name": "Bryce Meredith",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "bubba-jenkins": {
+      "cc": "USA",
+      "name": "Bubba Jenkins",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "cain-velasquez": {
+      "cc": "USA",
+      "name": "Cain Velasquez",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Кейн Веласкес"
+    },
+    "caleb-smith": {
+      "cc": "USA",
+      "name": "Caleb Smith",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "cameron-guerin": {
+      "cc": "USA",
+      "name": "Cameron Guerin",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "carter-starocci": {
+      "cc": "USA",
+      "name": "Carter Starocci",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "cayden-henschel": {
+      "cc": "USA",
+      "name": "Cayden Henschel",
+      "rec": [
+        4,
+        2
+      ]
+    },
+    "cesar-alvan": {
+      "name": "Cesar Alvan",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "chad-mendes": {
+      "cc": "USA",
+      "name": "Chad Mendes",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Чед Мендес"
+    },
+    "chance-marsteller": {
+      "cc": "USA",
+      "name": "Chance Marsteller",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "chris-weidman": {
+      "cc": "USA",
+      "name": "Chris Weidman",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Крис Вайдман"
+    },
+    "christopher-michael-foca-mejia": {
+      "cc": "DOM",
+      "name": "Chris Foca",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "christopher-minto": {
+      "name": "Christopher Minto",
+      "rec": [
+        0,
+        2
+      ]
+    },
+    "ciryl-gane": {
+      "cc": "FRA",
+      "name": "Ciryl Gane",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Сирил Ган"
+    },
+    "clay-guida": {
+      "cc": "USA",
+      "name": "Clay Guida",
+      "rec": [
+        0,
+        4
+      ],
+      "ru": "Клей Гвида"
+    },
+    "cody-garbrandt": {
+      "cc": "USA",
+      "name": "Cody Garbrandt",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Коди Гарбрандт"
+    },
+    "colby-covington": {
+      "cc": "USA",
+      "name": "Colby Covington",
+      "rec": [
+        5,
+        0
+      ],
+      "ru": "Колби Ковингтон"
+    },
+    "conor-beebe": {
+      "cc": "USA",
+      "name": "Conor Beebe",
+      "rec": [
+        0,
+        3
+      ]
+    },
+    "cris-cyborg": {
+      "cc": "BRA",
+      "name": "Cris Cyborg",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Кристиана Жустину",
+      "w": 1
+    },
+    "danny-sabatello": {
+      "cc": "USA",
+      "name": "Danny Sabatello",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "darian-cruz": {
+      "name": "Darian Cruz",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Дариан Круз"
+    },
+    "darrion-caldwell": {
+      "cc": "USA",
+      "name": "Darrion Caldwell",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Дэррион Колдуэлл"
+    },
+    "dauren-kurugliev": {
+      "cc": "GRC",
+      "name": "Dauren Kurugliev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Даурен Куруглиев"
+    },
+    "david-baev": {
+      "cc": "RUS",
+      "name": "David Baev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Давид Баев"
+    },
+    "david-carr": {
+      "cc": "USA",
+      "name": "David Carr",
+      "rec": [
+        4,
+        0
+      ]
+    },
+    "david-mistulov": {
+      "cc": "RUS",
+      "name": "David Mistulov",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "dean-hamiti": {
+      "cc": "USA",
+      "name": "Dean Hamiti",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "demetrious-johnson": {
+      "cc": "USA",
+      "name": "Demetrious Johnson",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Деметриус Джонсон"
+    },
+    "diana-avsaragova": {
+      "cc": "RUS",
+      "name": "Diana Avsaragova",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Диана Авсарагова",
+      "w": 1
+    },
+    "dillon-danis": {
+      "cc": "USA",
+      "name": "Dillon Danis",
+      "rec": [
+        0,
+        3
+      ],
+      "ru": "Диллон Дэнис"
+    },
+    "dustin-plott": {
+      "cc": "USA",
+      "name": "Dustin Plott",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "dylan-ragusin": {
+      "cc": "USA",
+      "name": "Dylan Ragusin",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "enazar-akhmataliev": {
+      "cc": "KGZ",
+      "name": "Ernazar Akhmataliev",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Эрназар Акматалиев"
+    },
+    "evan-wick": {
+      "cc": "USA",
+      "name": "Evan Wick",
+      "rec": [
+        2,
+        2
+      ]
+    },
+    "everest-leydecker": {
+      "cc": "USA",
+      "name": "Everest Leydecker",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "farid-basharat": {
+      "name": "Farid Basharat",
+      "rec": [
+        0,
+        0
+      ]
+    },
+    "felicity-taylor": {
+      "cc": "USA",
+      "name": "Felicity Taylor",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "frankie-edgar": {
+      "cc": "USA",
+      "name": "Frankie Edgar",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Фрэнки Эдгар"
+    },
+    "gable-steveson": {
+      "cc": "USA",
+      "name": "Gable Steveson",
+      "rec": [
+        2,
+        0
+      ],
+      "ru": "Гейбл Стивсон"
+    },
+    "geno-petriashvili": {
+      "cc": "GEO",
+      "name": "Geno Petriashvili",
+      "rec": [
+        3,
+        0
+      ],
+      "ru": "Гено Петриашвили"
+    },
+    "georgio-poullas": {
+      "cc": "USA",
+      "name": "Georgio Poullas",
+      "rec": [
+        1,
+        2
+      ]
+    },
+    "georgios-kougioumtsidis": {
+      "cc": "GRC",
+      "name": "Georgios Kougioumtsidis",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Йоргос Куюмцидис"
+    },
+    "giga-chikadze": {
+      "cc": "GEO",
+      "name": "Giga Chikadze",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Гига Чикадзе"
+    },
+    "gilbert-burns": {
+      "cc": "BRA",
+      "name": "Gilbert Burns",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Гилберт Бёрнс"
+    },
+    "givi-matcharashvili": {
+      "cc": "GEO",
+      "name": "Givi Matcharashvili",
+      "rec": [
+        2,
+        1
+      ],
+      "ru": "Гиви Мачарашвили"
+    },
+    "haji-aliyev": {
+      "cc": "AZE",
+      "name": "Haji Aliyev",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Гаджи Алиев"
+    },
+    "haley-augello": {
+      "cc": "USA",
+      "name": "Haley Augello",
+      "rec": [
+        1,
+        0
+      ],
+      "w": 1
+    },
+    "hayden-zillmer": {
+      "cc": "USA",
+      "name": "Hayden Zillmer",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "helen-maroulis": {
+      "cc": "USA",
+      "name": "Helen Maroulis",
+      "rec": [
+        3,
+        0
+      ],
+      "ru": "Хелен Марулис",
+      "w": 1
+    },
+    "henry-cejudo": {
+      "cc": "USA",
+      "name": "Henry Cejudo",
+      "rec": [
+        3,
+        1
+      ],
+      "ru": "Генри Сехудо"
+    },
+    "holly-holm": {
+      "cc": "USA",
+      "name": "Holly Holm",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Холли Холм",
+      "w": 1
+    },
+    "hope-chase": {
+      "cc": "USA",
+      "name": "Hope Chase",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "ibragim-ilyasov": {
+      "cc": "RUS",
+      "name": "Ibragim Ilyasov",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "ismail-khaniev": {
+      "cc": "RUS",
+      "name": "Ismail Khaniev",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "jacob-cardenas": {
+      "cc": "USA",
+      "name": "Jacob Cardenas",
+      "rec": [
+        0,
+        2
+      ]
+    },
+    "jacob-schultz": {
+      "cc": "USA",
+      "name": "Jacob Schultz",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "jacori-teemer": {
+      "cc": "USA",
+      "name": "Jacori Teemer",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "jake-varner": {
+      "cc": "USA",
+      "name": "Jake Varner",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Джейк Варнер"
+    },
+    "james-green": {
+      "cc": "USA",
+      "name": "James Green",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Джеймс Грин"
+    },
+    "jarrett-jacques": {
+      "cc": "USA",
+      "name": "Jarrett Jacques",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "jason-nolf": {
+      "cc": "USA",
+      "name": "Jason Nolf",
+      "rec": [
+        7,
+        1
+      ],
+      "ru": "Джейсон Нолф"
+    },
+    "jayden-james": {
+      "cc": "USA",
+      "name": "Jayden James",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "jaydin-eierman": {
+      "cc": "USA",
+      "name": "Jaydin Eierman",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "jeremiah-moody": {
+      "cc": "USA",
+      "name": "Jeremiah Moody",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "jesse-mendez": {
+      "cc": "USA",
+      "name": "Jesse Mendez",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "jimmie-rivera": {
+      "cc": "USA",
+      "name": "Jimmie Rivera",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Джимми Ривера"
+    },
+    "joaquin-buckley": {
+      "cc": "USA",
+      "name": "Joaquin Buckley",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Хоакин Бакли"
+    },
+    "joe-pyfer": {
+      "cc": "USA",
+      "name": "Joe Pyfer",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Джо Пайфер"
+    },
+    "joey-blaze": {
+      "cc": "USA",
+      "name": "Joey Blaze",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "johnni-dijulius": {
+      "cc": "USA",
+      "name": "Johnni DiJulius",
+      "rec": [
+        2,
+        3
+      ]
+    },
+    "jordan-burroughs": {
+      "cc": "USA",
+      "name": "Jordan Burroughs",
+      "rec": [
+        3,
+        1
+      ],
+      "ru": "Джордан Барроуз"
+    },
+    "jordan-oliver": {
+      "cc": "USA",
+      "name": "Jordan Oliver",
+      "rec": [
+        4,
+        1
+      ]
+    },
+    "juan-archuleta": {
+      "cc": "USA",
+      "name": "Juan Archuleta",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "julian-ramirez": {
+      "cc": "USA",
+      "name": "Julian Ramirez",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "julianna-pena": {
+      "cc": "USA",
+      "name": "Julianna Peña",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Джулианна Пенья",
+      "w": 1
+    },
+    "kadiev": {
+      "cc": "RUS",
+      "name": "Ibragim Kadiev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Ибрагим Кадиев"
+    },
+    "keegan-otoole": {
+      "cc": "USA",
+      "name": "Keegan O'toole",
+      "rec": [
+        2,
+        1
+      ]
+    },
+    "kendra-ryan": {
+      "cc": "USA",
+      "name": "Kendra Ryan",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "kennedy-blades": {
+      "cc": "USA",
+      "name": "Kennedy Blades",
+      "rec": [
+        8,
+        0
+      ],
+      "ru": "Кеннеди Блейдс",
+      "w": 1
+    },
+    "kenzo-biyong": {
+      "cc": "NLD",
+      "name": "Kenzo Biyong",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "khamzat-chimaev": {
+      "cc": "UAE",
+      "name": "Khamzat Chimaev",
+      "rec": [
+        6,
+        0
+      ],
+      "ru": "Хамзат Чимаев"
+    },
+    "khidir-saipudinov": {
+      "cc": "BHR",
+      "name": "Khidir Saipudinov",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Хидир Сайпудинов"
+    },
+    "kuat-khamitov": {
+      "cc": "KAZ",
+      "name": "Kuat Khamitov",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "kyle-dake": {
+      "cc": "USA",
+      "name": "Kyle Dake",
+      "rec": [
+        7,
+        0
+      ],
+      "ru": "Кайл Дэйк"
+    },
+    "kyle-snyder": {
+      "cc": "USA",
+      "name": "Kyle Snyder",
+      "rec": [
+        6,
+        0
+      ],
+      "ru": "Кайл Снайдер"
+    },
+    "lance-palmer": {
+      "cc": "USA",
+      "name": "Lance Palmer",
+      "rec": [
+        1,
+        3
+      ]
+    },
+    "levi-haines": {
+      "cc": "USA",
+      "name": "Levi Haines",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Леви Хейнс"
+    },
+    "lucas-byrd": {
+      "cc": "USA",
+      "name": "Lucas Byrd",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "lucas-valente": {
+      "cc": "BRA",
+      "name": "Lucas Valente",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "lucia-yepez": {
+      "cc": "ECU",
+      "name": "Lucia Yepez",
+      "rec": [
+        5,
+        0
+      ],
+      "ru": "Лусия Епес",
+      "w": 1
+    },
+    "luke-rockhold": {
+      "cc": "USA",
+      "name": "Luke Rockhold",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Люк Рокхолд"
+    },
+    "magomed-kurbanaliev": {
+      "cc": "RUS",
+      "name": "Magomed Kurbanaliev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Магомед Курбаналиев"
+    },
+    "magomed-magomedkerimov": {
+      "cc": "RUS",
+      "name": "Magomed Magomedkerimov",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Магомед Магомедкеримов"
+    },
+    "magomed-ramazanov": {
+      "cc": "BUL",
+      "name": "Magomed Ramazanov",
+      "rec": [
+        2,
+        0
+      ],
+      "ru": "Магомед Рамазанов"
+    },
+    "magomedkhan-magomedov": {
+      "cc": "AZE",
+      "name": "Magomedkhan Magomedov",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Магомедхан Магомедов"
+    },
+    "mahamedkhabib-kadzimahamadeau": {
+      "cc": "BLR",
+      "name": "Mahamedkhabib Kadzimahamedau",
+      "nick": "Kadik",
+      "rec": [
+        2,
+        3
+      ],
+      "ru": "Магомедхабиб Кадимагомедов"
+    },
+    "mahmoud-sebie": {
+      "cc": "EGY",
+      "name": "Mahmoud Sebie",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "marlon-moraes": {
+      "cc": "BRA",
+      "name": "Marlon Moraes",
+      "rec": [
+        0,
+        2
+      ],
+      "ru": "Марлон Мораис"
+    },
+    "masanosuke-ono": {
+      "cc": "JPN",
+      "name": "Masanosuke Ono",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Масаноскэ Оно"
+    },
+    "mason-parris": {
+      "cc": "USA",
+      "name": "Mason Parris",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Мэйсон Пэррис"
+    },
+    "matt-ramos": {
+      "name": "Matt Ramos",
+      "rec": [
+        0,
+        3
+      ]
+    },
+    "max-mcenelly": {
+      "cc": "USA",
+      "name": "Max McEnelly",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "mekhi-lewis": {
+      "cc": "USA",
+      "name": "Mekhi Lewis",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "merab-dvalishvili": {
+      "cc": "GEO",
+      "name": "Merab Dvalishvili",
+      "rec": [
+        4,
+        1
+      ],
+      "ru": "Мераб Двалишвили"
+    },
+    "michael-caliendo": {
+      "cc": "USA",
+      "name": "Michael Caliendo",
+      "rec": [
+        3,
+        1
+      ]
+    },
+    "michael-chandler": {
+      "cc": "USA",
+      "name": "Michael Chandler",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Майкл Чендлер"
+    },
+    "mike-vanbrill": {
+      "cc": "USA",
+      "name": "Mike Vanbrill",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "milana-dudieva": {
+      "cc": "RUS",
+      "name": "Milana Dudieva",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Милана Дудиева",
+      "w": 1
+    },
+    "miranda-maverick": {
+      "cc": "USA",
+      "name": "Miranda Maverick",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Миранда Маверик",
+      "w": 1
+    },
+    "mirzo-khayitov": {
+      "cc": "UZB",
+      "name": "Mirzo Khayitov",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "mostafa-elders": {
+      "cc": "EGY",
+      "name": "Mostafa Elders",
+      "rec": [
+        1,
+        2
+      ]
+    },
+    "movlid-khaybulaev": {
+      "cc": "RUS",
+      "name": "Movlid Khaybulaev",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Мовлид Хайбулаев"
+    },
+    "mugzy": {
+      "cc": "USA",
+      "name": "Keelon Jimison",
+      "nick": "Mugzy",
+      "rec": [
+        2,
+        3
+      ]
+    },
+    "murtaza-talha": {
+      "cc": "BHR",
+      "name": "Murtaza Talha",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "nate-jackson": {
+      "cc": "USA",
+      "name": "Nate Jackson",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "nathan-tomasello": {
+      "cc": "USA",
+      "name": "Nathan Tomasello",
+      "rec": [
+        2,
+        1
+      ]
+    },
+    "neiman-gracie": {
+      "cc": "BRA",
+      "name": "Neiman Gracie",
+      "rec": [
+        0,
+        2
+      ]
+    },
+    "nico-megaludis": {
+      "cc": "USA",
+      "name": "Nico Megaludis",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "osama-elsaidy": {
+      "cc": "EGY",
+      "name": "Osama Elsaidy",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "parker-keckeisen": {
+      "cc": "USA",
+      "name": "Parker Keckeisen",
+      "rec": [
+        2,
+        1
+      ]
+    },
+    "pat-downey": {
+      "cc": "USA",
+      "name": "Pat Downey",
+      "rec": [
+        2,
+        4
+      ]
+    },
+    "pat-lugo": {
+      "name": "Pat Lugo",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "piraev": {
+      "cc": "RUS",
+      "name": "Marif Piraev",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "quincy-monday": {
+      "cc": "USA",
+      "name": "Quincy Monday",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "rahmani": {
+      "cc": "IRN",
+      "name": "Pouya Rahmani",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "raisov": {
+      "cc": "RUS",
+      "name": "Yusuf Raisov",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "rashad-evans": {
+      "cc": "USA",
+      "name": "Rashad Evans",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Рашад Эванс"
+    },
+    "raul-rosas-jr": {
+      "cc": "MEX",
+      "name": "Raúl Rosas Jr.",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Рауль Росас"
+    },
+    "razambek-zhamalov": {
+      "name": "Razambek Zhamalov",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Разамбек Жамалов"
+    },
+    "real-tarzann": {
+      "cc": "USA",
+      "name": "Michael Holston",
+      "nick": "Real Tarzann",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "real-woods": {
+      "cc": "USA",
+      "name": "Real Woods",
+      "rec": [
+        5,
+        2
+      ]
+    },
+    "reese-larramendy": {
+      "cc": "USA",
+      "name": "Reese Larramendy",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "reineri-ortega": {
+      "cc": "CUB",
+      "name": "Reineri Ortega",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "ridge-lovett": {
+      "cc": "USA",
+      "name": "Ridge Lovett",
+      "rec": [
+        3,
+        0
+      ]
+    },
+    "rizabek-aitmukhan": {
+      "cc": "KAZ",
+      "name": "Rizabek Aitmukhan",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Ризабек Айтмухан"
+    },
+    "robbie-lawler": {
+      "cc": "USA",
+      "name": "Robbie Lawler",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Робби Лоулер"
+    },
+    "roman-bravo-young-20110": {
+      "cc": "MEX",
+      "name": "Roman Bravo-Young",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Роман Браво-Янг"
+    },
+    "saba-lazishvili": {
+      "cc": "GEO",
+      "name": "Saba Lazishvili",
+      "rec": [
+        1,
+        0
+      ]
+    },
+    "samantha-stewart": {
+      "cc": "CAN",
+      "name": "Samantha Stewart",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "sangeeta-phogat": {
+      "cc": "IND",
+      "name": "Sangeeta Phogat",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "sarah-hildebrandt": {
+      "cc": "USA",
+      "name": "Sarah Hildebrandt",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Сара Хильдебрандт",
+      "w": 1
+    },
+    "sean-brady": {
+      "cc": "USA",
+      "name": "Sean Brady",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Шон Брэди"
+    },
+    "sean-o-malley": {
+      "cc": "USA",
+      "name": "Sean O'Malley",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Шон О’Мэлли"
+    },
+    "sebastian-rivera": {
+      "cc": "PRI",
+      "name": "Sebastian Rivera",
+      "rec": [
+        2,
+        1
+      ],
+      "ru": "Себастьян Ривера"
+    },
+    "shamil-erdogan": {
+      "cc": "TUR",
+      "name": "Shamil Erdogan",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "shamil-mamedov": {
+      "cc": "BUL",
+      "name": "Shamil Mamedov",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Шамиль Мамедов"
+    },
+    "shamil-sharipov": {
+      "name": "Shamil Sharipov",
+      "rec": [
+        2,
+        0
+      ],
+      "ru": "Шамиль Шарипов"
+    },
+    "sharaputdin-magomedov": {
+      "cc": "RUS",
+      "name": "Sharaputdin Magomedov",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Шарабутдин Магомедов"
+    },
+    "shirvani-muradov": {
+      "cc": "RUS",
+      "name": "Shirvani Muradov",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Ширвани Мурадов"
+    },
+    "skylar-grote": {
+      "cc": "USA",
+      "name": "Skylar Grote",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "song-yadong": {
+      "cc": "CHN",
+      "name": "Song Yadong",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Сун Ядун"
+    },
+    "soslan-ramonov": {
+      "cc": "RUS",
+      "name": "Soslan Ramonov",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Сослан Рамонов"
+    },
+    "spencer-lee": {
+      "cc": "USA",
+      "name": "Spencer Lee",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Спенсер Ли"
+    },
+    "stephen-buchanan": {
+      "cc": "USA",
+      "name": "Stephen Buchanan",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "steve-mocco": {
+      "cc": "USA",
+      "name": "Steve Mocco",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "tajmuraz-salkazanov": {
+      "cc": "SVK",
+      "name": "Tajmuraz Salkazanov",
+      "rec": [
+        2,
+        2
+      ],
+      "ru": "Таймураз Салказанов"
+    },
+    "thomas-gilman": {
+      "cc": "USA",
+      "name": "Thomas Gilman",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Томас Гилман"
+    },
+    "timur-bizhoev": {
+      "cc": "RUS",
+      "name": "Timur Bizhoev",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Тимур Бижоев"
+    },
+    "tommy-mcmillen": {
+      "cc": "USA",
+      "name": "Tommy McMillen",
+      "rec": [
+        0,
+        0
+      ]
+    },
+    "tony-ferguson": {
+      "cc": "USA",
+      "name": "Tony Ferguson",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Тони Фергюсон"
+    },
+    "trent-hidlay": {
+      "cc": "USA",
+      "name": "Trent Hidlay",
+      "rec": [
+        3,
+        1
+      ],
+      "ru": "Трент Хидли"
+    },
+    "trent-hillger": {
+      "cc": "USA",
+      "name": "Trent Hillger",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "tyron-woodley": {
+      "cc": "USA",
+      "name": "Tyron Woodley",
+      "rec": [
+        1,
+        1
+      ],
+      "ru": "Тайрон Вудли"
+    },
+    "umar-nurmagomedov": {
+      "cc": "RUS",
+      "name": "Umar Nurmagomedov",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Умар Нурмагомедов"
+    },
+    "urijah-faber": {
+      "cc": "USA",
+      "name": "Urijah Faber",
+      "rec": [
+        0,
+        3
+      ],
+      "ru": "Юрайя Фейбер"
+    },
+    "victoria-anthony": {
+      "cc": "USA",
+      "name": "Victoria Anthony",
+      "rec": [
+        0,
+        0
+      ],
+      "w": 1
+    },
+    "vito-arujau": {
+      "cc": "USA",
+      "name": "Vito Arujau",
+      "rec": [
+        1,
+        2
+      ],
+      "ru": "Виталий Аруджау"
+    },
+    "vladimer-khinchegashvili": {
+      "cc": "GEO",
+      "name": "Vladimer Khinchegashvili",
+      "rec": [
+        2,
+        2
+      ],
+      "ru": "Владимир Хинчегашвили"
+    },
+    "vladimeri-gamkrelidze": {
+      "cc": "GEO",
+      "name": "Vladimeri Gamkrelidze",
+      "rec": [
+        0,
+        1
+      ],
+      "ru": "Владимир Гамкрелидзе"
+    },
+    "vusala-parfianovich": {
+      "cc": "RUS",
+      "name": "Vusala Parfianovich",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    },
+    "will": {
+      "cc": "USA",
+      "name": "Will Lewan",
+      "rec": [
+        0,
+        1
+      ]
+    },
+    "wyatt-hendrickson": {
+      "cc": "USA",
+      "name": "Wyatt Hendrickson",
+      "rec": [
+        3,
+        1
+      ]
+    },
+    "yianni-diakomihalis": {
+      "cc": "USA",
+      "name": "Yianni Diakomihalis",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Янни Диакомихалис"
+    },
+    "yoel-romero": {
+      "cc": "CUB",
+      "name": "Yoel Romero",
+      "rec": [
+        1,
+        2
+      ],
+      "ru": "Йоэль Ромеро"
+    },
+    "yonger-bastida": {
+      "cc": "CUB",
+      "name": "Yonger Bastida",
+      "rec": [
+        1,
+        2
+      ]
+    },
+    "zabit-magomedsharipov": {
+      "cc": "RUS",
+      "name": "Zabit Magomedsharipov",
+      "rec": [
+        1,
+        0
+      ],
+      "ru": "Забит Магомедшарипов"
+    },
+    "zac-braunagel": {
+      "cc": "USA",
+      "name": "Zac Braunagel",
+      "rec": [
+        1,
+        1
+      ]
+    },
+    "zach-elam": {
+      "cc": "USA",
+      "name": "Zach Elam",
+      "rec": [
+        0,
+        2
+      ]
+    },
+    "zahid-valencia": {
+      "cc": "USA",
+      "name": "Zahid Valencia",
+      "rec": [
+        5,
+        1
+      ],
+      "ru": "Захид Валенсия"
+    },
+    "zain-retherford": {
+      "cc": "USA",
+      "name": "Zain Retherford",
+      "rec": [
+        1,
+        2
+      ],
+      "ru": "Зеин Ризерфорд"
+    },
+    "zelimkhan-abakarov": {
+      "cc": "ALB",
+      "name": "Zelimkhan Abakarov",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Зелимхан Абакаров"
+    },
+    "zeltzin-hernandez-guerra": {
+      "cc": "MEX",
+      "name": "Zeltzin Hernandez Guerra",
+      "rec": [
+        0,
+        1
+      ],
+      "w": 1
+    }
+  }
+}

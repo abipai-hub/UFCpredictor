@@ -1366,3 +1366,67 @@ body::after { right: 0; background: linear-gradient(180deg, rgba(44, 123, 242, .
   .slot:active .slot-body, .hl-fighters:active, .fc-fighters:active { transform: none; }
   .mcard::before { transition: none; }
 }
+/* ================= Раздел RAF (вольная борьба, js/raf.js) ================= */
+.league { display: flex; flex: none; margin-left: 16px; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+.league a { display: grid; place-items: center; height: 30px; padding: 0 11px; font: 800 13px/1 var(--f-display); letter-spacing: .08em; color: var(--muted); }
+.league a:hover { color: var(--text); }
+.league a[aria-current="page"] { background: var(--red); color: #fff; }
+.raf-hero { grid-template-columns: 1fr; }
+.raf-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 72ch; }
+.rfacts { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13px; line-height: 1.4; color: #d5d8dd; }
+.rfacts li { position: relative; padding-left: 14px; }
+.rfacts li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.rform { display: inline-flex; gap: 3px; vertical-align: middle; }
+.rform i, .rhist i { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 3px; font: 700 10px/1 var(--f-mono); font-style: normal; }
+.rf-w { background: var(--good); color: #062014; }
+.rf-l { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line-2); }
+.fc-p .vs { display: block; padding: 0 4px; }
+.rbout-head { margin: 4px 0 12px; }
+.rbout-head .hlf:hover b { color: #fff; }
+.rbout-head .hlf.won b { color: var(--good); }
+.rbout-head .hlf.lost { opacity: .55; }
+.rbout-res { margin: 0 0 12px; }
+.rtape { display: grid; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg-2); }
+.rtape-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(96px, auto) minmax(0, 1fr); align-items: center; gap: 10px; padding: 9px 12px; font-size: 13.5px; }
+.rtape-row + .rtape-row { border-top: 1px solid var(--line); }
+.rtape-l { text-align: center; font: 600 10.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.rtape-a { text-align: right; font-weight: 700; }
+.rtape-b { font-weight: 700; }
+.rtape a { color: var(--red-2); font-weight: 600; }
+.rbout-facts { margin-top: 14px; }
+.rhist { margin: 0; padding: 0; list-style: none; display: grid; }
+.rhist li + li { border-top: 1px solid var(--line); }
+.rhist a { display: flex; align-items: center; gap: 10px; padding: 9px 2px; }
+.rhist a:hover b { color: #fff; }
+.rhist span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rhist b { font: 700 15px/1.1 var(--f-display); text-transform: uppercase; }
+.rhist small { font-size: 11.5px; color: var(--muted); }
+.raf-search { margin-left: auto; width: min(320px, 100%); }
+.raf-search input { height: 40px; }
+.raf-div { margin: 22px 0 8px; font-size: 17px; }
+.raf-div small { margin-left: 6px; font: 600 11px var(--f-mono); color: var(--dim); }
+.champs.raf-roster, .champs.champs-full { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.champs-full .champ small + small { margin-top: 2px; }
+.p-phys.raf-phys { grid-template-columns: repeat(3, auto); }
+/* Шапка с переключателем лиги: на широких экранах меню показываем целиком,
+   а длинный статус синхронизации сокращаем многоточием (полный текст — во всплывающей подсказке) */
+@media (min-width: 1041px) {
+  .nav { flex: none; }
+  .sync { flex: 0 1 auto; min-width: 0; }
+  .sync-pill { flex: 0 1 auto; min-width: 0; }
+  .sync-txt { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 1040px) { .logo-word { display: none; } .nav a { padding-left: 10px; padding-right: 10px; } }
+@media (max-width: 900px) { .league { margin-left: 4px; } .league a { padding: 0 7px; } .nav a { padding-left: 8px; padding-right: 8px; } }
+/* Телефон: меню — второй строкой шапки, чтобы все пункты помещались рядом с переключателем лиги */
+@media (max-width: 600px) {
+  .top-in { flex-wrap: wrap; height: auto; padding-top: 9px; row-gap: 2px; }
+  .top-in .nav { order: 9; flex: 1 0 100%; margin-left: -8px; }
+  .top-in .nav a { padding-left: 6px; padding-right: 6px; }
+  .top-in .sync { margin-left: auto; }
+  .rtape-row { gap: 6px; padding: 8px; font-size: 13px; }
+  .rtape-l { max-width: 78px; font-size: 9.5px; }
+  .rform { flex-wrap: wrap; gap: 2px; }
+  .rtape-a .rform { justify-content: flex-end; }
+  .rform i { width: 16px; height: 16px; }
+}
