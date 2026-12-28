@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-27",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -301,6 +301,17 @@
             "fav": "damian-piwowarczyk",
             "pct": 51,
             "method": "dec"
+          }
+        },
+        {
+          "slot": "prelim",
+          "a": "curtis-blaydes",
+          "b": "tyrell-fortune",
+          "rounds": 3,
+          "pre": {
+            "fav": "curtis-blaydes",
+            "pct": 84,
+            "method": "ko"
           }
         }
       ]
