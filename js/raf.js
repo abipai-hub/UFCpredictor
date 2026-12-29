@@ -32,6 +32,8 @@
     SW: ['Минимальный вес', 'Strawweight'], CATCH: ['Промежуточный вес', 'Catchweight'], OPEN: ['Абсолютная категория', 'Openweight']
   };
   const DIV_ORDER = ['HW', 'LHW', 'CRW', 'MW', 'WW', 'LW', 'FW', 'BW', 'FLW', 'SW', 'CATCH', 'OPEN'];
+  // женская категория — W + код (WBW, WSW, WWW…); WW и WWX — мужской полусредний вес
+  const WOMEN = /^W(?!WX?$)/;
   const METHOD = { dec: ['по очкам', 'decision'], tf: ['тех. превосходство', 'technical fall'], fall: ['туше', 'fall'], inj: ['травма соперника', 'injury default'] };
   const CITY = {
     'Cleveland, Ohio': 'Кливленд, Огайо', 'State College, Pennsylvania': 'Стейт-Колледж, Пенсильвания', 'Chicago, Illinois': 'Чикаго, Иллинойс',
@@ -88,7 +90,7 @@
 
   function divName(id) {
     if (!id) return '';
-    let k = id; const women = /^W(?!W)/.test(k); if (women) k = k.slice(1);
+    let k = id; const women = WOMEN.test(k); if (women) k = k.slice(1);
     const x = k.length > 1 && k.endsWith('X'); if (x) k = k.slice(0, -1);
     const [r, e] = DIV[k] || [k, k];
     return tr((women ? 'Женский ' + r.charAt(0).toLowerCase() + r.slice(1) : r) + (x ? ', кроссовер' : ''),
@@ -404,12 +406,12 @@
 
   /* ================= VIEW: чемпионы ================= */
   function champGroups() {
-    const ord = (c) => DIV_ORDER.indexOf(c.div.replace(/^W(?!W)/, '').replace(/X$/, ''));
+    const ord = (c) => DIV_ORDER.indexOf(c.div.replace(WOMEN, '').replace(/X$/, ''));
     const by = (f) => D.champions.filter(f).sort((x, y) => ord(x) - ord(y));
     return [
-      { key: 'm', title: tr('Мужчины', 'Men'), list: by((c) => !/^W(?!W)/.test(c.div) && !/X$/.test(c.div)) },
+      { key: 'm', title: tr('Мужчины', 'Men'), list: by((c) => !WOMEN.test(c.div) && !/X$/.test(c.div)) },
       { key: 'x', title: tr('Кроссовер — бойцы MMA', 'Crossover — MMA fighters'), list: by((c) => /X$/.test(c.div)) },
-      { key: 'w', title: tr('Женщины', 'Women'), list: by((c) => /^W(?!W)/.test(c.div)) }
+      { key: 'w', title: tr('Женщины', 'Women'), list: by((c) => WOMEN.test(c.div)) }
     ].filter((g) => g.list.length);
   }
   function viewChampions(app) {
@@ -434,7 +436,7 @@
     const draw = () => {
       const q = rq.q.trim().toLowerCase();
       const all = Object.values(D.wrestlers).filter((w) => !q || [w.name, w.ru, w.nick, w.ufc && w.ufc.ru].join(' ').toLowerCase().includes(q));
-      const key = (w) => (w.div || 'CATCH').replace(/^W(?!W)/, '').replace(/X$/, '');
+      const key = (w) => (w.div || 'CATCH').replace(WOMEN, '').replace(/X$/, '');
       const groups = [];
       [false, true].forEach((women) => DIV_ORDER.forEach((k) => {
         const ws = all.filter((w) => !!w.w === women && key(w) === k).sort((x, y) => (y.titles.length - x.titles.length) || (y.rec[0] - x.rec[0]) || (x.rec[1] - y.rec[1]) || nm(x).localeCompare(nm(y)));

@@ -316,8 +316,8 @@ function divOf(ow, ww) {
   return id ? (women ? 'W' : '') + id + x : undefined;
 }
 const catchLbs = (ww) => (String(ww || '').match(/\((\d+)\s*lbs?\.?\)/) || [])[1];
-// женские категории: W + код (WW — мужской полусредний), как в js/raf.js
-const isWomenDiv = (d) => /^W(?!W)/.test(d || '');
+// женские категории: W + код (WBW, WSW, WWW…); WW и WWX — мужской полусредний; как WOMEN в js/raf.js
+const isWomenDiv = (d) => /^W(?!WX?$)/.test(d || '');
 function methodOff(o) {
   const mk = o[12] || '';
   const [wt, lt] = o[9] === 'a' ? [o[10], o[11]] : [o[11], o[10]];
