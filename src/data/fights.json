@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-29",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -746,6 +746,27 @@
             "fav": "richie-miranda",
             "pct": 52,
             "method": "dec"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ufc-fn-2027-02-27",
+      "name": "UFC Fight Night · Fiziev vs Ribovics",
+      "date": "2027-02-27",
+      "venue": "Meta APEX, Las Vegas",
+      "status": "upcoming",
+      "confirmed": true,
+      "fights": [
+        {
+          "slot": "main",
+          "a": "rafael-fiziev",
+          "b": "esteban-ribovics",
+          "rounds": 5,
+          "pre": {
+            "fav": "esteban-ribovics",
+            "pct": 58,
+            "method": "ko"
           }
         }
       ]
@@ -4313,5 +4334,5 @@
       ]
     }
   ],
-  "ufcEventIdHint": 1356
+  "ufcEventIdHint": 1357
 }
