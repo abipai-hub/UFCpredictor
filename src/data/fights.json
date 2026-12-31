@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "upcoming": [
     {
       "id": "ufc-fn-dallas-2027",
@@ -54,7 +54,7 @@
           "rounds": 3,
           "pre": {
             "fav": "chidi-njokuani",
-            "pct": 61,
+            "pct": 59,
             "method": "dec"
           }
         },
