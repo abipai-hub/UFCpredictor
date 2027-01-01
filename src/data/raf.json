@@ -3263,18 +3263,16 @@
     {
       "bouts": [
         {
-          "a": "arman-tsarukyan",
-          "b": "henry-cejudo",
-          "div": "CATCHX",
-          "lbs": 168,
+          "a": "islam-makhachev",
+          "b": "jason-jackson",
+          "div": "CRWX",
           "slot": "main"
         },
         {
           "a": "wyatt-hendrickson",
           "b": "kyle-snyder",
           "div": "HW",
-          "slot": "co",
-          "src": "https://www.on3.com/pro/news/kyle-snyder-moves-up-to-heavyweight-will-wrestle-wyatt-hendrickson-at-raf-17/"
+          "slot": "co"
         },
         {
           "a": "parker-keckeisen",
@@ -3330,7 +3328,7 @@
         }
       ],
       "date": "2027-01-23",
-      "head": "Tsarukyan vs. Cejudo",
+      "head": "Makhachev vs. Jackson",
       "id": "raf17",
       "loc": "Charlotte, North Carolina, U.S.",
       "name": "RAF 17",
@@ -3365,6 +3363,32 @@
           "b": "aspen-ladd",
           "div": "WMW",
           "title": "RAF Women's Middleweight Championship"
+        },
+        {
+          "a": "evan-wick",
+          "b": "timur-bizhoev",
+          "div": "WW"
+        },
+        {
+          "a": "saba-lazishvili",
+          "b": "danny-sabatello",
+          "div": "CATCHX"
+        },
+        {
+          "a": "josh-hokit",
+          "b": "corey-anderson-fa504",
+          "div": "HWX"
+        },
+        {
+          "a": "arsen-harutyunyan",
+          "b": "nathan-tomasello",
+          "div": "BW",
+          "title": "RAF Bantamweight Championship"
+        },
+        {
+          "a": "nick-simmons",
+          "b": "stephen-abas",
+          "div": "FWX"
         }
       ],
       "date": "2027-02-13",
@@ -3405,7 +3429,7 @@
       "url": "https://en.wikipedia.org/wiki/Real_American_Freestyle"
     }
   ],
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-01",
   "version": 1,
   "wrestlers": {
     "aaron-pico": {
@@ -3996,6 +4020,15 @@
         3
       ]
     },
+    "corey-anderson-fa504": {
+      "cc": "USA",
+      "name": "Corey Anderson",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Кори Андерсон"
+    },
     "cris-cyborg": {
       "cc": "BRA",
       "name": "Cris Cyborg",
@@ -4302,6 +4335,15 @@
         1
       ]
     },
+    "islam-makhachev": {
+      "cc": "RUS",
+      "name": "Islam Makhachev",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Ислам Махачев"
+    },
     "ismail-khaniev": {
       "cc": "RUS",
       "name": "Ismail Khaniev",
@@ -4358,6 +4400,14 @@
       "rec": [
         0,
         1
+      ]
+    },
+    "jason-jackson": {
+      "cc": "JAM",
+      "name": "Jason Jackson",
+      "rec": [
+        0,
+        0
       ]
     },
     "jason-nolf": {
@@ -4460,6 +4510,15 @@
         4,
         1
       ]
+    },
+    "josh-hokit": {
+      "cc": "USA",
+      "name": "Josh Hokit",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Джош Хокит"
     },
     "juan-archuleta": {
       "cc": "USA",
@@ -4851,6 +4910,14 @@
         2
       ]
     },
+    "nick-simmons": {
+      "cc": "USA",
+      "name": "Nick Simmons",
+      "rec": [
+        0,
+        0
+      ]
+    },
     "nico-megaludis": {
       "cc": "USA",
       "name": "Nico Megaludis",
@@ -5157,6 +5224,15 @@
         1
       ],
       "ru": "Спенсер Ли"
+    },
+    "stephen-abas": {
+      "cc": "USA",
+      "name": "Stephen Abas",
+      "rec": [
+        0,
+        0
+      ],
+      "ru": "Стивен Абас"
     },
     "stephen-buchanan": {
       "cc": "USA",
