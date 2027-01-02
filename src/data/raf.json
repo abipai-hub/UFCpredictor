@@ -3269,36 +3269,21 @@
           "slot": "main"
         },
         {
-          "a": "wyatt-hendrickson",
-          "b": "kyle-snyder",
+          "a": "kyle-snyder",
+          "b": "wyatt-hendrickson",
           "div": "HW",
           "slot": "co"
         },
         {
-          "a": "parker-keckeisen",
-          "b": "levi-haines",
-          "div": "CRW"
-        },
-        {
-          "a": "thomas-gilman",
-          "b": "zelimkhan-abakarov",
-          "div": "BW"
+          "a": "tommy-mcmillen",
+          "b": "tony-ferguson",
+          "div": "CATCHX"
         },
         {
           "a": "kyle-dake",
           "b": "abubakr-abakarov",
           "div": "CRW",
           "title": "RAF Cruiserweight Championship"
-        },
-        {
-          "a": "johnni-dijulius",
-          "b": "darrion-caldwell",
-          "div": "FWX"
-        },
-        {
-          "a": "chris-weidman",
-          "b": "brendan-allen",
-          "div": "CATCHX"
         },
         {
           "a": "lucia-yepez",
@@ -3312,19 +3297,34 @@
           "div": "LHW"
         },
         {
+          "a": "parker-keckeisen",
+          "b": "levi-haines",
+          "div": "CRW"
+        },
+        {
+          "a": "thomas-gilman",
+          "b": "zelimkhan-abakarov",
+          "div": "BW"
+        },
+        {
           "a": "umar-nurmagomedov",
           "b": "farid-basharat",
           "div": "LWX"
         },
         {
+          "a": "johnni-dijulius",
+          "b": "darrion-caldwell",
+          "div": "FWX"
+        },
+        {
+          "a": "brendan-allen",
+          "b": "chris-weidman",
+          "div": "CATCHX"
+        },
+        {
           "a": "austin-oconnor",
           "b": "pat-lugo",
           "div": "LW"
-        },
-        {
-          "a": "tommy-mcmillen",
-          "b": "tony-ferguson",
-          "div": "CATCHX"
         }
       ],
       "date": "2027-01-23",
