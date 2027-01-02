@@ -3292,11 +3292,6 @@
           "title": "RAF Women's Strawweight Championship"
         },
         {
-          "a": "abdulrashid-sadulaev",
-          "b": "stephen-buchanan",
-          "div": "LHW"
-        },
-        {
           "a": "parker-keckeisen",
           "b": "levi-haines",
           "div": "CRW"
@@ -3310,6 +3305,11 @@
           "a": "umar-nurmagomedov",
           "b": "farid-basharat",
           "div": "LWX"
+        },
+        {
+          "a": "arslan-begenjov",
+          "b": "marcus-coleman",
+          "div": "CRW"
         },
         {
           "a": "johnni-dijulius",
@@ -3429,7 +3429,7 @@
       "url": "https://en.wikipedia.org/wiki/Real_American_Freestyle"
     }
   ],
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": 1,
   "wrestlers": {
     "aaron-pico": {
@@ -4738,6 +4738,14 @@
       "rec": [
         0,
         1
+      ]
+    },
+    "marcus-coleman": {
+      "cc": "USA",
+      "name": "Marcus Coleman",
+      "rec": [
+        0,
+        0
       ]
     },
     "marlon-moraes": {
